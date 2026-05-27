@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import MayonLogo, { PhoneIcon } from "../ui/MayonLogo";
+import { PhoneIcon } from "../ui/MayonLogo";
 import { getLenis, scrollToTarget } from "@/lib/lenis";
 
 type NavItem = { label: string; href: string };
@@ -75,7 +76,24 @@ export default function Navbar() {
     <header className={headerClass}>
       <nav className="container-luxury relative flex h-[76px] items-center justify-between sm:h-[88px]">
         <Link href="/" className="focus-luxury relative z-[2] shrink-0 rounded-xl py-1 pr-2">
-          <MayonLogo iconSize={52} />
+          <span className="inline-flex items-center gap-3">
+            <Image
+              src="/images/logo.jpeg"
+              alt="Mayon Aesthetic Centre"
+              width={176}
+              height={56}
+              priority
+              className="h-[34px] w-auto sm:h-[40px]"
+            />
+            <span className="leading-none">
+              <span className="block font-logo text-[15px] font-[700] tracking-[0.12em] text-[color:var(--color-charcoal)] sm:text-[16px]">
+                MAYON
+              </span>
+              <span className="mt-1 block font-body text-[9px] font-[500] uppercase tracking-[0.34em] text-[color:var(--color-charcoal)]/70 sm:text-[10px]">
+                Aesthetic Centre
+              </span>
+            </span>
+          </span>
         </Link>
 
         <div className="pointer-events-none absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 xl:block">
@@ -98,12 +116,13 @@ export default function Navbar() {
           <a
             href="#booking"
             onClick={handleAnchor("#booking")}
-            className="btn-luxury focus-luxury hidden h-11 items-center gap-2 rounded-full bg-[color:var(--color-forest)] px-4 text-[color:var(--color-cream)] shadow-[0_10px_28px_rgba(45,74,62,0.22)] hover:bg-[#264033] md:inline-flex lg:px-5"
+            className="btn-luxury focus-luxury inline-flex h-10 items-center gap-2 whitespace-nowrap rounded-full bg-[color:var(--color-forest)] px-3 text-[color:var(--color-cream)] shadow-[0_10px_28px_rgba(45,74,62,0.22)] hover:bg-[#264033] sm:h-11 sm:px-4 lg:px-5"
             aria-label="Book a consultation"
           >
             <PhoneIcon />
-            <span className="font-body text-[12px] font-[500] uppercase tracking-[0.14em]">
-              Book Consultation
+            <span className="font-body text-[11px] font-[600] uppercase tracking-[0.12em] sm:text-[12px] sm:font-[500] sm:tracking-[0.14em]">
+              <span className="sm:hidden">Book</span>
+              <span className="hidden sm:inline">Book Consultation</span>
             </span>
           </a>
 
@@ -129,7 +148,24 @@ export default function Navbar() {
           >
             <div className="container-luxury flex h-full flex-col py-8">
               <div className="flex items-center justify-between">
-                <MayonLogo iconSize={48} />
+                <div className="inline-flex items-center gap-3">
+                  <Image
+                    src="/images/logo.jpeg"
+                    alt="Mayon Aesthetic Centre"
+                    width={176}
+                    height={56}
+                    priority
+                    className="h-[34px] w-auto"
+                  />
+                  <span className="leading-none">
+                    <span className="block font-logo text-[15px] font-[700] tracking-[0.12em] text-[color:var(--color-charcoal)]">
+                      MAYON
+                    </span>
+                    <span className="mt-1 block font-body text-[9px] font-[500] uppercase tracking-[0.34em] text-[color:var(--color-charcoal)]/70">
+                      Aesthetic Centre
+                    </span>
+                  </span>
+                </div>
                 <button
                   type="button"
                   className="focus-luxury rounded-full border border-[#E0DAD0] bg-white px-5 py-2 text-[12px] font-body font-[500] uppercase tracking-[0.14em] text-[color:var(--color-forest)]"

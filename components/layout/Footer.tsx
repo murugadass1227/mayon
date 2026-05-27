@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { CLINIC } from "@/lib/contact";
 
 const clinicLinks = [
@@ -20,17 +21,13 @@ const treatmentLinks = [
 function Logo() {
   return (
     <div className="inline-flex items-center gap-3">
-      <span className="relative inline-flex h-9 w-9 items-center justify-center">
-        <span className="absolute inset-0 rounded-[12px] bg-[color:var(--color-forest)]/90" />
-        <span className="absolute inset-[6px] rounded-[10px] border border-[color:var(--color-gold)]/55" />
-        <span className="absolute left-[12px] top-[7px] h-[18px] w-[12px] rounded-full bg-[color:var(--color-cream)]/90 rotate-[-12deg]" />
-      </span>
-      <span className="leading-none">
-        <span className="block font-logo text-[16px] font-[700] tracking-[0.1em] text-white">MAYON</span>
-        <span className="block font-body text-[10px] font-[400] tracking-[0.38em] uppercase text-white/70">
-          Aesthetic Centre
-        </span>
-      </span>
+      <Image
+        src="/images/logo.jpeg"
+        alt="Mayon Aesthetic Centre"
+        width={190}
+        height={60}
+        className="h-[40px] w-auto"
+      />
     </div>
   );
 }

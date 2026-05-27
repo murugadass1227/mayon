@@ -41,7 +41,7 @@ const testimonials: Testimonial[] = [
 
 function Stars() {
   return (
-    <div className="flex items-center gap-1 text-[color:var(--color-gold)]" aria-label="5 star rating">
+    <div className="flex shrink-0 items-center gap-1 text-[color:var(--color-gold)]" aria-label="5 star rating">
       {Array.from({ length: 5 }).map((_, i) => (
         <svg key={i} width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
           <path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
@@ -51,9 +51,35 @@ function Stars() {
   );
 }
 
+function TestimonialCard({ name, quote }: Testimonial) {
+  return (
+    <article className="glass-luxury flex h-full min-h-[300px] max-h-[300px] flex-col rounded-2xl border border-white/18 bg-white/12 p-6 shadow-[0_18px_60px_rgba(0,0,0,0.18)] sm:min-h-[320px] sm:max-h-[320px] sm:p-7 lg:min-h-[340px] lg:max-h-[340px]">
+      <Stars />
+      <div className="mt-5 min-h-0 flex-1">
+        <p className="line-clamp-6 font-body text-[15px] leading-[1.85] text-[color:var(--color-cream)]/82 sm:line-clamp-7 lg:line-clamp-8">
+          &ldquo;{quote}&rdquo;
+        </p>
+      </div>
+      <div className="mt-5 shrink-0 h-px w-full bg-[linear-gradient(to_right,rgba(201,168,76,0.0),rgba(201,168,76,0.30),rgba(201,168,76,0.0))]" />
+      <p className="mt-4 shrink-0 font-heading text-[14px] font-[600] tracking-[0.08em]">— {name}</p>
+    </article>
+  );
+}
+
 export default function Testimonials() {
-  const autoplay = useRef(Autoplay({ delay: 5200, stopOnInteraction: false, stopOnMouseEnter: true }));
-  const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true, align: "start" }, [autoplay.current]);
+  const autoplay = useRef(
+    Autoplay({ delay: 5200, stopOnInteraction: true, stopOnMouseEnter: true }),
+  );
+  const [emblaRef, emblaApi] = useEmblaCarousel(
+    {
+      loop: true,
+      align: "start",
+      containScroll: "trimSnaps",
+      dragFree: false,
+      skipSnaps: false,
+    },
+    [autoplay.current],
+  );
 
   const onPrev = useCallback(() => emblaApi?.scrollPrev(), [emblaApi]);
   const onNext = useCallback(() => emblaApi?.scrollNext(), [emblaApi]);
@@ -108,19 +134,21 @@ export default function Testimonials() {
             </div>
           </motion.div>
 
-          <motion.div variants={fadeInUp} className="mt-12">
-            <div className="overflow-hidden" ref={emblaRef}>
-              <div className="flex gap-4">
+          <motion.div variants={fadeInUp} className="mt-12 -mx-4 sm:mx-0">
+            <p className="mb-4 px-4 font-body text-[11px] font-[500] uppercase tracking-[0.22em] text-[color:var(--color-cream)]/55 sm:px-0 lg:hidden">
+              Swipe to explore
+            </p>
+            <div
+              className="cursor-grab overflow-hidden px-4 active:cursor-grabbing sm:px-0"
+              ref={emblaRef}
+            >
+              <div className="flex items-stretch gap-4">
                 {testimonials.map((t) => (
-                  <div key={t.name} className="min-w-0 flex-[0_0_92%] sm:flex-[0_0_62%] lg:flex-[0_0_44%]">
-                    <article className="glass-luxury rounded-2xl border border-white/18 bg-white/12 p-7 shadow-[0_18px_60px_rgba(0,0,0,0.18)]">
-                      <Stars />
-                      <p className="mt-5 font-body text-[15px] leading-[1.9] text-[color:var(--color-cream)]/82">
-                        &ldquo;{t.quote}&rdquo;
-                      </p>
-                      <div className="mt-6 h-px w-full bg-[linear-gradient(to_right,rgba(201,168,76,0.0),rgba(201,168,76,0.30),rgba(201,168,76,0.0))]" />
-                      <p className="mt-5 font-heading text-[14px] font-[600] tracking-[0.08em]">— {t.name}</p>
-                    </article>
+                  <div
+                    key={t.name}
+                    className="flex min-w-0 flex-[0_0_88%] flex-col sm:flex-[0_0_68%] lg:flex-[0_0_44%]"
+                  >
+                    <TestimonialCard name={t.name} quote={t.quote} />
                   </div>
                 ))}
               </div>

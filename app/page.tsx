@@ -12,6 +12,7 @@ import About from "../components/sections/About";
 import WhyChooseUs from "../components/sections/WhyChooseUs";
 import TreatmentsOverview from "../components/sections/TreatmentsOverview";
 import Transformations from "../components/sections/Transformations";
+import InsideMayon from "../components/sections/InsideMayon";
 import BookingForm from "../components/sections/BookingForm";
 import FindUs from "../components/sections/FindUs";
 import AllTreatments from "../components/sections/AllTreatments";
@@ -157,6 +158,7 @@ export default function Page() {
         <About />
         <TreatmentsOverview />
         <Transformations />
+        <InsideMayon />
         <Testimonials />
         <BookingForm />
         <FindUs />
