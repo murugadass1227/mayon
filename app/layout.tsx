@@ -1,0 +1,95 @@
+import type { Metadata } from "next";
+import { Bodoni_Moda, Playfair_Display, Poppins } from "next/font/google";
+import "./globals.css";
+
+const bodoniModa = Bodoni_Moda({
+  subsets: ["latin"],
+  weight: ["400", "700"],
+  variable: "--font-logo",
+  display: "swap",
+});
+
+const playfair = Playfair_Display({
+  subsets: ["latin"],
+  weight: ["400", "600", "700"],
+  style: ["italic", "normal"],
+  variable: "--font-heading",
+  display: "swap",
+});
+
+const poppins = Poppins({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600"],
+  variable: "--font-body",
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  metadataBase: new URL("https://www.mayonaestheticcentre.com"),
+  title: "Mayon Aesthetic Centre | Premium Doctor-Led Treatments",
+  description:
+    "Advanced aesthetic, PMU, skin, scalp and laser treatments — refined, doctor-led and crafted around you.",
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    title: "Mayon Aesthetic Centre | Premium Doctor-Led Treatments",
+    description:
+      "Luxury beauty meets precision medicine at Mayon Aesthetic Centre. Discover refined, doctor-led care.",
+    url: "https://www.mayonaestheticcentre.com",
+    siteName: "Mayon Aesthetic Centre",
+    locale: "en_IN",
+    type: "website",
+    images: [
+      {
+        url: "/images/og-mayon.svg",
+        width: 1200,
+        height: 630,
+        alt: "Mayon Aesthetic Centre",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Mayon Aesthetic Centre | Premium Doctor-Led Treatments",
+    description:
+      "Advanced aesthetic, PMU, skin, scalp and laser treatments — refined, doctor-led and crafted around you.",
+    images: ["/images/og-mayon.svg"],
+  },
+};
+
+const localBusinessSchema = {
+  "@context": "https://schema.org",
+  "@type": ["LocalBusiness", "MedicalClinic"],
+  name: "Mayon Aesthetic Centre",
+  description:
+    "Advanced aesthetic, PMU, skin, scalp and laser treatments — refined, doctor-led and crafted around you.",
+  url: "https://www.mayonaestheticcentre.com",
+  image: "https://www.mayonaestheticcentre.com/images/og-mayon.svg",
+  telephone: "+91-7200605707",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "1st Floor, Lingavel Towers, Velachery Bypass Rd",
+    addressLocality: "Velachery, Chennai",
+    addressRegion: "Tamil Nadu",
+    postalCode: "600042",
+    addressCountry: "IN",
+  },
+  openingHours: "Mo-Sa 10:00-20:00",
+};
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  return (
+    <html lang="en" suppressHydrationWarning>
+      <body
+        className={`font-body antialiased ${bodoniModa.variable} ${playfair.variable} ${poppins.variable}`}
+      >
+        {children}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
+        />
+      </body>
+    </html>
+  );
+}
