@@ -7,9 +7,10 @@ import BookingForm from "@/components/sections/BookingForm";
 import FindUs from "@/components/sections/FindUs";
 
 export const metadata: Metadata = {
-  title: "PMU | Mayon Aesthetic Centre",
+  title: "India’s 1st Hyper-Realistic PMU | Mayon Aesthetic Centre",
   description:
-    "Permanent makeup and paramedical PMU — refined, realistic results with doctor-led care. Prior appointment is mandatory.",
+    "India’s 1st hyper-realistic permanent makeup (PMU) and paramedical PMU at Mayon Aesthetic Centre — refined, realistic results with doctor-led care. Prior appointment is mandatory.",
+  keywords: ["best PMU services in India", "hyper realistic PMU", "permanent makeup", "paramedical PMU", "microblading"],
 };
 
 export default function PMUPage() {
@@ -22,7 +23,10 @@ export default function PMUPage() {
             Permanent Makeup
           </h1>
           <p className="mt-4 max-w-2xl font-body text-[16px] leading-[1.9] text-[color:var(--color-charcoal)]/78">
-            Hyper-realistic, refined, natural-looking results — with careful mapping, calm technique, and thoughtful aftercare.
+            India’s 1st hyper-realistic PMU — refined, natural-looking results with careful mapping, calm technique, and thoughtful aftercare.
+          </p>
+          <p className="mt-3 max-w-2xl font-body text-[13px] leading-[1.75] text-[color:var(--color-charcoal)]/70">
+            Keywords: best PMU services in India.
           </p>
           <p className="mt-3 font-body text-[13px] leading-[1.75] text-[color:var(--color-charcoal)]/70">
             Prior appointment is mandatory.

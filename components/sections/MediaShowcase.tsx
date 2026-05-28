@@ -27,11 +27,11 @@ const items: MediaItem[] = [
     downloadName: "mayon-clinic-reel-2.mp4",
   },
   {
-    title: "Laser — quick GIF",
-    description: "Short laser visual. Replace with your real laser GIF/MP4 anytime.",
-    kind: "gif",
-    src: "/images/treatments/laser.png",
-    downloadName: "mayon-laser.png",
+    title: "Laser — treatment demo video",
+    description: "Laser content slot. Replace this file with your real laser MP4 anytime.",
+    kind: "video",
+    src: "/videos/model%204.mp4",
+    downloadName: "mayon-laser-demo.mp4",
   },
   {
     title: "Cracked heel — treatment photo",
@@ -39,6 +39,20 @@ const items: MediaItem[] = [
     kind: "gif",
     src: "/images/treatments/heel-foot.png",
     downloadName: "mayon-heel-foot.png",
+  },
+  {
+    title: "Trico Detox — scalp detox video",
+    description: "Trico Detox content slot. Replace this file with your real Trico Detox MP4 anytime.",
+    kind: "video",
+    src: "/videos/model%203.mp4",
+    downloadName: "mayon-trico-detox.mp4",
+  },
+  {
+    title: "Body Contouring — hip inch-tape image",
+    description: "Replace with your real hip inch-tape measurement image (before/after or measurement).",
+    kind: "gif",
+    src: "/images/Body%20Contouring/UHYflCKpXTa8Z1q9kkIEAR2Wuw-171Y3GHNG4_SvC0N-68ir8Vk_0nDYVXb4gUQQ07ibCdebsrDd3Jm73NFzyaa-_71lckyU4mCHMU38D2hpwRuXkHFN_WnGl0C4KWuQYNx4rRQh7jXVrrWiCw06MjBoJ9G0M3ZQo6-AC34dh12yuzz2cryq6vyjsBGMdMxY.jpg",
+    downloadName: "mayon-body-hip-inch-tape.jpg",
   },
   
 ];
