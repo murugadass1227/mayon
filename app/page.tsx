@@ -9,10 +9,16 @@ import WhatsAppFAB from "../components/layout/WhatsAppFAB";
 import MarqueeText from "../components/ui/MarqueeText";
 import Hero from "../components/sections/Hero";
 import About from "../components/sections/About";
+import CredibilityStrip from "@/components/sections/CredibilityStrip";
 import WhyChooseUs from "../components/sections/WhyChooseUs";
 import TreatmentsOverview from "../components/sections/TreatmentsOverview";
 import Transformations from "../components/sections/Transformations";
 import InsideMayon from "../components/sections/InsideMayon";
+import MediaShowcase from "@/components/sections/MediaShowcase";
+import SkinTreatments from "@/components/sections/SkinTreatments";
+import ScalpTherapies from "@/components/sections/ScalpTherapies";
+import LaserTreatments from "@/components/sections/LaserTreatments";
+import BodyContouring from "@/components/sections/BodyContouring";
 import BookingForm from "../components/sections/BookingForm";
 import FindUs from "../components/sections/FindUs";
 import AllTreatments from "../components/sections/AllTreatments";
@@ -20,6 +26,9 @@ import FinalCTA from "../components/sections/FinalCTA";
 import BlogPreview from "../components/sections/BlogPreview";
 import SmoothScroll from "../components/layout/SmoothScroll";
 import { initGSAP } from "../lib/gsap";
+import PMU from "../components/sections/PMU";
+import ParamedicalPMU from "../components/sections/ParamedicalPMU";
+import SMP from "../components/sections/SMP";
 
 const Testimonials = dynamic(() => import("../components/sections/Testimonials"), { ssr: false });
 const FAQ = dynamic(() => import("../components/sections/FAQ"), { ssr: false });
@@ -153,12 +162,19 @@ export default function Page() {
 
       <main>
         <Hero />
+        <CredibilityStrip />
         <MarqueeText text={MARQUEE_MID} />
+        <InsideMayon />
         <WhyChooseUs />
         <About />
         <TreatmentsOverview />
+        <SkinTreatments />
+        <ScalpTherapies />
+        <LaserTreatments />
+        <BodyContouring />
         <Transformations />
-        <InsideMayon />
+        
+        <MediaShowcase />
         <Testimonials />
         <BookingForm />
         <FindUs />
@@ -166,6 +182,9 @@ export default function Page() {
         <AllTreatments />
         <BlogPreview />
         <FAQ />
+        <PMU />
+        <ParamedicalPMU />
+        <SMP />
         <Footer />
       </main>
     </>

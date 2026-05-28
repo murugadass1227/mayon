@@ -266,6 +266,15 @@ video {
   outline-offset: 3px;
 }
 
+/* Hide scrollbars but keep scrolling (mobile overlays, carousels, etc.) */
+.no-scrollbar {
+  -ms-overflow-style: none; /* IE/Edge legacy */
+  scrollbar-width: none; /* Firefox */
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none; /* Chrome/Safari */
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

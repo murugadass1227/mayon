@@ -64,6 +64,9 @@ export default function BookingForm() {
             <p className="mt-5 font-body text-[16px] leading-[1.85] text-[color:var(--color-charcoal)]/78">
               Pick a date, choose a treatment, and we&apos;ll receive your appointment request directly on WhatsApp.
             </p>
+            <p className="mt-3 font-body text-[13px] leading-[1.75] text-[color:var(--color-charcoal)]/70">
+              Prior appointment is mandatory.
+            </p>
           </motion.div>
 
           <motion.form

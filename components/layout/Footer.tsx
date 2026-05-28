@@ -5,8 +5,9 @@ import Image from "next/image";
 import { CLINIC } from "@/lib/contact";
 
 const clinicLinks = [
-  { label: "About Us", href: "#about" },
-  { label: "Contact", href: "#contact" },
+  { label: "About Us", href: "/about" },
+  { label: "Contact Us", href: "/contact" },
+  { label: "Privacy Policy", href: "/privacy-policy" },
   { label: "FAQ", href: "#faq" },
 ];
 
@@ -16,6 +17,7 @@ const treatmentLinks = [
   { label: "Hair & Scalp", href: "#all-treatments" },
   { label: "Laser Therapies", href: "#all-treatments" },
   { label: "Body Contouring", href: "#all-treatments" },
+  { label: "PMU Page", href: "/pmu" },
 ];
 
 function Logo() {
@@ -93,12 +95,20 @@ export default function Footer() {
           <p className="font-body text-[12px] uppercase tracking-[0.18em] text-white/55">
             © {new Date().getFullYear()} MAYON Aesthetic Centre
           </p>
-          <Link
-            href="/"
-            className="focus-luxury rounded-md px-1 py-1 font-body text-[12px] uppercase tracking-[0.18em] text-white/55 hover:text-white/80"
-          >
-            Crafted with precision · Doctor-led care
-          </Link>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <Link
+              href="/privacy-policy"
+              className="focus-luxury rounded-md px-1 py-1 font-body text-[12px] uppercase tracking-[0.18em] text-white/55 hover:text-white/80"
+            >
+              Privacy Policy
+            </Link>
+            <Link
+              href="/"
+              className="focus-luxury rounded-md px-1 py-1 font-body text-[12px] uppercase tracking-[0.18em] text-white/55 hover:text-white/80"
+            >
+              Crafted with precision · Doctor-led care
+            </Link>
+          </div>
         </div>
       </div>
     </footer>

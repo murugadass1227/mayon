@@ -1,8 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import { motion } from "framer-motion";
 import { fadeInUp, staggerContainer } from "@/lib/animations";
+import RotatingImage from "@/components/ui/RotatingImage";
 
 const treatments = [
   { title: "Cryolipolysis", desc: "Targeted sculpting with controlled cooling — designed for subtle refinement." },
@@ -58,14 +58,14 @@ export default function BodyContouring() {
 
           <motion.div variants={fadeInUp} className="lg:col-span-6">
             <div className="relative overflow-hidden rounded-[28px]">
-              <Image
-                src="/images/body-contouring.jpg"
-                alt="Luxury body contouring experience"
-                width={1400}
-                height={980}
-                className="h-full w-full object-cover"
-                sizes="(max-width: 1024px) 92vw, 860px"
-              />
+              <div className="relative h-[360px] w-full sm:h-[420px] lg:h-[520px]">
+                <RotatingImage
+                  folder="Body Contouring"
+                  alt="Luxury body contouring experience"
+                  className="absolute inset-0"
+                  sizes="(max-width: 1024px) 92vw, 860px"
+                />
+              </div>
               <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(0,0,0,0.20),transparent_60%)]" />
             </div>
           </motion.div>

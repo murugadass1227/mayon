@@ -11,28 +11,37 @@ type NavItem = { label: string; href: string };
 
 const navItems: NavItem[] = [
   { label: "Home", href: "#top" },
-  { label: "About", href: "#about" },
-  { label: "PMU", href: "#pmu" },
+
+  { label: "Services", href: "#all-treatments" },
   { label: "Skin", href: "#skin" },
   { label: "Scalp & Hair", href: "#scalp" },
   { label: "Laser", href: "#laser" },
   { label: "Body", href: "#body" },
+  { label: "Media", href: "#media" },
   { label: "Blog", href: "#blog" },
   { label: "Contact", href: "#contact" },
+  { label: "PMU", href: "/pmu" },
+  
 ];
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
-  const handleAnchor = (href: string, closeMenu?: boolean) => (e: React.MouseEvent) => {
-    if (href.startsWith("#") && href.length > 1) {
+  const handleAnchor =
+    (href: string, closeMenu?: boolean) =>
+    (e: React.MouseEvent) => {
+      if (!href.startsWith("#") || href.length < 2) return;
+
+      const target = document.querySelector(href);
+      if (!(target instanceof HTMLElement)) return;
+
       e.preventDefault();
       if (closeMenu) setOpen(false);
+
       // Defer scroll slightly so mobile overlay can animate out.
-      window.requestAnimationFrame(() => scrollToTarget(href));
-    }
-  };
+      window.requestAnimationFrame(() => scrollToTarget(target));
+    };
 
   useEffect(() => {
     const update = (y: number) => setScrolled(y > 8);
@@ -96,8 +105,8 @@ export default function Navbar() {
           </span>
         </Link>
 
-        <div className="pointer-events-none absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 xl:block">
-          <ul className="pointer-events-auto flex items-center gap-4 2xl:gap-6">
+        <div className="absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 xl:block">
+          <ul className="flex items-center gap-4 2xl:gap-6">
             {navItems.map((item) => (
               <li key={item.href}>
                 <a
@@ -141,12 +150,12 @@ export default function Navbar() {
       <AnimatePresence>
         {open ? (
           <motion.div
-            className="fixed inset-0 z-[60] bg-[#F7F6F0] xl:hidden"
+            className="fixed inset-0 z-[60] bg-[#F7F6F0] xl:hidden overflow-y-auto overscroll-contain no-scrollbar"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1, transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] } }}
             exit={{ opacity: 0, transition: { duration: 0.3, ease: [0.22, 1, 0.36, 1] } }}
           >
-            <div className="container-luxury flex h-full flex-col py-8">
+            <div className="container-luxury flex min-h-full flex-col py-8">
               <div className="flex items-center justify-between">
                 <div className="inline-flex items-center gap-3">
                   <Image
@@ -177,7 +186,7 @@ export default function Navbar() {
               </div>
 
               <motion.ul
-                className="mt-10 flex-1 space-y-1 overflow-y-auto"
+                className="mt-10 flex-1 space-y-1"
                 initial="hidden"
                 animate="show"
                 exit="hidden"

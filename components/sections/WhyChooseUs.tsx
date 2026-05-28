@@ -81,7 +81,7 @@ export default function WhyChooseUs() {
           <motion.div variants={fadeInUp} className="lg:col-span-5 lg:sticky lg:top-[108px]">
             <div className="relative overflow-hidden rounded-[28px]">
               <Image
-                src="/images/why-clinic.jpg"
+                src="/images/Laser%20Hair%20Removal/HBwDYmbbzLVyO-0abDB_LkJvhA_z9lhwYutP5SKQoYoaXp6ZzacHtKXTlJp_rCf-Wo1LzJ5mVjqN2dcETYSUCfVqd3T4yMb23Y2SSOYHLldW9UOnOsMr4VmdT_4AR5cX40BNJEE4xOu46dLdoc0S4yxT-xXW2k5loyMDaHFbjl8eJBjZeF2tdre4oJ0rAUVm.jpg"
                 alt="Luxury clinic interior at Mayon Aesthetic Centre"
                 width={900}
                 height={1100}

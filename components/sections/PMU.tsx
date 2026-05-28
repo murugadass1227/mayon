@@ -1,8 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import { motion } from "framer-motion";
 import { clipReveal, fadeInUp, staggerContainer } from "@/lib/animations";
+import RotatingImage from "@/components/ui/RotatingImage";
 
 const services = [
   "Microblading",
@@ -40,14 +40,15 @@ export default function PMU() {
           <div className="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
             <motion.div variants={clipReveal} className="lg:col-span-7">
               <div className="relative overflow-hidden rounded-[28px]">
-                <Image
-                  src="/images/pmu-editorial.jpg"
-                  alt="Editorial PMU"
-                  width={1400}
-                  height={980}
-                  className="h-full w-full object-cover"
-                  sizes="(max-width: 1024px) 92vw, 860px"
-                />
+                <div className="relative h-[360px] w-full sm:h-[420px] lg:h-[520px]">
+                  <RotatingImage
+                    folder="PMU — Permanent Makeup"
+                    alt="Editorial PMU"
+                    className="absolute inset-0"
+                    sizes="(max-width: 1024px) 92vw, 860px"
+                    priority
+                  />
+                </div>
                 <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(0,0,0,0.22),transparent_65%)]" />
               </div>
             </motion.div>

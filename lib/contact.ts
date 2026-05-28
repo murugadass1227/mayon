@@ -22,6 +22,7 @@ export function buildWhatsAppBookingMessage(data: {
   const lines = [
     "Hello Mayon Aesthetic Centre,",
     "I would like to book a consultation.",
+    "Prior appointment is mandatory.",
     "",
     `Name: ${data.name}`,
     `Phone: ${data.phone}`,

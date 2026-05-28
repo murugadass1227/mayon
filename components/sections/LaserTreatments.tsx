@@ -9,36 +9,42 @@ const lasers = [
     title: "Laser Hair Removal",
     desc: "Comfort-focused sessions for silky clarity and long-term ease.",
     imageSrc: "/images/laser-hair.jpg",
+    imageFolder: "Laser Hair Removal",
     tag: "Silky",
   },
   {
     title: "Skin Rejuvenation",
     desc: "Refined resurfacing to support tone, pores, and photodamage.",
     imageSrc: "/images/laser-rejuvenation.jpg",
+    imageFolder: "Skin Rejuvenation",
     tag: "Renew",
   },
   {
     title: "Pigmentation Treatment",
     desc: "Targeted correction for spots, sun marks, and unevenness.",
     imageSrc: "/images/laser-pigmentation.jpg",
+    imageFolder: "Pigmentation Treatment",
     tag: "Even",
   },
   {
     title: "Tattoo Removal",
     desc: "Gradual, careful fading with safety and skin integrity first.",
     imageSrc: "/images/laser-tattoo.jpg",
+    imageFolder: "Tattoo Removal",
     tag: "Fade",
   },
   {
     title: "Carbon Laser Peel",
     desc: "An instant polish for clarity, oil balance, and a smooth finish.",
     imageSrc: "/images/laser-carbon.jpg",
+    imageFolder: "Carbon Laser Peel",
     tag: "Polish",
   },
   {
     title: "Vascular Treatment",
     desc: "Precision care for redness and visible vessels with a calm approach.",
     imageSrc: "/images/laser-vascular.jpg",
+    imageFolder: "Vascular Treatment",
     tag: "Calm",
   },
 ];
@@ -71,6 +77,7 @@ export default function LaserTreatments() {
                 title={l.title}
                 description={l.desc}
                 imageSrc={l.imageSrc}
+                imageFolder={l.imageFolder}
                 tag={l.tag}
               />
             ))}

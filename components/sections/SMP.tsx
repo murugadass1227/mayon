@@ -1,11 +1,37 @@
 "use client";
 
-import Image from "next/image";
 import { motion } from "framer-motion";
 import BeforeAfterSlider from "../ui/BeforeAfterSlider";
 import { fadeInUp, staggerContainer } from "@/lib/animations";
+import RotatingImage from "@/components/ui/RotatingImage";
+import { useEffect, useState } from "react";
 
 export default function SMP() {
+  const [showBeforeAfter, setShowBeforeAfter] = useState(true);
+
+  useEffect(() => {
+    let ignore = false;
+    (async () => {
+      try {
+        const res = await fetch(
+          `/api/images?folder=${encodeURIComponent("SMP — Scalp Micropigmentation")}`,
+          { cache: "force-cache" }
+        );
+        if (!res.ok) return;
+        const data = (await res.json()) as { images?: unknown };
+        const list = Array.isArray(data.images) ? data.images.filter((x): x is string => typeof x === "string") : [];
+
+        // If we only have a single SMP image, the before/after slider is not useful.
+        if (!ignore) setShowBeforeAfter(list.length >= 2);
+      } catch {
+        // ignore
+      }
+    })();
+    return () => {
+      ignore = true;
+    };
+  }, []);
+
   return (
     <section id="smp" className="relative section-space bg-[color:var(--color-forest)] text-[color:var(--color-cream)]">
       <div className="absolute inset-0 pointer-events-none opacity-70 bg-[radial-gradient(circle_at_25%_25%,rgba(201,168,76,0.18),transparent_55%),radial-gradient(circle_at_80%_75%,rgba(245,240,232,0.08),transparent_50%)]" />
@@ -47,22 +73,24 @@ export default function SMP() {
           <motion.div variants={fadeInUp} className="lg:col-span-7">
             <div className="grid grid-cols-1 gap-6">
               <div className="relative overflow-hidden rounded-[28px]">
-                <Image
-                  src="/images/smp-cinematic.jpg"
-                  alt="Cinematic scalp visuals"
-                  width={1400}
-                  height={820}
-                  className="h-full w-full object-cover"
-                  sizes="(max-width: 1024px) 92vw, 860px"
-                />
+                <div className="relative h-[280px] w-full sm:h-[340px] lg:h-[360px]">
+                  <RotatingImage
+                    folder="SMP — Scalp Micropigmentation"
+                    alt="Cinematic scalp visuals"
+                    className="absolute inset-0"
+                    sizes="(max-width: 1024px) 92vw, 860px"
+                  />
+                </div>
                 <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(0,0,0,0.28),transparent_60%)]" />
               </div>
 
-              <BeforeAfterSlider
-                beforeSrc="/images/smp-before.jpg"
-                afterSrc="/images/smp-after.jpg"
-                alt="SMP before and after"
-              />
+              {showBeforeAfter ? (
+                <BeforeAfterSlider
+                  beforeSrc="/images/smp-before.jpg"
+                  afterSrc="/images/smp-after.jpg"
+                  alt="SMP before and after"
+                />
+              ) : null}
             </div>
           </motion.div>
         </motion.div>

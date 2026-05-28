@@ -6,26 +6,19 @@ import Autoplay from "embla-carousel-autoplay";
 import { motion, useReducedMotion } from "framer-motion";
 import { fadeInUp, staggerContainer } from "@/lib/animations";
 
-type ReelItem = {
-  url: string;
+type VideoItem = {
+  src: string;
   label: string;
 };
 
-const REELS: ReelItem[] = [
-  { url: "https://www.instagram.com/reel/DT-VFD4D2Jm/?igsh=MWs1eWpkcmp1YWZhZw==", label: "Mayon Reel 1" },
-  { url: "https://www.instagram.com/reel/DYmyDzOtxTl/?igsh=NWVrZmZ1dndwemxy", label: "Mayon Reel 2" },
-  { url: "https://www.instagram.com/reel/DYlu1r8zOqv/?igsh=MXFrYWFobHNqbTRtNg==", label: "Mayon Reel 3" },
-  { url: "https://www.instagram.com/reel/DYjxt99x2M2/?igsh=MXZiem04cXMzdzhzNw==", label: "Mayon Reel 4" },
-  { url: "https://www.instagram.com/reel/DYhdk7cxl7n/?igsh=M2VnbnV2aXdwZW43", label: "Mayon Reel 5" },
-  { url: "https://www.instagram.com/reel/DYbx2tQRmep/?igsh=Y3JxMXF6cGVkdGZ6", label: "Mayon Reel 6" },
-  { url: "https://www.instagram.com/reel/DYXH5SoRMMW/?igsh=MWR6NTl4OTJqdHRndA==", label: "Mayon Reel 7" },
-  { url: "https://www.instagram.com/reel/DYPTJm-xOL8/?igsh=MThiZXh4OHBkYTNjdQ==", label: "Mayon Reel 8" },
+// Hardcoded local videos from `public/videos/`
+const VIDEOS: VideoItem[] = [
+  { src: "/videos/Clinic%20Reel%20(1).mp4", label: "Clinic Reel 1" },
+  { src: "/videos/Clinic%20Reel%20(2).mp4", label: "Clinic Reel 2" },
+  { src: "/videos/Clinic%20Reel%203.mp4", label: "Clinic Reel 3" },
+  { src: "/videos/model%203.mp4", label: "Model 3" },
+  { src: "/videos/model%204.mp4", label: "Model 4" },
 ];
-
-function toEmbedUrl(url: string) {
-  const cleaned = url.split("?")[0].replace(/\/+$/, "");
-  return `${cleaned}/embed`;
-}
 
 function CornerFrame() {
   return (
@@ -52,67 +45,108 @@ function CornerFrame() {
 
 function PhoneFrame({
   title,
-  embedUrl,
+  src,
 }: {
   title: string;
-  embedUrl: string;
+  src: string;
 }) {
-  const [loaded, setLoaded] = useState(false);
-  const [crop, setCrop] = useState<{ heightPct: number; translatePct: number; scale: number }>({
-    heightPct: 230,
-    translatePct: -42,
-    scale: 1.12,
-  });
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const [ready, setReady] = useState(false);
+  const [playing, setPlaying] = useState(false);
+  const [muted, setMuted] = useState(true);
 
   useEffect(() => {
-    const mq = window.matchMedia("(min-width: 1024px)");
-    const apply = () => {
-      // Desktop embed tends to have more vertical room; mobile needs stronger crop.
-      setCrop(
-        mq.matches
-          ? { heightPct: 220, translatePct: 6, scale: 1.08 }
-          : { heightPct: 245, translatePct: 8, scale: 1.1 },
-      );
-    };
-    apply();
-    mq.addEventListener("change", apply);
-    return () => mq.removeEventListener("change", apply);
-  }, []);
+    // Reset state when slide changes / src changes
+    setReady(false);
+    setPlaying(false);
+    setMuted(true);
+  }, [src]);
 
   return (
-    <div className="relative px-4 py-4 sm:px-6 sm:py-6">
+    <div className="relative px-3 py-3 sm:px-4 sm:py-4">
       <CornerFrame />
       <div className="relative overflow-hidden rounded-[34px] bg-[#EFE5DB] shadow-[0_28px_80px_rgba(10,10,10,0.12)]">
         <div className="relative p-[10px] sm:p-[12px]">
           <div className="relative overflow-hidden rounded-[28px] bg-[#0b0f0d]/10 shadow-[inset_0_0_0_1px_rgba(0,0,0,0.06)]">
-            <div className="relative aspect-[9/16] w-full">
-              {/* Instagram embed includes top/bottom chrome; crop to show video-only frame */}
-              <div className="absolute inset-0 overflow-hidden">
-                <iframe
-                  title={title}
-                  src={embedUrl}
-                  className="absolute left-0 top-0 w-full"
-                  style={{
-                    height: `${crop.heightPct}%`,
-                    transform: `translateY(${crop.translatePct}%) scale(${crop.scale})`,
-                    transformOrigin: "center",
-                  }}
-                  loading="lazy"
-                  allow="encrypted-media; picture-in-picture; fullscreen"
-                  referrerPolicy="strict-origin-when-cross-origin"
-                  onLoad={() => setLoaded(true)}
-                />
-              </div>
+            {/* Fixed height keeps the row compact while preserving phone look */}
+            <div className="relative h-[420px] w-full sm:h-[460px] lg:h-[380px] 2xl:h-[400px]">
+              <video
+                ref={videoRef}
+                src={src}
+                playsInline
+                muted={muted}
+                preload="metadata"
+                className="absolute inset-0 h-full w-full object-cover"
+                onLoadedMetadata={() => setReady(true)}
+                onPlay={() => setPlaying(true)}
+                onPause={() => setPlaying(false)}
+                onEnded={() => setPlaying(false)}
+              />
 
-              {/* Loader overlay (never hides the iframe) */}
-              {!loaded ? (
-                <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-                  <div className="relative">
-                    <div className="absolute inset-0 rounded-full bg-[color:var(--color-gold)]/12 blur-xl" aria-hidden />
-                    <div className="h-11 w-11 rounded-full border border-[color:var(--color-gold)]/35 bg-white/70 shadow-[0_18px_45px_rgba(0,0,0,0.10)]" />
-                  </div>
-                </div>
-              ) : null}
+              {/* Loader overlay removed (it looked like a white circle on the video) */}
+
+              {/* Controls */}
+              <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-3">
+                <button
+                  type="button"
+                  className="focus-luxury inline-flex h-10 w-10 items-center justify-center rounded-full border border-[color:var(--color-gold)]/35 bg-[#F7F6F0]/85 text-[color:var(--color-forest)] shadow-[0_18px_45px_rgba(0,0,0,0.12)]"
+                  aria-label={playing ? "Pause video" : "Play video"}
+                  onClick={async () => {
+                    const el = videoRef.current;
+                    if (!el) return;
+                    if (el.paused) {
+                      try {
+                        await el.play();
+                      } catch {
+                        // ignore autoplay/play errors
+                      }
+                    } else {
+                      el.pause();
+                    }
+                  }}
+                >
+                  {playing ? (
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden>
+                      <path d="M7 6v12M17 6v12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                    </svg>
+                  ) : (
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden>
+                      <path d="M9 7l10 5-10 5V7z" fill="currentColor" />
+                    </svg>
+                  )}
+                </button>
+
+                <button
+                  type="button"
+                  className="focus-luxury inline-flex h-10 w-10 items-center justify-center rounded-full border border-[color:var(--color-gold)]/35 bg-[#F7F6F0]/85 text-[color:var(--color-forest)] shadow-[0_18px_45px_rgba(0,0,0,0.12)]"
+                  aria-label={muted ? "Unmute video" : "Mute video"}
+                  onClick={() => {
+                    setMuted((v) => !v);
+                  }}
+                >
+                  {muted ? (
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden>
+                      <path
+                        d="M11 5l-4 4H4v6h3l4 4V5zM16 9l4 6M20 9l-4 6"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  ) : (
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden>
+                      <path
+                        d="M11 5l-4 4H4v6h3l4 4V5zM16 9a4 4 0 010 6"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  )}
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -132,7 +166,7 @@ export default function InsideMayon() {
   );
 
   const plugins = useMemo(() => (reduceMotion ? [] : [autoplay.current]), [reduceMotion]);
-  const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true, align: "center" }, plugins);
+  const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true, align: "start" }, plugins);
 
   useEffect(() => {
     if (!emblaApi) return;
@@ -174,12 +208,12 @@ export default function InsideMayon() {
           <motion.div variants={fadeInUp} className="mt-10">
             <div ref={emblaRef} className="overflow-hidden">
               <div className="flex items-stretch">
-                {REELS.map((r) => (
+                {VIDEOS.map((r) => (
                   <div
-                    key={r.url}
-                    className="min-w-0 flex-[0_0_92%] sm:flex-[0_0_60%] lg:flex-[0_0_36%] 2xl:flex-[0_0_32%]"
+                    key={r.src}
+                    className="min-w-0 flex-[0_0_78%] sm:flex-[0_0_48%] lg:flex-[0_0_25%]"
                   >
-                    <PhoneFrame title={r.label} embedUrl={toEmbedUrl(r.url)} />
+                    <PhoneFrame title={r.label} src={r.src} />
                   </div>
                 ))}
               </div>

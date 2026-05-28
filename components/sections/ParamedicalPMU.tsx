@@ -9,36 +9,42 @@ const treatments = [
     title: "Scar Camouflage",
     description: "Tone-matched pigment work designed to soften visible contrast and restore visual continuity.",
     imageSrc: "/images/paramedical-scar.jpg",
+    imageFolder: "Scar Camouflage",
     tag: "Precision",
   },
   {
     title: "Areola Restoration",
     description: "A delicate approach that prioritises realism, symmetry, and refined colour theory.",
     imageSrc: "/images/paramedical-areola.jpg",
+    imageFolder: "Areola Restoration",
     tag: "Artistry",
   },
   {
     title: "Stretch Mark Camouflage",
     description: "Subtle blending to reduce contrast and support a smoother, more even appearance.",
     imageSrc: "/images/paramedical-stretch.jpg",
+    imageFolder: "Stretch Mark Camouflage",
     tag: "Refinement",
   },
   {
     title: "Vitiligo Camouflage",
     description: "Carefully customised pigments to help soften boundaries and create a more balanced look.",
     imageSrc: "/images/paramedical-vitiligo.jpg",
+    imageFolder: "Vitiligo Camouflage",
     tag: "Calm",
   },
   {
     title: "Post-surgical Tattooing",
     description: "Restorative detailing guided by clinical judgement and respectful, minimal technique.",
     imageSrc: "/images/paramedical-surgical.jpg",
+    imageFolder: "Post-Surgical Tattooing",
     tag: "Doctor-Led",
   },
   {
     title: "Skin Tone Correction",
     description: "Advanced colour correction for nuanced results that remain elegant under natural light.",
     imageSrc: "/images/paramedical-tone.jpg",
+    imageFolder: "Skin Tone Correction",
     tag: "Balance",
   },
 ];
@@ -71,6 +77,7 @@ export default function ParamedicalPMU() {
                 title={t.title}
                 description={t.description}
                 imageSrc={t.imageSrc}
+                imageFolder={t.imageFolder}
                 tag={t.tag}
               />
             ))}

@@ -1,8 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import { motion } from "framer-motion";
 import { fadeInUp, staggerContainer } from "@/lib/animations";
+import RotatingImage from "@/components/ui/RotatingImage";
 
 const therapies = [
   { title: "PRP Hair", desc: "Targeted regenerative support for density, strength, and scalp vitality." },
@@ -46,14 +46,14 @@ export default function ScalpTherapies() {
 
           <motion.div variants={fadeInUp} className="lg:col-span-7">
             <div className="relative overflow-hidden rounded-[28px]">
-              <Image
-                src="/images/scalp-therapy.jpg"
-                alt="Scalp therapy consultation"
-                width={1400}
-                height={980}
-                className="h-full w-full object-cover"
-                sizes="(max-width: 1024px) 92vw, 860px"
-              />
+              <div className="relative h-[360px] w-full sm:h-[420px] lg:h-[520px]">
+                <RotatingImage
+                  folder="Scalp Therapies"
+                  alt="Scalp therapy consultation"
+                  className="absolute inset-0"
+                  sizes="(max-width: 1024px) 92vw, 860px"
+                />
+              </div>
               <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(0,0,0,0.18),transparent_65%)]" />
             </div>
           </motion.div>

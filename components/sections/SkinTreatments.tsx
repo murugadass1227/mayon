@@ -9,36 +9,42 @@ const treatments = [
     title: "HydraFacial",
     description: "A luminous reset — deep hydration and refined glow with minimal downtime.",
     imageSrc: "/images/skin-hydra.jpg",
+    imageFolder: "HydraFacial  Glow Treatments",
     tag: "Glow",
   },
   {
     title: "Chemical Peels",
     description: "Balanced resurfacing to smooth texture, brighten tone, and keep the finish sophisticated.",
     imageSrc: "/images/skin-peel.jpg",
+    imageFolder: "Chemical Peels  Skin Refinement",
     tag: "Refine",
   },
   {
     title: "Microneedling",
     description: "Precision stimulation to support collagen and elevate skin texture naturally over time.",
     imageSrc: "/images/skin-needling.jpg",
+    imageFolder: "Microneedling  Texture Enhancement",
     tag: "Texture",
   },
   {
     title: "PRP Therapy",
     description: "Regenerative care designed to enhance clarity, firmness, and vitality with your own biology.",
     imageSrc: "/images/skin-prp.jpg",
+    imageFolder: "PRP Therapy  Regenerative Care",
     tag: "Regenerate",
   },
   {
     title: "Dermaplaning",
     description: "A soft, editorial polish for smoothness and enhanced product absorption.",
     imageSrc: "/images/skin-dermaplaning.jpg",
+    imageFolder: "Dermaplaning  Editorial Polish",
     tag: "Polish",
   },
   {
     title: "LED Therapy",
     description: "Calming light-based support to soothe and refresh, perfect after advanced treatments.",
     imageSrc: "/images/skin-led.jpg",
+    imageFolder: "LED Therapy  Calm & Recovery",
     tag: "Calm",
   },
 ];
@@ -73,6 +79,7 @@ export default function SkinTreatments() {
                 title={t.title}
                 description={t.description}
                 imageSrc={t.imageSrc}
+                imageFolder={t.imageFolder}
                 tag={t.tag}
               />
             ))}

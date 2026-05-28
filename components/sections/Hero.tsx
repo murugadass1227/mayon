@@ -48,7 +48,7 @@ export default function Hero() {
       <div className="absolute inset-0 z-0">
         <div className="absolute inset-0 lg:left-[32%]">
           <Image
-            src="/images/hero-portrait.jpg"
+            src="/images/Skin%20Rejuvenation/GyBL7J49yiiHihbGBcmgaLRNktrZ3V8BwEuNOs-cnJTKSd1PEt-6UkXO6MXQB2vjb4HzAhlvTlnDyQY2rIpi3tsCATxLCXDKVRvigjpSZ1SafsY2rKsMP96ZGRItGZCfW9BwAO5zK0M8X6fDo6JKzXQxggN5xxyBsZKDyvJmy3iwOFu-EhOuLSksMxU2Q-D2.jpg"
             alt="Luxury aesthetic portrait at Mayon Aesthetic Centre"
             fill
             priority
