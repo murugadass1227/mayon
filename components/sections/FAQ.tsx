@@ -3,29 +3,7 @@
 import * as Accordion from "@radix-ui/react-accordion";
 import { motion } from "framer-motion";
 import { fadeInUp, staggerContainer } from "@/lib/animations";
-
-const faqs = [
-  {
-    q: "Do results look natural?",
-    a: "Yes — our aesthetic is refined, never overdone. Every plan is mapped to your features and your comfort with change.",
-  },
-  {
-    q: "Who performs the treatments?",
-    a: "Mayon is doctor-led. Depending on the service, treatments are performed or supervised with clinical precision and strict protocols.",
-  },
-  {
-    q: "Is there downtime?",
-    a: "Downtime varies by treatment. We prioritise realistic timelines and aftercare that protects your results while keeping your routine practical.",
-  },
-  {
-    q: "How many sessions will I need?",
-    a: "It depends on your baseline and goal. During consultation, we create a clear plan — with session count, spacing, and expected progression.",
-  },
-  {
-    q: "Is PMU painful?",
-    a: "Comfort is part of luxury. We use appropriate numbing and calm technique, with breaks as needed — without compromising precision.",
-  },
-];
+import { FAQS } from "@/lib/site-content";
 
 function GoldIndicator() {
   return (
@@ -52,17 +30,14 @@ export default function FAQ() {
         >
           <motion.div variants={fadeInUp} className="max-w-2xl">
             <p className="label-luxury text-[color:var(--color-sage)]">FAQ</p>
-            <h2 className="mt-4 font-heading text-[40px] sm:text-[52px] lg:text-[62px] font-[700] tracking-[-0.03em] text-[color:var(--color-charcoal)]">
-              Clarity, with calm
+            <h2 className="mt-4 font-heading text-[40px] sm:text-[52px] lg:text-[58px] font-[700] tracking-[-0.03em] text-[color:var(--color-charcoal)]">
+              Frequently Asked Questions
             </h2>
-            <p className="mt-6 font-body text-[16px] sm:text-[18px] text-[color:var(--color-charcoal)]/78">
-              Thoughtful answers — so your decision feels confident, unhurried, and fully informed.
-            </p>
           </motion.div>
 
           <motion.div variants={fadeInUp} className="mt-12">
             <Accordion.Root type="single" collapsible className="space-y-3">
-              {faqs.map((f, idx) => (
+              {FAQS.map((f, idx) => (
                 <Accordion.Item
                   key={f.q}
                   value={`item-${idx}`}
@@ -113,4 +88,3 @@ export default function FAQ() {
     </section>
   );
 }
-

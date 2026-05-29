@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { fadeInUp, staggerContainer } from "@/lib/animations";
-import { CLINIC } from "@/lib/contact";
+import { FINAL_CTA } from "@/lib/site-content";
 
 export default function FinalCTA() {
   return (
@@ -38,17 +38,14 @@ export default function FinalCTA() {
           viewport={{ once: true, amount: 0.3 }}
           className="max-w-3xl"
         >
-          <motion.p variants={fadeInUp} className="label-luxury text-[color:var(--color-cream)]/75">
-            Begin Your Transformation
-          </motion.p>
           <motion.h2
             variants={fadeInUp}
-            className="mt-4 font-heading text-[44px] font-[600] leading-[1.08] tracking-[-0.02em] sm:text-[58px] lg:text-[68px]"
+            className="font-heading text-[44px] font-[600] leading-[1.08] tracking-[-0.02em] sm:text-[58px] lg:text-[68px]"
           >
-            Experience refined aesthetic excellence.
+            {FINAL_CTA.title}
           </motion.h2>
           <motion.p variants={fadeInUp} className="mt-6 font-body text-[16px] leading-[1.85] text-[color:var(--color-cream)]/80 sm:text-[18px]">
-            Discover advanced aesthetic treatments designed with luxury, precision and medical expertise.
+            {FINAL_CTA.description}
           </motion.p>
 
           <motion.div variants={fadeInUp} className="mt-10 flex flex-col gap-3 sm:flex-row">
@@ -56,13 +53,13 @@ export default function FinalCTA() {
               href="#booking"
               className="btn-luxury focus-luxury h-12 px-8 bg-[color:var(--color-gold)] text-[color:var(--color-forest)] shadow-[0_22px_60px_rgba(0,0,0,0.22)]"
             >
-              Book Your Personalized Consultation
+              {FINAL_CTA.cta}
             </a>
             <a
-              href="#treatments"
+              href="#all-treatments"
               className="btn-luxury focus-luxury h-12 px-8 border border-white/25 bg-white/10 text-[color:var(--color-cream)] hover:bg-white/16"
             >
-              All Treatments
+              Explore All Treatments
             </a>
           </motion.div>
         </motion.div>

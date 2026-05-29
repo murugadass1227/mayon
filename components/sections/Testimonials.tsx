@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import Autoplay from "embla-carousel-autoplay";
 import { motion } from "framer-motion";
@@ -53,10 +53,10 @@ function Stars() {
 
 function TestimonialCard({ name, quote }: Testimonial) {
   return (
-    <article className="glass-luxury flex h-full min-h-[300px] max-h-[300px] flex-col rounded-2xl border border-white/18 bg-white/12 p-6 shadow-[0_18px_60px_rgba(0,0,0,0.18)] sm:min-h-[320px] sm:max-h-[320px] sm:p-7 lg:min-h-[340px] lg:max-h-[340px]">
+    <article className="glass-luxury flex h-full min-h-[280px] flex-col rounded-2xl border border-white/18 bg-white/12 p-6 shadow-[0_18px_60px_rgba(0,0,0,0.18)] sm:min-h-[300px] sm:p-7">
       <Stars />
-      <div className="mt-5 min-h-0 flex-1">
-        <p className="line-clamp-6 font-body text-[15px] leading-[1.85] text-[color:var(--color-cream)]/82 sm:line-clamp-7 lg:line-clamp-8">
+      <div className="mt-5 min-h-0 flex-1 overflow-y-auto pr-1">
+        <p className="font-body text-[15px] leading-[1.85] text-[color:var(--color-cream)]/82">
           &ldquo;{quote}&rdquo;
         </p>
       </div>
@@ -68,32 +68,37 @@ function TestimonialCard({ name, quote }: Testimonial) {
 
 export default function Testimonials() {
   const autoplay = useRef(
-    Autoplay({ delay: 5200, stopOnInteraction: true, stopOnMouseEnter: true }),
+    Autoplay({ delay: 4500, stopOnInteraction: true, stopOnMouseEnter: true }),
   );
   const [emblaRef, emblaApi] = useEmblaCarousel(
     {
+      axis: "x",
       loop: true,
       align: "start",
       containScroll: "trimSnaps",
-      dragFree: false,
+      dragFree: true,
       skipSnaps: false,
     },
     [autoplay.current],
   );
+
+  const onSelect = useCallback(() => {
+    autoplay.current.reset();
+  }, []);
 
   const onPrev = useCallback(() => emblaApi?.scrollPrev(), [emblaApi]);
   const onNext = useCallback(() => emblaApi?.scrollNext(), [emblaApi]);
 
   useEffect(() => {
     if (!emblaApi) return;
-    const onSelect = () => {
-      autoplay.current.reset();
-    };
+    onSelect();
     emblaApi.on("select", onSelect);
+    emblaApi.on("reInit", onSelect);
     return () => {
       emblaApi.off("select", onSelect);
+      emblaApi.off("reInit", onSelect);
     };
-  }, [emblaApi]);
+  }, [emblaApi, onSelect]);
 
   return (
     <section id="testimonials" className="relative section-space bg-[color:var(--color-forest)] text-[color:var(--color-cream)]">
@@ -112,6 +117,7 @@ export default function Testimonials() {
               <h2 className="mt-4 font-heading text-[38px] font-[600] leading-[1.1] tracking-[-0.02em] sm:text-[48px]">
                 Loved by clients who value refined results.
               </h2>
+              
             </div>
 
             <div className="flex items-center gap-3">
@@ -119,34 +125,33 @@ export default function Testimonials() {
                 type="button"
                 onClick={onPrev}
                 className="focus-luxury rounded-full border border-white/25 bg-white/10 px-5 py-2 font-body text-[12px] font-[500] uppercase tracking-[0.14em] text-[color:var(--color-cream)] hover:bg-white/14"
-                aria-label="Previous testimonial"
+                aria-label="Scroll testimonials left"
               >
-                Prev
+                ← Left
               </button>
               <button
                 type="button"
                 onClick={onNext}
                 className="focus-luxury rounded-full border border-white/25 bg-white/10 px-5 py-2 font-body text-[12px] font-[500] uppercase tracking-[0.14em] text-[color:var(--color-cream)] hover:bg-white/14"
-                aria-label="Next testimonial"
+                aria-label="Scroll testimonials right"
               >
-                Next
+                Right →
               </button>
             </div>
           </motion.div>
 
-          <motion.div variants={fadeInUp} className="mt-12 -mx-4 sm:mx-0">
-            <p className="mb-4 px-4 font-body text-[11px] font-[500] uppercase tracking-[0.22em] text-[color:var(--color-cream)]/55 sm:px-0 lg:hidden">
-              Swipe to explore
-            </p>
+          {/* Single horizontal track — swipe / drag / scroll left → right */}
+          <motion.div variants={fadeInUp} className="mt-10 w-full">
             <div
-              className="cursor-grab overflow-hidden px-4 active:cursor-grabbing sm:px-0"
+              className="cursor-grab overflow-hidden touch-pan-x active:cursor-grabbing"
               ref={emblaRef}
+              data-lenis-prevent
             >
-              <div className="flex items-stretch gap-4">
+              <div className="flex items-stretch gap-5">
                 {testimonials.map((t) => (
                   <div
                     key={t.name}
-                    className="flex min-w-0 flex-[0_0_88%] flex-col sm:flex-[0_0_68%] lg:flex-[0_0_44%]"
+                    className="min-w-0 flex-[0_0_min(88vw,380px)] sm:flex-[0_0_min(72vw,420px)] lg:flex-[0_0_calc((100%-2.5rem)/2)] xl:flex-[0_0_calc((100%-5rem)/3)]"
                   >
                     <TestimonialCard name={t.name} quote={t.quote} />
                   </div>

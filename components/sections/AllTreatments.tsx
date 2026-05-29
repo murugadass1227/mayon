@@ -18,7 +18,7 @@ const groups = [
       "SMP — Scalp Micropigmentation",
       "Hairline Refinement",
       "Camouflage of Thinning",
-      "Vitiligo Camouflage",
+      "Vitiligo Camouflage Correction",
       "Scar Camouflage",
       "Stretch Mark Camouflage",
       "Areola Restoration",
@@ -72,8 +72,15 @@ const groups = [
     ],
   },
   {
-    title: "Body Contouring",
-    items: ["Double Chin", "Arms", "Abdomen", "Waistline & Flanks", "Thighs", "Custom Areas"],
+    title: "Body Contouring — Aqualyx",
+    items: [
+      "Aqualyx Fat Dissolving",
+      "Double Chin",
+      "Arms",
+      "Abdomen",
+      "Waistline",
+      "Thighs",
+    ],
   },
 ];
 

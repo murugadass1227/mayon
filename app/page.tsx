@@ -14,7 +14,6 @@ import WhyChooseUs from "../components/sections/WhyChooseUs";
 import TreatmentsOverview from "../components/sections/TreatmentsOverview";
 import Transformations from "../components/sections/Transformations";
 import InsideMayon from "../components/sections/InsideMayon";
-import MediaShowcase from "@/components/sections/MediaShowcase";
 import SkinTreatments from "@/components/sections/SkinTreatments";
 import ScalpTherapies from "@/components/sections/ScalpTherapies";
 import LaserTreatments from "@/components/sections/LaserTreatments";
@@ -34,10 +33,10 @@ const Testimonials = dynamic(() => import("../components/sections/Testimonials")
 const FAQ = dynamic(() => import("../components/sections/FAQ"), { ssr: false });
 
 const MARQUEE_TOP =
-  "Doctor-Led Aesthetic Centre ✦ Premium Skin · Hair · Laser · PMU · Slimming ✦ Advanced Medical-Grade Technology ✦ Personalized Treatment Plans ✦ Trusted by 10,000+ Clients ✦ Now Booking Premium Consultations ✦";
+  "Mayon Aesthetic Centre ✦ Premium Aesthetic • PMU • Skin • Hair • Laser ✦ Doctor-Led Care ✦ Global PMU Expertise ✦ Personalized Treatment Plans ✦ Now Booking Consultations ✦";
 
 const MARQUEE_MID =
-  "Doctor-Led Care ✦ Premium Aesthetic Centre ✦ Advanced Skin & Hair Therapies ✦ Painless Laser Technology ✦ Customized Slimming Programs ✦ Luxury Clinic Experience ✦ 10,000+ Happy Clients ✦";
+  "Doctor-Led PMU, GFC & Aqualyx ✦ Advanced Skin & Hair Technologies ✦ Luxury Clinical Experience ✦ Natural, Refined Results ✦";
 
 function Preloader() {
   const reduceMotion = useReducedMotion();
@@ -99,7 +98,7 @@ function Preloader() {
               </div>
 
               <p className="mt-5 text-center font-body text-[12px] font-[400] uppercase tracking-[0.32em] text-[color:var(--color-sage)]">
-                Luxury beauty meets precision
+                Where medical aesthetics meets luxury beauty
               </p>
             </div>
           </div>
@@ -164,27 +163,26 @@ export default function Page() {
         <Hero />
         <CredibilityStrip />
         <MarqueeText text={MARQUEE_MID} />
-        <InsideMayon />
-        <WhyChooseUs />
         <About />
+        <WhyChooseUs />
+        <InsideMayon />
         <TreatmentsOverview />
+        <PMU />
+        <SMP />
+        <ParamedicalPMU />
         <SkinTreatments />
         <ScalpTherapies />
         <LaserTreatments />
         <BodyContouring />
         <Transformations />
-        
-        <MediaShowcase />
+
         <Testimonials />
         <BookingForm />
         <FindUs />
-        <FinalCTA />
         <AllTreatments />
         <BlogPreview />
         <FAQ />
-        <PMU />
-        <ParamedicalPMU />
-        <SMP />
+        <FinalCTA />
         <Footer />
       </main>
     </>

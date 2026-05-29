@@ -65,15 +65,15 @@ const treatments: Treatment[] = [
     category: "Heel & Foot Care",
   },
   {
-    tag: "Slimming",
-    title: "Slimming & Body Contouring",
-    subtitle: "Non-invasive contouring tailored to your silhouette.",
+    tag: "Body",
+    title: "Aqualyx Body Contouring",
+    subtitle: "Doctor-led non-surgical fat dissolving.",
     description:
-      "Inch-loss, fat reduction and toning programs across waist, abdomen, arms, thighs and chin — refined and personalized.",
-    bullets: ["Inch-loss programs", "Targeted fat reduction", "Toning & sculpting"],
+      "Aqualyx targets stubborn localized fat deposits — double chin, arms, abdomen, waistline, and thighs — without surgery.",
+    bullets: ["Non-surgical contouring", "Stubborn fat pockets", "Doctor-led Aqualyx"],
     image: "/images/treatments/slimming.png",
-    exploreHref: "#all-treatments",
-    category: "Body Contouring",
+    exploreHref: "#body",
+    category: "Aqualyx Body Contouring",
   },
   {
     tag: "PMU",
@@ -83,7 +83,7 @@ const treatments: Treatment[] = [
       "Microblading, lip blush, eyeliner and paramedical pigmentation performed by a Guinness World Record PMU specialist with premium pigments and luxury healed results.",
     bullets: ["Microblading & ombré brows", "Lip blush & eyeliner PMU", "Paramedical camouflage"],
     image: "/images/treatments/pmu.png",
-    exploreHref: "#all-treatments",
+    exploreHref: "#pmu",
     category: "Permanent Makeup",
   },
 ];

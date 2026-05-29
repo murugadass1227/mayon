@@ -28,14 +28,14 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://www.mayonaestheticcentre.com"),
   title: "Mayon Aesthetic Centre | Premium Doctor-Led Treatments",
   description:
-    "Advanced aesthetic, PMU, skin, scalp and laser treatments — refined, doctor-led and crafted around you.",
+    "Mayon Aesthetic Centre — premium PMU, skin, hair, laser and doctor-led aesthetic treatments in Chennai. Where medical aesthetics meets luxury beauty.",
   alternates: {
     canonical: "/",
   },
   openGraph: {
     title: "Mayon Aesthetic Centre | Premium Doctor-Led Treatments",
     description:
-      "Luxury beauty meets precision medicine at Mayon Aesthetic Centre. Discover refined, doctor-led care.",
+      "Mayon Aesthetic Centre — premium PMU, skin, hair, laser and doctor-led aesthetic treatments in Chennai.",
     url: "https://www.mayonaestheticcentre.com",
     siteName: "Mayon Aesthetic Centre",
     locale: "en_IN",
@@ -63,7 +63,7 @@ const localBusinessSchema = {
   "@type": ["LocalBusiness", "MedicalClinic"],
   name: "Mayon Aesthetic Centre",
   description:
-    "Advanced aesthetic, PMU, skin, scalp and laser treatments — refined, doctor-led and crafted around you.",
+    "Mayon Aesthetic Centre — premium PMU, skin, hair, laser and doctor-led aesthetic treatments in Chennai. Where medical aesthetics meets luxury beauty.",
   url: "https://www.mayonaestheticcentre.com",
   image: "https://www.mayonaestheticcentre.com/images/og-mayon.svg",
   telephone: "+91-7200605707",

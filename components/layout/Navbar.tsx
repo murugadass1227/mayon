@@ -12,16 +12,16 @@ type NavItem = { label: string; href: string };
 const navItems: NavItem[] = [
   { label: "Home", href: "#top" },
 
-  { label: "Services", href: "#all-treatments" },
+  { label: "About", href: "#about" },
+ 
+  { label: "PMU", href: "#pmu" },
   { label: "Skin", href: "#skin" },
   { label: "Scalp & Hair", href: "#scalp" },
   { label: "Laser", href: "#laser" },
   { label: "Body", href: "#body" },
-  { label: "Media", href: "#media" },
+  
   { label: "Blog", href: "#blog" },
   { label: "Contact", href: "#contact" },
-  { label: "PMU", href: "/pmu" },
-  
 ];
 
 export default function Navbar() {

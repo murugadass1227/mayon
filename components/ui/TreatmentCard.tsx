@@ -7,18 +7,22 @@ import RotatingImage from "./RotatingImage";
 type TreatmentCardProps = {
   title: string;
   description: string;
+  descriptionFollowUp?: string;
   imageSrc: string;
   imageFolder?: string;
   tag?: string;
+  benefits?: string[];
   className?: string;
 };
 
 export default function TreatmentCard({
   title,
   description,
+  descriptionFollowUp,
   imageSrc,
   imageFolder,
   tag,
+  benefits,
   className,
 }: TreatmentCardProps) {
   return (
@@ -58,6 +62,19 @@ export default function TreatmentCard({
       <div className="px-5 py-5">
         <h3 className="font-heading text-[20px] sm:text-[22px] font-[600] text-[color:var(--color-charcoal)]">{title}</h3>
         <p className="mt-3 font-body text-[15px] leading-[1.9] text-[color:var(--color-charcoal)]/75">{description}</p>
+        {descriptionFollowUp ? (
+          <p className="mt-3 font-body text-[15px] leading-[1.9] text-[color:var(--color-charcoal)]/75">{descriptionFollowUp}</p>
+        ) : null}
+        {benefits && benefits.length > 0 ? (
+          <ul className="mt-4 space-y-2 border-t border-[color:var(--color-charcoal)]/8 pt-4">
+            {benefits.map((b) => (
+              <li key={b} className="flex items-start gap-2 font-body text-[14px] leading-[1.7] text-[color:var(--color-charcoal)]/78">
+                <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[color:var(--color-gold)]" aria-hidden />
+                {b}
+              </li>
+            ))}
+          </ul>
+        ) : null}
       </div>
     </motion.article>
   );

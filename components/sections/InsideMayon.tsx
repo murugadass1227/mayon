@@ -5,20 +5,10 @@ import useEmblaCarousel from "embla-carousel-react";
 import Autoplay from "embla-carousel-autoplay";
 import { motion, useReducedMotion } from "framer-motion";
 import { fadeInUp, staggerContainer } from "@/lib/animations";
+import { resolveInsideMayonVideos } from "@/lib/inside-mayon-videos";
+import { INSIDE_MAYON_VIDEOS } from "@/lib/site-content";
 
-type VideoItem = {
-  src: string;
-  label: string;
-};
-
-// Hardcoded local videos from `public/videos/`
-const VIDEOS: VideoItem[] = [
-  { src: "/videos/Clinic%20Reel%20(1).mp4", label: "Clinic Reel 1" },
-  { src: "/videos/Clinic%20Reel%20(2).mp4", label: "Clinic Reel 2" },
-  { src: "/videos/Clinic%20Reel%203.mp4", label: "Clinic Reel 3" },
-  { src: "/videos/model%203.mp4", label: "Model 3" },
-  { src: "/videos/model%204.mp4", label: "Model 4" },
-];
+const VIDEOS = resolveInsideMayonVideos(INSIDE_MAYON_VIDEOS);
 
 function CornerFrame() {
   return (
@@ -46,20 +36,20 @@ function CornerFrame() {
 function PhoneFrame({
   title,
   src,
+  poster,
 }: {
   title: string;
   src: string;
+  poster?: string;
 }) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
-  const [ready, setReady] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [muted, setMuted] = useState(true);
 
   useEffect(() => {
-    // Reset state when slide changes / src changes
-    setReady(false);
     setPlaying(false);
     setMuted(true);
+    videoRef.current?.pause();
   }, [src]);
 
   return (
@@ -68,24 +58,20 @@ function PhoneFrame({
       <div className="relative overflow-hidden rounded-[34px] bg-[#EFE5DB] shadow-[0_28px_80px_rgba(10,10,10,0.12)]">
         <div className="relative p-[10px] sm:p-[12px]">
           <div className="relative overflow-hidden rounded-[28px] bg-[#0b0f0d]/10 shadow-[inset_0_0_0_1px_rgba(0,0,0,0.06)]">
-            {/* Fixed height keeps the row compact while preserving phone look */}
             <div className="relative h-[420px] w-full sm:h-[460px] lg:h-[380px] 2xl:h-[400px]">
               <video
                 ref={videoRef}
                 src={src}
+                poster={poster}
                 playsInline
                 muted={muted}
-                preload="metadata"
+                preload="none"
                 className="absolute inset-0 h-full w-full object-cover"
-                onLoadedMetadata={() => setReady(true)}
                 onPlay={() => setPlaying(true)}
                 onPause={() => setPlaying(false)}
                 onEnded={() => setPlaying(false)}
               />
 
-              {/* Loader overlay removed (it looked like a white circle on the video) */}
-
-              {/* Controls */}
               <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-3">
                 <button
                   type="button"
@@ -210,10 +196,10 @@ export default function InsideMayon() {
               <div className="flex items-stretch">
                 {VIDEOS.map((r) => (
                   <div
-                    key={r.src}
+                    key={r.key}
                     className="min-w-0 flex-[0_0_78%] sm:flex-[0_0_48%] lg:flex-[0_0_25%]"
                   >
-                    <PhoneFrame title={r.label} src={r.src} />
+                    <PhoneFrame title={r.label} src={r.src} poster={r.poster} />
                   </div>
                 ))}
               </div>
@@ -224,4 +210,3 @@ export default function InsideMayon() {
     </section>
   );
 }
-

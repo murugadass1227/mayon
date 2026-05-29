@@ -3,12 +3,7 @@
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { fadeInUp, staggerContainer } from "@/lib/animations";
-
-const stats = [
-  { value: "12+", label: "Years Expertise" },
-  { value: "8K+", label: "Refined Results" },
-  { value: "100%", label: "Doctor-Led" },
-];
+import { CLINIC_TAGLINE, HERO, HERO_STATS } from "@/lib/site-content";
 
 function ArrowIcon() {
   return (
@@ -33,7 +28,6 @@ export default function Hero() {
       className="relative min-h-[100dvh] overflow-hidden bg-[#F7F6F0] pt-[76px] sm:pt-[88px]"
       aria-label="Hero"
     >
-      {/* Subtle dot grid — matches mayonaesthetics.lovable.app */}
       <div
         className="pointer-events-none absolute inset-0 z-[1] opacity-[0.35]"
         aria-hidden
@@ -44,20 +38,18 @@ export default function Hero() {
         }}
       />
 
-      {/* Portrait — full-bleed right on desktop, soft banner on mobile */}
       <div className="absolute inset-0 z-0">
         <div className="absolute inset-0 lg:left-[32%]">
           <Image
-            src="/images/Skin%20Rejuvenation/GyBL7J49yiiHihbGBcmgaLRNktrZ3V8BwEuNOs-cnJTKSd1PEt-6UkXO6MXQB2vjb4HzAhlvTlnDyQY2rIpi3tsCATxLCXDKVRvigjpSZ1SafsY2rKsMP96ZGRItGZCfW9BwAO5zK0M8X6fDo6JKzXQxggN5xxyBsZKDyvJmy3iwOFu-EhOuLSksMxU2Q-D2.jpg"
+            src="/images/heropage.jpg"
             alt="Luxury aesthetic portrait at Mayon Aesthetic Centre"
             fill
             priority
-            className="object-cover object-[70%_center] sm:object-[65%_center] lg:object-right"
+            className="object-cover object-[center_20%] sm:object-[65%_center] lg:object-[right_center]"
             sizes="100vw"
           />
         </div>
 
-        {/* Cream wash + readable text zone */}
         <div className="absolute inset-0 bg-[linear-gradient(105deg,#F7F6F0_0%,#F7F6F0_38%,rgba(247,246,240,0.92)_48%,rgba(247,246,240,0.55)_58%,rgba(247,246,240,0.15)_72%,transparent_88%)]" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_15%_40%,rgba(245,240,232,0.95),transparent_55%)] lg:hidden" />
         <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(247,246,240,0.4)_0%,transparent_35%,transparent_70%,rgba(247,246,240,0.85)_100%)] md:hidden" />
@@ -65,39 +57,45 @@ export default function Hero() {
 
       <div className="container-luxury relative z-[2] flex min-h-[calc(100dvh-76px)] flex-col justify-center py-10 sm:min-h-[calc(100dvh-88px)] sm:py-14 lg:py-16">
         <motion.div
-          className="max-w-[640px]"
+          className="max-w-[680px]"
           variants={staggerContainer(0.08, 0.1)}
           initial="hidden"
           animate="show"
         >
           <motion.div variants={fadeInUp} className="flex items-center gap-4">
             <span className="h-px w-10 bg-[color:var(--color-charcoal)]/25 sm:w-14" aria-hidden />
-            <p className="font-body text-[11px] font-[500] uppercase tracking-[0.28em] text-[#5C5C5C] sm:text-[12px]">
-              Premium Aesthetic Centre
+            <p className="font-body text-[10px] font-[500] uppercase tracking-[0.22em] text-[#5C5C5C] sm:text-[11px]">
+              {CLINIC_TAGLINE}
             </p>
           </motion.div>
 
           <motion.h1
             variants={fadeInUp}
-            className="mt-6 font-heading text-[38px] font-[600] leading-[1.08] tracking-[-0.02em] text-[color:var(--color-charcoal)] sm:text-[48px] md:text-[56px] lg:text-[62px] xl:text-[68px]"
+            className="mt-6 font-heading text-[34px] font-[600] leading-[1.1] tracking-[-0.02em] text-[color:var(--color-charcoal)] sm:text-[44px] md:text-[52px] lg:text-[58px]"
           >
-            Where{" "}
-            <em className="font-heading text-[1.05em] font-[400] italic text-[color:var(--color-charcoal)]">
-              medical aesthetics
-            </em>{" "}
-            meets{" "}
-            <em className="font-heading text-[1.05em] font-[400] italic text-[color:var(--color-charcoal)]">
-              luxury
-            </em>{" "}
-            beauty.
+            {HERO.title}
           </motion.h1>
 
-          <motion.p
-            variants={fadeInUp}
-            className="mt-6 max-w-[520px] font-body text-[15px] font-[400] leading-[1.85] text-[#4A4A4A] sm:text-[16px] md:text-[17px]"
-          >
-            Advanced aesthetic, PMU, skin, scalp and laser treatments — refined, doctor-led and crafted around you.
-          </motion.p>
+          {HERO.paragraphs.map((p) => (
+            <motion.p
+              key={p.slice(0, 40)}
+              variants={fadeInUp}
+              className="mt-4 max-w-[600px] font-body text-[15px] font-[400] leading-[1.85] text-[#4A4A4A] sm:text-[16px]"
+            >
+              {p}
+            </motion.p>
+          ))}
+
+          <motion.div variants={fadeInUp} className="mt-6 flex flex-wrap gap-2">
+            {HERO.trustLines.map((line) => (
+              <span
+                key={line}
+                className="rounded-full border border-[color:var(--color-charcoal)]/12 bg-white/60 px-4 py-2 font-body text-[10px] font-[500] uppercase tracking-[0.1em] text-[color:var(--color-charcoal)]/80 sm:text-[11px]"
+              >
+                {line}
+              </span>
+            ))}
+          </motion.div>
 
           <motion.div
             variants={fadeInUp}
@@ -125,13 +123,24 @@ export default function Hero() {
                 Explore Treatments
               </span>
             </motion.a>
+
+            <motion.a
+              href="#booking"
+              className="btn-luxury focus-luxury inline-flex h-12 items-center justify-center rounded-full border border-[color:var(--color-forest)]/30 bg-[color:var(--color-forest)]/8 px-7 text-[color:var(--color-forest)] hover:bg-[color:var(--color-forest)]/12"
+              whileHover={reduceMotion ? undefined : { scale: 1.02 }}
+              whileTap={reduceMotion ? undefined : { scale: 0.98 }}
+            >
+              <span className="font-body text-[12px] font-[500] uppercase tracking-[0.14em]">
+                Schedule Appointment
+              </span>
+            </motion.a>
           </motion.div>
 
           <motion.div
             variants={fadeInUp}
             className="mt-10 grid grid-cols-3 gap-3 border-t border-[color:var(--color-charcoal)]/10 pt-8 sm:mt-12 sm:max-w-[520px] sm:gap-6"
           >
-            {stats.map((s) => (
+            {HERO_STATS.map((s) => (
               <div key={s.label} className="text-left">
                 <p className="font-heading text-[26px] font-[700] tracking-[-0.02em] text-[color:var(--color-forest)] sm:text-[30px]">
                   {s.value}

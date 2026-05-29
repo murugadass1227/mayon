@@ -2,52 +2,9 @@
 
 import { motion } from "framer-motion";
 import TreatmentCard from "../ui/TreatmentCard";
+import ServiceBlock from "@/components/ui/ServiceBlock";
 import { fadeInUp, staggerContainer } from "@/lib/animations";
-
-const treatments = [
-  {
-    title: "HydraFacial",
-    description: "A luminous reset — deep hydration and refined glow with minimal downtime.",
-    imageSrc: "/images/skin-hydra.jpg",
-    imageFolder: "HydraFacial  Glow Treatments",
-    tag: "Glow",
-  },
-  {
-    title: "Chemical Peels",
-    description: "Balanced resurfacing to smooth texture, brighten tone, and keep the finish sophisticated.",
-    imageSrc: "/images/skin-peel.jpg",
-    imageFolder: "Chemical Peels  Skin Refinement",
-    tag: "Refine",
-  },
-  {
-    title: "Microneedling",
-    description: "Precision stimulation to support collagen and elevate skin texture naturally over time.",
-    imageSrc: "/images/skin-needling.jpg",
-    imageFolder: "Microneedling  Texture Enhancement",
-    tag: "Texture",
-  },
-  {
-    title: "PRP Therapy",
-    description: "Regenerative care designed to enhance clarity, firmness, and vitality with your own biology.",
-    imageSrc: "/images/skin-prp.jpg",
-    imageFolder: "PRP Therapy  Regenerative Care",
-    tag: "Regenerate",
-  },
-  {
-    title: "Dermaplaning",
-    description: "A soft, editorial polish for smoothness and enhanced product absorption.",
-    imageSrc: "/images/skin-dermaplaning.jpg",
-    imageFolder: "Dermaplaning  Editorial Polish",
-    tag: "Polish",
-  },
-  {
-    title: "LED Therapy",
-    description: "Calming light-based support to soothe and refresh, perfect after advanced treatments.",
-    imageSrc: "/images/skin-led.jpg",
-    imageFolder: "LED Therapy  Calm & Recovery",
-    tag: "Calm",
-  },
-];
+import { SKIN_MAIN, SKIN_BACK, SKIN_FOOT } from "@/lib/site-content";
 
 export default function SkinTreatments() {
   return (
@@ -59,34 +16,57 @@ export default function SkinTreatments() {
           variants={staggerContainer(0.06, 0.12)}
           initial="hidden"
           whileInView="show"
-          viewport={{ once: true, amount: 0.3 }}
+          viewport={{ once: true, amount: 0.2 }}
         >
-          <motion.div variants={fadeInUp} className="max-w-2xl">
+          <motion.div variants={fadeInUp} className="max-w-3xl">
             <p className="label-luxury text-[color:var(--color-sage)]">Skin Treatments</p>
-            <h2 className="mt-4 font-heading text-[40px] sm:text-[52px] lg:text-[62px] font-[700] tracking-[-0.03em] text-[color:var(--color-charcoal)]">
-              Skin that looks expensive
+            <h2 className="mt-4 font-heading text-[40px] sm:text-[52px] lg:text-[58px] font-[700] tracking-[-0.03em] text-[color:var(--color-charcoal)]">
+              Advanced Skin Rejuvenation & Correction
             </h2>
-            <p className="mt-6 font-body text-[16px] sm:text-[18px] text-[color:var(--color-charcoal)]/78">
-              Texture, tone, and luminosity — built gradually, intentionally, and with a finish that feels editorial
-              under natural light.
+            <p className="mt-6 font-body text-[16px] sm:text-[17px] leading-[1.9] text-[color:var(--color-charcoal)]/78">
+              Medical-grade facials, advanced protocols, and targeted correction — designed for clarity, hydration, and
+              refined radiance.
             </p>
           </motion.div>
 
           <motion.div variants={fadeInUp} className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {treatments.map((t) => (
+            {SKIN_MAIN.map((t) => (
               <TreatmentCard
                 key={t.title}
                 title={t.title}
                 description={t.description}
-                imageSrc={t.imageSrc}
+                imageSrc="/images/skin-hydra.jpg"
                 imageFolder={t.imageFolder}
                 tag={t.tag}
               />
             ))}
+          </motion.div>
+
+          <motion.div variants={fadeInUp} className="mt-16">
+            <p className="label-luxury text-[color:var(--color-sage)]">Back Skin</p>
+            <h3 className="mt-2 font-heading text-[28px] font-[600] tracking-[-0.02em] text-[color:var(--color-charcoal)] sm:text-[32px]">
+              Back Skin Refinement & Correction
+            </h3>
+            <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
+              {SKIN_BACK.map((item) => (
+                <ServiceBlock key={item.title} title={item.title} description={item.description} />
+              ))}
+            </div>
+          </motion.div>
+
+          <motion.div variants={fadeInUp} className="mt-16">
+            <p className="label-luxury text-[color:var(--color-sage)]">Foot Therapies</p>
+            <h3 className="mt-2 font-heading text-[28px] font-[600] tracking-[-0.02em] text-[color:var(--color-charcoal)] sm:text-[32px]">
+              Luxury Foot Restoration Treatments
+            </h3>
+            <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
+              {SKIN_FOOT.map((item) => (
+                <ServiceBlock key={item.title} title={item.title} description={item.description} />
+              ))}
+            </div>
           </motion.div>
         </motion.div>
       </div>
     </section>
   );
 }
-

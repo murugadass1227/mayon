@@ -5,6 +5,7 @@ import BeforeAfterSlider from "../ui/BeforeAfterSlider";
 import { fadeInUp, staggerContainer } from "@/lib/animations";
 import RotatingImage from "@/components/ui/RotatingImage";
 import { useEffect, useState } from "react";
+import { SMP as SMP_CONTENT } from "@/lib/site-content";
 
 export default function SMP() {
   const [showBeforeAfter, setShowBeforeAfter] = useState(true);
@@ -20,8 +21,6 @@ export default function SMP() {
         if (!res.ok) return;
         const data = (await res.json()) as { images?: unknown };
         const list = Array.isArray(data.images) ? data.images.filter((x): x is string => typeof x === "string") : [];
-
-        // If we only have a single SMP image, the before/after slider is not useful.
         if (!ignore) setShowBeforeAfter(list.length >= 2);
       } catch {
         // ignore
@@ -45,21 +44,32 @@ export default function SMP() {
           className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center"
         >
           <motion.div variants={fadeInUp} className="lg:col-span-5">
-            <p className="label-luxury text-[color:var(--color-cream)]/75">SMP</p>
-            <h2 className="mt-4 font-heading text-[44px] sm:text-[56px] lg:text-[64px] font-[700] tracking-[-0.03em]">
-              Scalp Micropigmentation
+            <p className="label-luxury text-[color:var(--color-cream)]/75">Scalp Micropigmentation</p>
+            <h2 className="mt-4 font-heading text-[40px] sm:text-[52px] lg:text-[56px] font-[700] tracking-[-0.03em]">
+              {SMP_CONTENT.title}
             </h2>
-            <p className="mt-6 font-body text-[16px] sm:text-[18px] text-[color:var(--color-cream)]/78">
-              Designed for realism and softness — a treatment that restores the look of density with precision
-              micro-impressions and refined pigment selection.
+            <p className="mt-3 font-heading text-[18px] italic text-[color:var(--color-cream)]/85 sm:text-[20px]">
+              {SMP_CONTENT.subtitle}
             </p>
+            <p className="mt-6 font-body text-[16px] sm:text-[17px] leading-[1.9] text-[color:var(--color-cream)]/78">
+              {SMP_CONTENT.description}
+            </p>
+
+            <ul className="mt-8 space-y-3">
+              {SMP_CONTENT.benefits.map((b) => (
+                <li key={b} className="flex items-start gap-3 font-body text-[15px] text-[color:var(--color-cream)]/82">
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[color:var(--color-gold)]" aria-hidden />
+                  {b}
+                </li>
+              ))}
+            </ul>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <a
-                href="#final-cta"
+                href="#booking"
                 className="btn-luxury focus-luxury h-12 px-7 bg-[color:var(--color-gold)] text-[color:var(--color-forest)] shadow-[0_22px_60px_rgba(0,0,0,0.22)]"
               >
-                Book SMP Consult
+                Book SMP Consultation
               </a>
               <a
                 href="#faq"
@@ -76,7 +86,7 @@ export default function SMP() {
                 <div className="relative h-[280px] w-full sm:h-[340px] lg:h-[360px]">
                   <RotatingImage
                     folder="SMP — Scalp Micropigmentation"
-                    alt="Cinematic scalp visuals"
+                    alt="Scalp micropigmentation at Mayon Aesthetic Centre"
                     className="absolute inset-0"
                     sizes="(max-width: 1024px) 92vw, 860px"
                   />
@@ -98,4 +108,3 @@ export default function SMP() {
     </section>
   );
 }
-
