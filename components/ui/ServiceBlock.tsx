@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { fadeInUp } from "@/lib/animations";
+import { GoldDot } from "@/components/sections/shared";
 
 type ServiceBlockProps = {
   title: string;
@@ -14,22 +15,29 @@ export default function ServiceBlock({ title, description, idealFor, benefits }:
   return (
     <motion.article
       variants={fadeInUp}
-      className="glass-luxury rounded-2xl border border-white/25 px-6 py-6"
+      className="glass-luxury glass-luxury-interactive group relative overflow-hidden rounded-[1.25rem] px-6 py-6 sm:px-7 sm:py-7"
     >
-      <h3 className="font-heading text-[20px] font-[600] tracking-[-0.02em] text-[color:var(--color-charcoal)] sm:text-[22px]">
+      <div
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-[linear-gradient(to_right,transparent,rgba(201,168,76,0.35),transparent)] opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+        aria-hidden
+      />
+      <h3 className="font-heading text-[19px] font-[600] tracking-[-0.02em] text-[color:var(--color-charcoal)] sm:text-[21px]">
         {title}
       </h3>
-      <p className="mt-3 font-body text-[15px] leading-[1.9] text-[color:var(--color-charcoal)]/78">{description}</p>
+      <p className="mt-3 font-body text-[14px] leading-[1.88] text-[color:var(--color-charcoal)]/76 sm:text-[15px] sm:leading-[1.9]">
+        {description}
+      </p>
       {idealFor ? (
-        <p className="mt-4 font-body text-[13px] font-[500] uppercase tracking-[0.12em] text-[color:var(--color-sage)]">
-          Ideal for: <span className="normal-case tracking-normal text-[color:var(--color-charcoal)]/75">{idealFor}</span>
+        <p className="mt-4 font-body text-[12px] font-[500] uppercase tracking-[0.14em] text-[color:var(--color-sage)]">
+          Ideal for:{" "}
+          <span className="normal-case tracking-normal text-[color:var(--color-charcoal)]/72">{idealFor}</span>
         </p>
       ) : null}
       {benefits && benefits.length > 0 ? (
-        <ul className="mt-4 space-y-2">
+        <ul className="mt-5 space-y-2.5 border-t border-[color:var(--color-charcoal)]/6 pt-4">
           {benefits.map((b) => (
-            <li key={b} className="flex items-start gap-2 font-body text-[14px] text-[color:var(--color-charcoal)]/78">
-              <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[color:var(--color-gold)]" aria-hidden />
+            <li key={b} className="flex items-start gap-2.5 font-body text-[14px] leading-[1.7] text-[color:var(--color-charcoal)]/76">
+              <GoldDot className="mt-2" />
               {b}
             </li>
           ))}

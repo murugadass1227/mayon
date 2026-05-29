@@ -1,10 +1,11 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import Autoplay from "embla-carousel-autoplay";
 import { motion } from "framer-motion";
 import { fadeInUp, staggerContainer } from "@/lib/animations";
+import { CarouselNav, SectionEyebrow } from "./shared";
 
 type Testimonial = {
   name: string;
@@ -53,23 +54,19 @@ function Stars() {
 
 function TestimonialCard({ name, quote }: Testimonial) {
   return (
-    <article className="glass-luxury flex h-full min-h-[280px] flex-col rounded-2xl border border-white/18 bg-white/12 p-6 shadow-[0_18px_60px_rgba(0,0,0,0.18)] sm:min-h-[300px] sm:p-7">
+    <article className="glass-luxury flex h-full min-h-[280px] flex-col rounded-[1.25rem] border border-white/20 bg-white/12 p-6 shadow-[0_20px_56px_rgba(0,0,0,0.16)] transition-all duration-500 [transition-timing-function:var(--ease-luxury)] hover:border-white/28 hover:bg-white/14 sm:min-h-[300px] sm:p-7">
       <Stars />
       <div className="mt-5 min-h-0 flex-1 overflow-y-auto pr-1">
-        <p className="font-body text-[15px] leading-[1.85] text-[color:var(--color-cream)]/82">
-          &ldquo;{quote}&rdquo;
-        </p>
+        <p className="font-body text-[15px] leading-[1.88] text-[color:var(--color-cream)]/84">&ldquo;{quote}&rdquo;</p>
       </div>
-      <div className="mt-5 shrink-0 h-px w-full bg-[linear-gradient(to_right,rgba(201,168,76,0.0),rgba(201,168,76,0.30),rgba(201,168,76,0.0))]" />
+      <div className="divider-gold mt-5 shrink-0 opacity-70" aria-hidden />
       <p className="mt-4 shrink-0 font-heading text-[14px] font-[600] tracking-[0.08em]">— {name}</p>
     </article>
   );
 }
 
 export default function Testimonials() {
-  const autoplay = useRef(
-    Autoplay({ delay: 4500, stopOnInteraction: true, stopOnMouseEnter: true }),
-  );
+  const autoplay = useRef(Autoplay({ delay: 4500, stopOnInteraction: true, stopOnMouseEnter: true }));
   const [emblaRef, emblaApi] = useEmblaCarousel(
     {
       axis: "x",
@@ -101,8 +98,11 @@ export default function Testimonials() {
   }, [emblaApi, onSelect]);
 
   return (
-    <section id="testimonials" className="relative section-space bg-[color:var(--color-forest)] text-[color:var(--color-cream)]">
-      <div className="absolute inset-0 pointer-events-none opacity-70 bg-[radial-gradient(circle_at_22%_18%,rgba(201,168,76,0.18),transparent_55%),radial-gradient(circle_at_85%_80%,rgba(245,240,232,0.08),transparent_52%)]" />
+    <section id="testimonials" className="relative section-space overflow-hidden bg-[color:var(--color-forest)] text-[color:var(--color-cream)]">
+      <div
+        className="pointer-events-none absolute inset-0 opacity-75 bg-[radial-gradient(circle_at_22%_18%,rgba(201,168,76,0.2),transparent_55%),radial-gradient(circle_at_85%_80%,rgba(245,240,232,0.08),transparent_52%)]"
+        aria-hidden
+      />
 
       <div className="container-luxury relative">
         <motion.div
@@ -113,34 +113,20 @@ export default function Testimonials() {
         >
           <motion.div variants={fadeInUp} className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-2xl">
-              <p className="label-luxury text-[color:var(--color-cream)]/75">Voices of Trust</p>
-              <h2 className="mt-4 font-heading text-[38px] font-[600] leading-[1.1] tracking-[-0.02em] sm:text-[48px]">
+              <SectionEyebrow tone="light">Voices of Trust</SectionEyebrow>
+              <h2 className="mt-5 font-heading text-[36px] font-[600] leading-[1.08] tracking-[-0.025em] sm:text-[48px]">
                 Loved by clients who value refined results.
               </h2>
-              
             </div>
-
-            <div className="flex items-center gap-3">
-              <button
-                type="button"
-                onClick={onPrev}
-                className="focus-luxury rounded-full border border-white/25 bg-white/10 px-5 py-2 font-body text-[12px] font-[500] uppercase tracking-[0.14em] text-[color:var(--color-cream)] hover:bg-white/14"
-                aria-label="Scroll testimonials left"
-              >
-                ← Left
-              </button>
-              <button
-                type="button"
-                onClick={onNext}
-                className="focus-luxury rounded-full border border-white/25 bg-white/10 px-5 py-2 font-body text-[12px] font-[500] uppercase tracking-[0.14em] text-[color:var(--color-cream)] hover:bg-white/14"
-                aria-label="Scroll testimonials right"
-              >
-                Right →
-              </button>
-            </div>
+            <CarouselNav
+              onPrev={onPrev}
+              onNext={onNext}
+              variant="dark"
+              prevLabel="Scroll testimonials left"
+              nextLabel="Scroll testimonials right"
+            />
           </motion.div>
 
-          {/* Single horizontal track — swipe / drag / scroll left → right */}
           <motion.div variants={fadeInUp} className="mt-10 w-full">
             <div
               className="cursor-grab overflow-hidden touch-pan-x active:cursor-grabbing"

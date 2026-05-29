@@ -1,7 +1,14 @@
-import type { Variants, ViewportOptions } from "framer-motion";
+import type { Variants } from "framer-motion";
+
+/** Matches framer-motion `viewport` on motion components (not exported as a public type). */
+export type InViewViewport = {
+  once?: boolean;
+  amount?: number | "some" | "all";
+  margin?: string;
+};
 
 /** Reliable in-view trigger with Lenis / mobile scroll. */
-export const inViewViewport: ViewportOptions = {
+export const inViewViewport: InViewViewport = {
   once: true,
   amount: 0.08,
   margin: "0px 0px -60px 0px",

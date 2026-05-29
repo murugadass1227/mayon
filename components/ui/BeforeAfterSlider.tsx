@@ -21,10 +21,10 @@ export default function BeforeAfterSlider({
   const id = useId();
   const [value, setValue] = useState(55);
 
-  const clip = useMemo(() => ({ clipPath: `inset(0 ${100 - value}% 0 0 round 28px)` }), [value]);
+  const clip = useMemo(() => ({ clipPath: `inset(0 ${100 - value}% 0 0 round 1.75rem)` }), [value]);
 
   return (
-    <div className={`relative overflow-hidden rounded-[28px] bg-black/5 ${className ?? ""}`}>
+    <div className={`image-frame-luxury relative bg-black/5 ${className ?? ""}`}>
       <div className="relative aspect-[16/10] w-full">
         <Image src={afterSrc} alt={alt} fill className="object-cover" sizes="(max-width: 768px) 92vw, 720px" />
         <div className="absolute inset-0" style={clip}>
@@ -37,14 +37,23 @@ export default function BeforeAfterSlider({
           />
         </div>
 
-        <div className="absolute inset-y-0 left-0 right-0 pointer-events-none">
+        <div className="pointer-events-none absolute inset-y-0 left-0 right-0">
           <div
-            className="absolute top-0 h-full w-[2px] bg-[color:var(--color-gold)]/70 shadow-[0_0_0_6px_rgba(201,168,76,0.10)]"
+            className="absolute top-0 h-full w-[2px] bg-[color:var(--color-gold)] shadow-[0_0_0_8px_rgba(201,168,76,0.12),0_0_24px_rgba(201,168,76,0.25)]"
             style={{ left: `${value}%` }}
           />
+          <div
+            className="absolute top-1/2 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-[color:var(--color-gold)]/40 bg-[#F7F6F0]/92 text-[color:var(--color-forest)] shadow-[0_12px_32px_rgba(0,0,0,0.14)]"
+            style={{ left: `${value}%` }}
+            aria-hidden
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <path d="M8 8l-4 4 4 4M16 8l4 4-4 4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </div>
         </div>
 
-        <div className="absolute inset-x-4 bottom-4 glass-luxury rounded-2xl px-4 py-3">
+        <div className="absolute inset-x-4 bottom-4 glass-luxury rounded-2xl px-4 py-3.5 sm:px-5">
           <label htmlFor={id} className="label-luxury text-[color:var(--color-sage)]">
             Before / After
           </label>
@@ -63,4 +72,3 @@ export default function BeforeAfterSlider({
     </div>
   );
 }
-

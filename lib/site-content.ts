@@ -48,6 +48,25 @@ export const PMU_INTRO = {
   ],
 };
 
+/** Gallery sources for each PMU category block (brows / lips / eyeliner). */
+export const PMU_MEDIA = {
+  brows: {
+    imageFolder: "PMU — Permanent Makeup",
+    fallbackSrc: "/images/treatments/pmu.png",
+    alt: "Brow PMU artistry at Mayon Aesthetic Centre",
+  },
+  lips: {
+    imageFolder: "Pigmentation Treatment",
+    fallbackSrc: "/images/pmu-editorial.jpg",
+    alt: "Lip PMU and lip neutralisation at Mayon Aesthetic Centre",
+  },
+  eyeliner: {
+    imageFolder: "PMU — Permanent Makeup",
+    fallbackSrc: "/images/pmu-editorial.jpg",
+    alt: "Eyeliner PMU at Mayon Aesthetic Centre",
+  },
+} as const;
+
 export const PMU_BROWS = [
   {
     title: "Microblading",
@@ -130,7 +149,10 @@ export type ParamedicalTreatment = {
   title: string;
   description: string;
   descriptionFollowUp?: string;
+  /** Folder under public/images — must match exactly. */
   imageFolder: string;
+  /** Used when the folder is missing or the images API returns empty. */
+  fallbackSrc: string;
   tag: string;
   benefits?: string[];
 };
@@ -143,6 +165,8 @@ export const PARAMEDICAL_TREATMENTS: ParamedicalTreatment[] = [
     descriptionFollowUp:
       "Using customized pigment matching techniques, this treatment helps reduce the visibility of vitiligo patches while maintaining natural-looking skin harmony.",
     imageFolder: "Vitiligo Camouflage",
+    fallbackSrc:
+      "/images/Vitiligo Camouflage/V7AiPPjoRWeMo7U6QyLNx-klHSPwwAfPJXQBCv6Za9RFUM3DL-lBGwi-6G_oXV6eIAZCGPcNyXtBzXBe9gdkZlGD582rslsPPNiqSuQa23JOAs8V-cBDwNWfyS-eT94rDIKYb547EPIqKGynb9HGJqp2My1-w2kcf4uXXStF10aDMz8v_dlrZisdGq4XIwVB.jpg",
     tag: "Correction",
     benefits: [
       "Skin tone blending correction",
@@ -157,66 +181,120 @@ export const PARAMEDICAL_TREATMENTS: ParamedicalTreatment[] = [
     description:
       "A corrective pigmentation treatment designed to reduce the visibility of scars by blending them with the surrounding skin tone using customized pigments.",
     imageFolder: "Scar Camouflage",
+    fallbackSrc:
+      "/images/Scar Camouflage/pM4YeRNtUGOZtF0T0Pbaxgj4VY_s194N8p1VA021iGey9X3bPiWVNJ98Eo02XapcoPo8qaeLVIa5U0kb-ZCXfxTwEkZWl1Eq8mLH4TCeDr2uFE5bjni1JZvle1FeK6vbWZtY7FHBv3K5P4ZUQ1ElHpmCymsgNBlAOneq1sTBiThaGAgOLxlmuTR5ZWAt9kF.jpg",
     tag: "Precision",
+    benefits: [
+      "Scar tone blending correction",
+      "Customized pigment matching",
+      "Natural-looking camouflage finish",
+    ],
   },
   {
     title: "Stretch Mark Camouflage",
     description:
       "An advanced corrective procedure focused on minimizing the appearance of stretch marks through skin tone blending techniques.",
     imageFolder: "Stretch Mark Camouflage",
+    fallbackSrc:
+      "/images/Stretch Mark Camouflage/lirTPcm4ExJO1RwzGIpP1aZcPlOme9kJBj2H_dlBuceN69SPE9h-a4cb9Asd6PloRIxQkeX3mOzP2csQf6-qT9VXCGCWI1_AMGy7bvYcYLhujBK16gzt438pKfU6iBDIR5F60bIqTBh0vQ-CSPC1fiIyg1YAYP7lobDe_YABMd2QoUTedhMJz8bIfR1rzg.jpg",
     tag: "Refinement",
+    benefits: [
+      "Stretch mark tone refinement",
+      "Skin tone blending techniques",
+      "Subtle, natural-looking results",
+    ],
   },
   {
     title: "Areola Restoration",
     description:
       "A restorative pigmentation procedure designed to recreate or enhance the natural appearance of the areola with customized color and symmetry correction.",
     imageFolder: "Areola Restoration",
+    fallbackSrc:
+      "/images/Areola Restoration/YVQyy1OnTpeci6bag7a6tezF1RMh21GUu8tVaAmAVi0WdQuMuUrPC5USbuCC0PTyiFgvmYn1bqNBJOr2tx2setKT3qZKZ2sg67GQWaUS3IWWPAQn9Tn4aoDxTfEiVVA3eXOFIUcrRJq8nKIlCu9S17v6a18f3ws9r9iKUKOwercx9J6_TdxhWVi6u9cWANUm.jpg",
     tag: "Artistry",
+    benefits: [
+      "Color & symmetry correction",
+      "Customized restorative shading",
+      "Natural areola appearance",
+    ],
   },
   {
     title: "Burn Mark Camouflage",
     description:
       "A specialized corrective pigmentation treatment designed to improve the visual appearance of healed burn marks through advanced skin tone restoration techniques.",
-    imageFolder: "Burn Mark Camouflage",
+    /** No public/images/Burn Mark Camouflage folder yet — uses post-surgical gallery. */
+    imageFolder: "Post-Surgical Tattooing",
+    fallbackSrc:
+      "/images/Post-Surgical Tattooing/Miwv9DblcDDqcuU6o9rtCGT0MLBz3yndCX0KquBlsnCtBY9j2VLL88iiLD_mVDVV6bY16zFjvR9oO6_XioSsqU14rrBDxKXBMsFhs41WhoTutGj_ziuB9y5mhEmm_bp73BF4HuC_X3w2gFh_8Ki40JaJx7ZrS1nxilKwJ3UWwhH_dwDPnN2b03emm5P2BDjT.jpg",
     tag: "Restore",
+    benefits: [
+      "Healed burn mark camouflage",
+      "Advanced tone restoration",
+      "Precision pigment placement",
+    ],
   },
 ];
 
-export const SKIN_MAIN = [
+export type SkinMainTreatment = {
+  title: string;
+  description: string;
+  imageFolder: string;
+  fallbackSrc: string;
+  tag: string;
+  highlights?: string[];
+};
+
+export const SKIN_MAIN: SkinMainTreatment[] = [
   {
     title: "Hydrafacial",
     description:
       "A luxury skin cleansing and hydration treatment that exfoliates, purifies, and deeply nourishes the skin for instant radiance.",
     imageFolder: "HydraFacial  Glow Treatments",
+    fallbackSrc:
+      "/images/HydraFacial  Glow Treatments/ESJkDK-g_9l4mnyr1Qqg1S2BePDrY_xwr9vLv3aJeaiV6fzDmYa7VHzBdVq_c1NIUQAjnEBsfcaBYA--jzAm1WnHK9iwL6NEvbDdevBhGYtrpM7lz567729pMZ1DCxiSAENdpsOpOQxe3T_IGUL-zW4nnM2b7ESI_WGBI2oOKmhUWYC4GB7DH1DQvwfG9v0N.jpg",
     tag: "Glow",
+    highlights: ["Deep cleanse & hydration", "Instant luminosity", "Zero-downtime glow"],
   },
   {
     title: "Medi Facials",
     description:
       "Customized medical-grade facials designed to improve hydration, skin texture, glow, and overall skin health.",
-    imageFolder: "Medi Facials",
+    /** No public/images/Medi Facials folder — uses clinical peel gallery. */
+    imageFolder: "Chemical Peels  Skin Refinement",
+    fallbackSrc:
+      "/images/Chemical Peels  Skin Refinement/F35cBLHroruXCJVxc1xYo6IJpb2i16U_FZ5RRsvHOZh2_bT0oFAiVWEtTgIY7I6hVjuAw_BHpElzOMxa7zy-ZQXxAOomAGdQP0b1ehCKiqp4w0DSeqjEVfHAb5KTi8criv56MhvCDCLSryjr4VeAlA4hMp-R9RscTKoUr0BJLDuL08G-G9P8tE.jpg",
     tag: "Clinical",
+    highlights: ["Doctor-led protocols", "Targeted skin correction", "Customized for your skin type"],
   },
   {
     title: "Advanced Skin Enhancement Protocols",
     description:
       "Specialized skin rejuvenation programs focused on improving skin clarity, refinement, hydration, and youthful radiance.",
     imageFolder: "Skin Rejuvenation",
+    fallbackSrc:
+      "/images/Skin Rejuvenation/GyBL7J49yiiHihbGBcmgaLRNktrZ3V8BwEuNOs-cnJTKSd1PEt-6UkXO6MXQB2vjb4HzAhlvTlnDyQY2rIpi3tsCATxLCXDKVRvigjpSZ1SafsY2rKsMP96ZGRItGZCfW9BwAO5zK0M8X6fDo6JKzXQxggN5xxyBsZKDyvJmy3iwOFu-EhOuLSksMxU2Q-D2.jpg",
     tag: "Renew",
+    highlights: ["Multi-step rejuvenation", "Texture & clarity focus", "Youthful radiance"],
   },
   {
     title: "Event-Based Skin Preparation",
     description:
       "Professional pre-event skin preparation treatments designed to achieve luminous, smooth, camera-ready skin.",
-    imageFolder: "Skin Rejuvenation",
+    imageFolder: "Dermaplaning  Editorial Polish",
+    fallbackSrc:
+      "/images/Dermaplaning  Editorial Polish/9mgLF3wEsaPNRY78FunIA6O2ACRF9UNgbJAU5YoCIuBt2cvZICSux_5ptThysXp-dtjFnkMDf11f7xCaHCCjic7eMS52betAHl4wycPr3opDyIEDObeQagzIGq-f9pj_ip0bsWhSUuRaDxBzn6Mdn50bMaJwoLrz56TncFx7bgd2q6i4Vg7VTZj.jpg",
     tag: "Event",
+    highlights: ["Camera-ready finish", "Smooth, polished skin", "Pre-event glow prep"],
   },
   {
     title: "Condition-Based Skin Correction",
     description:
       "Customized treatment plans developed for acne, pigmentation, dullness, uneven texture, sensitive skin, and aging concerns.",
     imageFolder: "Pigmentation Treatment",
+    fallbackSrc:
+      "/images/Pigmentation Treatment/I31HEPuUY0euWuwv_hBCw6rzfguLEFqZwppjV-eJA8I04HZvilQHUyQYwJgW0PWcX1pCbpFiZLAbJWxif6q5FZeaztN9xye2lVFaa0vicoKqMpvsxAS4JRqsucd5HLPjpT6xzhEYYtHfZtvXWaZ1DkqOojGe3mT9tb9swx2g0bBdYS4fKKBVMeJRC7LA4a3.jpg",
     tag: "Correct",
+    highlights: ["Acne & pigmentation plans", "Sensitive-skin safe", "Results-driven correction"],
   },
 ];
 

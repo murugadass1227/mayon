@@ -4,6 +4,7 @@ import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { fadeInUp, staggerContainer } from "@/lib/animations";
 import { CLINIC_TAGLINE, HERO, HERO_STATS } from "@/lib/site-content";
+import { LuxuryBadge, SectionEyebrow } from "./shared";
 
 function ArrowIcon() {
   return (
@@ -29,49 +30,49 @@ export default function Hero() {
       aria-label="Hero"
     >
       <div
-        className="pointer-events-none absolute inset-0 z-[1] opacity-[0.35]"
+        className="pointer-events-none absolute inset-0 z-[1] opacity-[0.28]"
         aria-hidden
         style={{
-          backgroundImage:
-            "radial-gradient(circle at 1px 1px, rgba(45,74,62,0.12) 1px, transparent 0)",
-          backgroundSize: "28px 28px",
+          backgroundImage: "radial-gradient(circle at 1px 1px, rgba(45,74,62,0.14) 1px, transparent 0)",
+          backgroundSize: "32px 32px",
         }}
       />
 
       <div className="absolute inset-0 z-0">
-        <div className="absolute inset-0 lg:left-[32%]">
+        <div className="absolute inset-0 lg:left-[30%]">
           <Image
             src="/images/heropage.jpg"
             alt="Luxury aesthetic portrait at Mayon Aesthetic Centre"
             fill
             priority
-            className="object-cover object-[center_20%] sm:object-[65%_center] lg:object-[right_center]"
+            className="object-cover object-[center_20%] transition-transform duration-[1.2s] [transition-timing-function:var(--ease-luxury)] sm:object-[65%_center] lg:object-[right_center] lg:scale-[1.02]"
             sizes="100vw"
           />
         </div>
 
-        <div className="absolute inset-0 bg-[linear-gradient(105deg,#F7F6F0_0%,#F7F6F0_38%,rgba(247,246,240,0.92)_48%,rgba(247,246,240,0.55)_58%,rgba(247,246,240,0.15)_72%,transparent_88%)]" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_15%_40%,rgba(245,240,232,0.95),transparent_55%)] lg:hidden" />
-        <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(247,246,240,0.4)_0%,transparent_35%,transparent_70%,rgba(247,246,240,0.85)_100%)] md:hidden" />
+        <div className="absolute inset-0 bg-[linear-gradient(108deg,#F7F6F0_0%,#F7F6F0_36%,rgba(247,246,240,0.94)_46%,rgba(247,246,240,0.58)_58%,rgba(247,246,240,0.12)_74%,transparent_88%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_12%_38%,rgba(245,240,232,0.96),transparent_52%)] lg:hidden" />
+        <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(247,246,240,0.5)_0%,transparent_32%,transparent_68%,rgba(247,246,240,0.9)_100%)] md:hidden" />
+        <div
+          className="absolute inset-0 opacity-40 bg-[radial-gradient(circle_at_80%_30%,rgba(201,168,76,0.08),transparent_45%)]"
+          aria-hidden
+        />
       </div>
 
       <div className="container-luxury relative z-[2] flex min-h-[calc(100dvh-76px)] flex-col justify-center py-10 sm:min-h-[calc(100dvh-88px)] sm:py-14 lg:py-16">
         <motion.div
-          className="max-w-[680px]"
+          className="max-w-[700px]"
           variants={staggerContainer(0.08, 0.1)}
           initial="hidden"
           animate="show"
         >
-          <motion.div variants={fadeInUp} className="flex items-center gap-4">
-            <span className="h-px w-10 bg-[color:var(--color-charcoal)]/25 sm:w-14" aria-hidden />
-            <p className="font-body text-[10px] font-[500] uppercase tracking-[0.22em] text-[#5C5C5C] sm:text-[11px]">
-              {CLINIC_TAGLINE}
-            </p>
+          <motion.div variants={fadeInUp}>
+            <SectionEyebrow tone="default">{CLINIC_TAGLINE}</SectionEyebrow>
           </motion.div>
 
           <motion.h1
             variants={fadeInUp}
-            className="mt-6 font-heading text-[34px] font-[600] leading-[1.1] tracking-[-0.02em] text-[color:var(--color-charcoal)] sm:text-[44px] md:text-[52px] lg:text-[58px]"
+            className="mt-6 font-heading text-[34px] font-[600] leading-[1.06] tracking-[-0.025em] text-[color:var(--color-charcoal)] sm:text-[44px] md:text-[52px] lg:text-[58px]"
           >
             {HERO.title}
           </motion.h1>
@@ -80,72 +81,66 @@ export default function Hero() {
             <motion.p
               key={p.slice(0, 40)}
               variants={fadeInUp}
-              className="mt-4 max-w-[600px] font-body text-[15px] font-[400] leading-[1.85] text-[#4A4A4A] sm:text-[16px]"
+              className="mt-4 max-w-[580px] font-body text-[15px] font-[400] leading-[1.88] text-[#4A4A4A] sm:text-[16px] sm:leading-[1.9]"
             >
               {p}
             </motion.p>
           ))}
 
-          <motion.div variants={fadeInUp} className="mt-6 flex flex-wrap gap-2">
+          <motion.div variants={fadeInUp} className="mt-7 flex flex-wrap gap-2.5">
             {HERO.trustLines.map((line) => (
-              <span
-                key={line}
-                className="rounded-full border border-[color:var(--color-charcoal)]/12 bg-white/60 px-4 py-2 font-body text-[10px] font-[500] uppercase tracking-[0.1em] text-[color:var(--color-charcoal)]/80 sm:text-[11px]"
-              >
+              <LuxuryBadge key={line} className="!tracking-[0.12em] !text-[10px] sm:!text-[11px]">
                 {line}
-              </span>
+              </LuxuryBadge>
             ))}
           </motion.div>
 
           <motion.div
             variants={fadeInUp}
-            className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center"
+            className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center"
           >
             <motion.a
               href="#booking"
-              className="btn-luxury focus-luxury inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[color:var(--color-forest)] px-7 text-[color:var(--color-cream)] shadow-[0_16px_40px_rgba(45,74,62,0.22)] hover:bg-[#264033]"
+              className="btn-luxury btn-luxury-primary focus-luxury inline-flex h-12 items-center justify-center gap-2 px-8"
               whileHover={reduceMotion ? undefined : { scale: 1.02 }}
               whileTap={reduceMotion ? undefined : { scale: 0.98 }}
             >
-              <span className="font-body text-[12px] font-[500] uppercase tracking-[0.14em]">
-                Book Consultation
-              </span>
+              <span className="font-body text-[12px] font-[500] uppercase tracking-[0.14em]">Book Consultation</span>
               <ArrowIcon />
             </motion.a>
 
             <motion.a
               href="#treatments"
-              className="btn-luxury focus-luxury inline-flex h-12 items-center justify-center rounded-full border border-[color:var(--color-charcoal)]/25 bg-transparent px-7 text-[color:var(--color-charcoal)] hover:bg-white/50"
+              className="btn-luxury btn-luxury-outline focus-luxury inline-flex h-12 items-center justify-center px-8"
               whileHover={reduceMotion ? undefined : { scale: 1.02 }}
               whileTap={reduceMotion ? undefined : { scale: 0.98 }}
             >
-              <span className="font-body text-[12px] font-[500] uppercase tracking-[0.14em]">
-                Explore Treatments
-              </span>
+              <span className="font-body text-[12px] font-[500] uppercase tracking-[0.14em]">Explore Treatments</span>
             </motion.a>
 
             <motion.a
               href="#booking"
-              className="btn-luxury focus-luxury inline-flex h-12 items-center justify-center rounded-full border border-[color:var(--color-forest)]/30 bg-[color:var(--color-forest)]/8 px-7 text-[color:var(--color-forest)] hover:bg-[color:var(--color-forest)]/12"
+              className="btn-luxury btn-luxury-ghost focus-luxury inline-flex h-12 items-center justify-center px-8"
               whileHover={reduceMotion ? undefined : { scale: 1.02 }}
               whileTap={reduceMotion ? undefined : { scale: 0.98 }}
             >
-              <span className="font-body text-[12px] font-[500] uppercase tracking-[0.14em]">
-                Schedule Appointment
-              </span>
+              <span className="font-body text-[12px] font-[500] uppercase tracking-[0.14em]">Schedule Appointment</span>
             </motion.a>
           </motion.div>
 
           <motion.div
             variants={fadeInUp}
-            className="mt-10 grid grid-cols-3 gap-3 border-t border-[color:var(--color-charcoal)]/10 pt-8 sm:mt-12 sm:max-w-[520px] sm:gap-6"
+            className="mt-11 grid grid-cols-3 gap-3 border-t border-[color:var(--color-charcoal)]/10 pt-8 sm:mt-12 sm:max-w-[540px] sm:gap-5"
           >
             {HERO_STATS.map((s) => (
-              <div key={s.label} className="text-left">
-                <p className="font-heading text-[26px] font-[700] tracking-[-0.02em] text-[color:var(--color-forest)] sm:text-[30px]">
+              <div
+                key={s.label}
+                className="glass-luxury rounded-2xl px-3 py-4 text-left sm:px-4 sm:py-5"
+              >
+                <p className="font-heading text-[24px] font-[700] tracking-[-0.02em] text-[color:var(--color-forest)] sm:text-[30px]">
                   {s.value}
                 </p>
-                <p className="mt-1 font-body text-[10px] font-[500] uppercase tracking-[0.14em] text-[#6B6B6B] sm:text-[11px]">
+                <p className="mt-1.5 font-body text-[9px] font-[500] uppercase tracking-[0.14em] text-[#6B6B6B] sm:text-[11px]">
                   {s.label}
                 </p>
               </div>

@@ -3,6 +3,7 @@
 import * as Accordion from "@radix-ui/react-accordion";
 import { motion } from "framer-motion";
 import { fadeInUp, staggerContainer } from "@/lib/animations";
+import { SectionHeader } from "./shared";
 
 const groups = [
   {
@@ -73,20 +74,13 @@ const groups = [
   },
   {
     title: "Body Contouring — Aqualyx",
-    items: [
-      "Aqualyx Fat Dissolving",
-      "Double Chin",
-      "Arms",
-      "Abdomen",
-      "Waistline",
-      "Thighs",
-    ],
+    items: ["Aqualyx Fat Dissolving", "Double Chin", "Arms", "Abdomen", "Waistline", "Thighs"],
   },
 ];
 
 function Chevron() {
   return (
-    <span className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[color:var(--color-gold)]/25 bg-[color:var(--color-gold)]/8 text-[color:var(--color-forest)]">
+    <span className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[color:var(--color-gold)]/28 bg-[color:var(--color-gold)]/8 text-[color:var(--color-forest)] transition-colors duration-500 group-data-[state=open]:border-[color:var(--color-gold)]/45 group-data-[state=open]:bg-[color:var(--color-gold)]/14">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden>
         <path d="M6 9l6 6 6-6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
@@ -96,43 +90,49 @@ function Chevron() {
 
 export default function AllTreatments() {
   return (
-    <section id="all-treatments" className="relative section-space">
-      <div className="container-luxury">
+    <section id="all-treatments" className="relative section-space overflow-hidden">
+      <div className="section-ambient opacity-45" aria-hidden />
+      <div className="container-luxury relative">
         <motion.div
           variants={staggerContainer(0.06, 0.12)}
           initial="hidden"
           whileInView="show"
           viewport={{ once: true, amount: 0.25 }}
         >
-          <motion.div variants={fadeInUp} className="max-w-2xl">
-            <p className="label-luxury text-[color:var(--color-sage)]">All Treatments</p>
-            <h2 className="mt-4 font-heading text-[38px] font-[600] leading-[1.1] tracking-[-0.02em] text-[color:var(--color-charcoal)] sm:text-[48px]">
-              Every signature service, one tap away.
-            </h2>
+          <motion.div variants={fadeInUp}>
+            <SectionHeader
+              label="All Treatments"
+              title="Every signature service, one tap away."
+              description="Browse our full catalogue of doctor-led aesthetic, PMU, skin, scalp, and laser services."
+            />
           </motion.div>
 
-          <motion.div variants={fadeInUp} className="mt-10">
+          <motion.div variants={fadeInUp} className="mt-10 sm:mt-12">
             <Accordion.Root type="multiple" className="space-y-3">
               {groups.map((group) => (
                 <Accordion.Item
                   key={group.title}
                   value={group.title}
-                  className="overflow-hidden rounded-2xl border border-[#E8E2D6] bg-white/70"
+                  className="card-luxury overflow-hidden transition-shadow duration-500 [transition-timing-function:var(--ease-luxury)] data-[state=open]:shadow-[0_28px_72px_rgba(0,0,0,0.08)]"
                 >
                   <Accordion.Header>
-                    <Accordion.Trigger className="group flex w-full items-center justify-between gap-4 px-6 py-5 text-left">
-                      <span className="font-heading text-[22px] font-[600] tracking-[-0.02em] text-[color:var(--color-charcoal)]">
+                    <Accordion.Trigger className="group flex w-full items-center justify-between gap-4 px-6 py-5 text-left sm:px-7 sm:py-6">
+                      <span className="font-heading text-[20px] font-[600] tracking-[-0.02em] text-[color:var(--color-charcoal)] sm:text-[22px]">
                         {group.title}
                       </span>
-                      <span className="transition-transform duration-300 group-data-[state=open]:rotate-180">
+                      <span className="transition-transform duration-500 [transition-timing-function:var(--ease-luxury)] group-data-[state=open]:rotate-180">
                         <Chevron />
                       </span>
                     </Accordion.Trigger>
                   </Accordion.Header>
-                  <Accordion.Content className="overflow-hidden px-6 pb-6 data-[state=open]:animate-[accordionDown_500ms_var(--ease-luxury)] data-[state=closed]:animate-[accordionUp_500ms_var(--ease-luxury)]">
-                    <ul className="grid grid-cols-1 gap-2 border-t border-[#E8E2D6] px-6 py-5 sm:grid-cols-2 lg:grid-cols-3">
+                  <Accordion.Content className="accordion-content-luxury px-6 pb-6 sm:px-7 sm:pb-7">
+                    <ul className="grid grid-cols-1 gap-2 border-t border-[#E8E2D6]/90 pt-5 sm:grid-cols-2 lg:grid-cols-3">
                       {group.items.map((item) => (
-                        <li key={item} className="font-body text-[14px] leading-[1.7] text-[color:var(--color-charcoal)]/78">
+                        <li
+                          key={item}
+                          className="flex items-start gap-2.5 font-body text-[14px] leading-[1.72] text-[color:var(--color-charcoal)]/76"
+                        >
+                          <span className="gold-dot mt-2" aria-hidden />
                           {item}
                         </li>
                       ))}
