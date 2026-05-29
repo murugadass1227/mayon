@@ -354,14 +354,14 @@ export const FINAL_CTA = {
 };
 
 export const CREDIBILITY_STATS = [
-  { value: "10,000+", label: "Happy Clients" },
+  { value: "25,000+", label: "Happy Clients" },
   { value: "Doctor-Led", label: "Clinical Care" },
   { value: "Global PMU", label: "Educator Expertise" },
 ];
 
 export const HERO_STATS = [
-  { value: "10K+", label: "Happy Clients" },
   { value: "12+", label: "Years Expertise" },
+  { value: "10K+", label: "Refined Results" },
   { value: "100%", label: "Doctor-Led" },
 ];
 
