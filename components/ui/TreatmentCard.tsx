@@ -36,6 +36,7 @@ export default function TreatmentCard({
           <RotatingImage
             folder={imageFolder}
             alt={title}
+            fallbackSrc={imageSrc}
             intervalMs={20000}
             className="absolute inset-0 transition-transform duration-500 [transition-timing-function:var(--ease-luxury)] group-hover:scale-[1.04]"
             sizes="(max-width: 768px) 92vw, (max-width: 1200px) 44vw, 360px"

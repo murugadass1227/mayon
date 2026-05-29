@@ -6,6 +6,7 @@ import { useEffect, useMemo, useState } from "react";
 type RotatingImageProps = {
   folder: string;
   alt: string;
+  fallbackSrc?: string;
   intervalMs?: number;
   className?: string;
   sizes?: string;
@@ -15,6 +16,7 @@ type RotatingImageProps = {
 export default function RotatingImage({
   folder,
   alt,
+  fallbackSrc,
   intervalMs = 20000,
   className,
   sizes,
@@ -45,7 +47,7 @@ export default function RotatingImage({
     };
   }, [folder]);
 
-  const activeSrc = images[idx] ?? "";
+  const activeSrc = images[idx] ?? fallbackSrc ?? "";
   const canRotate = images.length > 1;
 
   useEffect(() => {

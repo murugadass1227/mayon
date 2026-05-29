@@ -1,4 +1,11 @@
-import type { Variants } from "framer-motion";
+import type { Variants, ViewportOptions } from "framer-motion";
+
+/** Reliable in-view trigger with Lenis / mobile scroll. */
+export const inViewViewport: ViewportOptions = {
+  once: true,
+  amount: 0.08,
+  margin: "0px 0px -60px 0px",
+};
 
 export const fadeInUp: Variants = {
   hidden: { opacity: 0, y: 36 },

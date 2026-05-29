@@ -10,12 +10,20 @@ let rafId = 0;
 
 const luxuryEase = (t: number): number => 1 - Math.pow(1 - t, 4);
 
+/** Lenis breaks Framer `whileInView` on touch / narrow viewports — use native scroll there. */
+export const shouldUseLenis = (): boolean => {
+  if (typeof window === "undefined") return false;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
+  if (window.matchMedia("(max-width: 1023px)").matches) return false;
+  if (!window.matchMedia("(pointer: fine)").matches) return false;
+  return true;
+};
+
 export const initLenis = (): LenisInstance | null => {
   if (typeof window === "undefined") return null;
   if (lenis) return lenis;
 
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (reduceMotion) return null;
+  if (!shouldUseLenis()) return null;
 
   initGSAP();
 
