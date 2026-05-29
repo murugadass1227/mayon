@@ -32,6 +32,11 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/",
   },
+  icons: {
+    icon: [{ url: "/icon", type: "image/png", sizes: "32x32" }],
+    apple: [{ url: "/apple-icon", type: "image/png", sizes: "180x180" }],
+    shortcut: "/favicon.ico",
+  },
   openGraph: {
     title: "Mayon Aesthetic Centre | Premium Doctor-Led Treatments",
     description:
@@ -42,10 +47,10 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/images/og-mayon.svg",
-        width: 1200,
-        height: 630,
-        alt: "Mayon Aesthetic Centre",
+        url: "/images/logo.jpeg",
+        width: 512,
+        height: 512,
+        alt: "Mayon Aesthetic Centre logo",
       },
     ],
   },
@@ -54,7 +59,7 @@ export const metadata: Metadata = {
     title: "Mayon Aesthetic Centre | Premium Doctor-Led Treatments",
     description:
       "Advanced aesthetic, PMU, skin, scalp and laser treatments — refined, doctor-led and crafted around you.",
-    images: ["/images/og-mayon.svg"],
+    images: ["/images/logo.jpeg"],
   },
 };
 
@@ -65,7 +70,7 @@ const localBusinessSchema = {
   description:
     "Mayon Aesthetic Centre — premium PMU, skin, hair, laser and doctor-led aesthetic treatments in Chennai. Where medical aesthetics meets luxury beauty.",
   url: "https://www.mayonaestheticcentre.com",
-  image: "https://www.mayonaestheticcentre.com/images/og-mayon.svg",
+  image: "https://www.mayonaestheticcentre.com/images/logo.jpeg",
   telephone: "+91-7200605707",
   address: {
     "@type": "PostalAddress",
