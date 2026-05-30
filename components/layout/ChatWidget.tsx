@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { CLINIC, buildWhatsAppLeadMessage, validateIndianPhoneNumber } from "@/lib/contact";
 
@@ -39,16 +40,16 @@ function parseBold(text: string) {
 function DoctorAvatar({ size = 40, className = "" }: { size?: number; className?: string }) {
   return (
     <div
-      className={`relative shrink-0 overflow-hidden rounded-full bg-gradient-to-br from-[#EDE8DC] to-[#E0DAD0] shadow-[0_4px_14px_rgba(45,74,62,0.12)] ring-2 ring-white ${className}`}
+      className={`relative shrink-0 overflow-hidden rounded-full bg-[#1A1A1A] shadow-[0_4px_14px_rgba(45,74,62,0.12)] ring-2 ring-white ${className}`}
       style={{ width: size, height: size }}
     >
-      <svg viewBox="0 0 64 64" className="h-full w-full" aria-hidden>
-        <rect width="64" height="64" fill="#EDE8DC" />
-        <circle cx="32" cy="24" r="11" fill="#F5D0B5" />
-        <path d="M16 58c2-12 10-18 16-18s14 6 16 18" fill="#2D4A3E" />
-        <path d="M22 42h20l3 16H19l3-16z" fill="#FFFFFF" />
-        <path d="M24 42v-4c0-4 3.5-7 8-7s8 3 8 7v4" fill="#F5D0B5" />
-      </svg>
+      <Image
+        src="/images/chatlogo.png"
+        alt="Mayon Aesthetic Centre"
+        width={size}
+        height={size}
+        className="h-full w-full object-cover"
+      />
     </div>
   );
 }

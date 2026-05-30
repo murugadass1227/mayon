@@ -2,12 +2,12 @@ export const CLINIC = {
   name: "Mayon Aesthetic Centre",
   phone: "+917200605707",
   phoneDisplay: "+91 72006 05707",
-  email: "mayonbeauty@gmail.com",
+  email: "mayonaestheticcentre@gmail.com",
   address: "1st Floor, Lingavel Towers, Velachery Bypass Rd, Velachery, Chennai, Tamil Nadu 600042",
   addressShort: "Velachery, Chennai",
   mapsUrl: "https://maps.google.com/?q=Mayon+Aesthetic+Centre+Velachery+Chennai",
   whatsappUrl: "https://wa.me/917200605707",
-  hours: "Mon–Sat · 10:00 – 20:00",
+  hours: "Mon–Sat · 10:30 – 07:30",
 } as const;
 
 export function buildWhatsAppBookingMessage(data: {

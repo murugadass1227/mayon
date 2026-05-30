@@ -181,7 +181,7 @@ export default function InsideMayon() {
           </motion.div>
 
           <motion.div variants={fadeInUp} className="mt-10">
-            <div ref={emblaRef} className="cursor-grab overflow-hidden active:cursor-grabbing" data-lenis-prevent>
+            <div ref={emblaRef} className="overflow-hidden touch-pan-x">
               <div className="flex items-stretch gap-1">
                 {VIDEOS.map((r) => (
                   <div key={r.key} className="min-w-0 flex-[0_0_78%] sm:flex-[0_0_48%] lg:flex-[0_0_25%]">

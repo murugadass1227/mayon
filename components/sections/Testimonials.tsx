@@ -126,11 +126,7 @@ export default function Testimonials() {
           </motion.div>
 
           <motion.div variants={fadeInUp} className="mt-5 w-full">
-            <div
-              className="cursor-grab overflow-hidden touch-pan-x active:cursor-grabbing"
-              ref={emblaRef}
-              data-lenis-prevent
-            >
+            <div className="overflow-hidden touch-pan-x" ref={emblaRef}>
               <div className="flex items-stretch">
                 {testimonials.map((t) => (
                   <div
