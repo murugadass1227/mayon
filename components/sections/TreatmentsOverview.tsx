@@ -30,7 +30,7 @@ const treatments: Treatment[] = [
       "GFC, Derma Root infusion and detox protocols formulated to restore healthier scalp, denser hair and lasting confidence.",
     bullets: ["GFC growth factor", "Scalp detox & infusion", "Hair density protocols"],
     image: "/images/treatments/scalp.png",
-    exploreHref: "#all-treatments",
+    exploreHref: "/services#hair-scalp",
     category: "Hair & Scalp",
   },
   {
@@ -41,7 +41,7 @@ const treatments: Treatment[] = [
       "Hydrafacials, medi-facials, pigmentation correction and youth-restoring programs designed for clarity, hydration and refined radiance.",
     bullets: ["Hydrafacial & medi-facials", "Pigmentation correction", "Anti-ageing programs"],
     image: "/images/treatments/skin.png",
-    exploreHref: "#all-treatments",
+    exploreHref: "/services#skin",
     category: "Skin Rejuvenation",
   },
   {
@@ -52,7 +52,7 @@ const treatments: Treatment[] = [
       "Painless full-body laser hair reduction, Pico for pigmentation and Q-Switch toning — performed on premium platforms.",
     bullets: ["Full-body LHR", "Pico pigmentation", "Q-Switch skin toning"],
     image: "/images/treatments/laser.png",
-    exploreHref: "#all-treatments",
+    exploreHref: "/services#laser",
     category: "Laser Therapies",
   },
   {
@@ -63,7 +63,7 @@ const treatments: Treatment[] = [
       "Medical foot therapies and luxury heel restoration designed to soften, smooth and renew — clinic-grade comfort.",
     bullets: ["Heel crack restoration", "Foot rejuvenation", "Medical pedicure"],
     image: "/images/treatments/heel-foot.png",
-    exploreHref: "#all-treatments",
+    exploreHref: "/services#foot",
     category: "Heel & Foot Care",
   },
   {

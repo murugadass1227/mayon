@@ -12,10 +12,8 @@ type NavItem = { label: string; href: string };
 const navItems: NavItem[] = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
-  { label: "PMU", href: PMU_PAGE_URL },
-  { label: "Skin", href: "#skin" },
-  { label: "Scalp & Hair", href: "#scalp" },
-  { label: "Laser", href: "#laser" },
+  { label: "Services", href: "/services" },
+  
   { label: "Blog", href: "#blog" },
   { label: "Contact", href: "/contact" },
 ];

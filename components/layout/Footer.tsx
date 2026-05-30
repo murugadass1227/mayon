@@ -19,12 +19,12 @@ const clinicLinks = [
 ];
 
 const treatmentLinks = [
+  { label: "All Services", href: "/services" },
+  { label: "Skin Rejuvenation", href: "/services#skin" },
+  { label: "Hair & Scalp", href: "/services#hair-scalp" },
+  { label: "Foot Care", href: "/services#foot" },
+  { label: "Laser Therapies", href: "/services#laser" },
   { label: "Permanent Makeup", href: PMU_PAGE_URL },
-  { label: "Skin Rejuvenation", href: "#all-treatments" },
-  { label: "Hair & Scalp", href: "#all-treatments" },
-  { label: "Laser Therapies", href: "#all-treatments" },
-  { label: "Body Contouring", href: "#all-treatments" },
-  { label: "PMU Page", href: PMU_PAGE_URL },
 ];
 
 const socialLinks: SocialLink[] = [
