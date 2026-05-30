@@ -118,14 +118,7 @@ export default function Hero() {
               <span className="font-body text-[12px] font-[500] uppercase tracking-[0.14em]">Explore Treatments</span>
             </motion.a>
 
-            <motion.a
-              href="#booking"
-              className="btn-luxury btn-luxury-ghost focus-luxury inline-flex h-12 items-center justify-center px-8"
-              whileHover={reduceMotion ? undefined : { scale: 1.02 }}
-              whileTap={reduceMotion ? undefined : { scale: 0.98 }}
-            >
-              <span className="font-body text-[12px] font-[500] uppercase tracking-[0.14em]">Schedule Appointment</span>
-            </motion.a>
+           
           </motion.div>
 
           <motion.div
