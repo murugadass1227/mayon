@@ -35,3 +35,73 @@ export function buildWhatsAppBookingMessage(data: {
 
   return encodeURIComponent(lines.join("\n"));
 }
+
+export type IndianPhoneValidation = {
+  valid: boolean;
+  normalized: string;
+  display: string;
+  error?: string;
+};
+
+/** Validates Indian mobile numbers (10 digits, starts with 6–9). Accepts +91 / 91 / leading 0. */
+export function validateIndianPhoneNumber(input: string): IndianPhoneValidation {
+  const trimmed = input.trim();
+  if (!trimmed) {
+    return { valid: false, normalized: "", display: "", error: "Please enter your mobile number." };
+  }
+
+  let digits = trimmed.replace(/\D/g, "");
+
+  if (digits.length > 10) {
+    if (digits.startsWith("91") && digits.length === 12) {
+      digits = digits.slice(2);
+    } else if (digits.startsWith("0") && digits.length === 11) {
+      digits = digits.slice(1);
+    } else {
+      return {
+        valid: false,
+        normalized: "",
+        display: "",
+        error: "Please enter a valid 10-digit mobile number.",
+      };
+    }
+  }
+
+  if (digits.length !== 10) {
+    return {
+      valid: false,
+      normalized: "",
+      display: "",
+      error: "Please enter a valid 10-digit mobile number.",
+    };
+  }
+
+  if (!/^[6-9]\d{9}$/.test(digits)) {
+    return {
+      valid: false,
+      normalized: "",
+      display: "",
+      error: "Mobile number must start with 6, 7, 8, or 9.",
+    };
+  }
+
+  const display = `${digits.slice(0, 5)} ${digits.slice(5)}`;
+
+  return {
+    valid: true,
+    normalized: `+91${digits}`,
+    display,
+  };
+}
+
+export function buildWhatsAppLeadMessage(data: { name: string; phone: string }) {
+  const lines = [
+    "Hello Mayon Aesthetic Centre,",
+    "I would like to enquire about your treatments.",
+    "",
+    `Name: ${data.name}`,
+    `Phone: ${data.phone}`,
+  ];
+
+  return encodeURIComponent(lines.join("\n"));
+}

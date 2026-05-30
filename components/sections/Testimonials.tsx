@@ -44,7 +44,7 @@ function Stars() {
   return (
     <div className="flex shrink-0 items-center gap-1 text-[color:var(--color-gold)]" aria-label="5 star rating">
       {Array.from({ length: 5 }).map((_, i) => (
-        <svg key={i} width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+        <svg key={i} width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
           <path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
         </svg>
       ))}
@@ -54,13 +54,11 @@ function Stars() {
 
 function TestimonialCard({ name, quote }: Testimonial) {
   return (
-    <article className="glass-luxury flex h-full min-h-[280px] flex-col rounded-[1.25rem] border border-white/20 bg-white/12 p-6 shadow-[0_20px_56px_rgba(0,0,0,0.16)] transition-all duration-500 [transition-timing-function:var(--ease-luxury)] hover:border-white/28 hover:bg-white/14 sm:min-h-[300px] sm:p-7">
+    <article className="glass-luxury flex h-full flex-col rounded-[1rem] border border-white/20 bg-white/12 p-4 shadow-[0_16px_40px_rgba(0,0,0,0.14)] transition-all duration-500 [transition-timing-function:var(--ease-luxury)] hover:border-white/28 hover:bg-white/14">
       <Stars />
-      <div className="mt-5 min-h-0 flex-1 overflow-y-auto pr-1">
-        <p className="font-body text-[15px] leading-[1.88] text-[color:var(--color-cream)]/84">&ldquo;{quote}&rdquo;</p>
-      </div>
-      <div className="divider-gold mt-5 shrink-0 opacity-70" aria-hidden />
-      <p className="mt-4 shrink-0 font-heading text-[14px] font-[600] tracking-[0.08em]">— {name}</p>
+      <p className="mt-3 font-body text-[13px] leading-[1.65] text-[color:var(--color-cream)]/84 sm:text-[14px]">&ldquo;{quote}&rdquo;</p>
+      <div className="divider-gold mt-3 shrink-0 opacity-70" aria-hidden />
+      <p className="mt-2 shrink-0 font-heading text-[12px] font-[600] tracking-[0.08em] sm:text-[13px]">— {name}</p>
     </article>
   );
 }
@@ -98,7 +96,7 @@ export default function Testimonials() {
   }, [emblaApi, onSelect]);
 
   return (
-    <section id="testimonials" className="relative section-space overflow-hidden bg-[color:var(--color-forest)] text-[color:var(--color-cream)]">
+    <section id="testimonials" className="relative overflow-hidden bg-[color:var(--color-forest)] py-6 text-[color:var(--color-cream)] sm:py-8">
       <div
         className="pointer-events-none absolute inset-0 opacity-75 bg-[radial-gradient(circle_at_22%_18%,rgba(201,168,76,0.2),transparent_55%),radial-gradient(circle_at_85%_80%,rgba(245,240,232,0.08),transparent_52%)]"
         aria-hidden
@@ -111,10 +109,10 @@ export default function Testimonials() {
           whileInView="show"
           viewport={{ once: true, amount: 0.3 }}
         >
-          <motion.div variants={fadeInUp} className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <motion.div variants={fadeInUp} className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-2xl">
               <SectionEyebrow tone="light">Voices of Trust</SectionEyebrow>
-              <h2 className="mt-5 font-heading text-[36px] font-[600] leading-[1.08] tracking-[-0.025em] sm:text-[48px]">
+              <h2 className="mt-2 font-heading text-[26px] font-[600] leading-[1.12] tracking-[-0.025em] sm:text-[32px]">
                 Loved by clients who value refined results.
               </h2>
             </div>
@@ -127,17 +125,17 @@ export default function Testimonials() {
             />
           </motion.div>
 
-          <motion.div variants={fadeInUp} className="mt-10 w-full">
+          <motion.div variants={fadeInUp} className="mt-5 w-full">
             <div
               className="cursor-grab overflow-hidden touch-pan-x active:cursor-grabbing"
               ref={emblaRef}
               data-lenis-prevent
             >
-              <div className="flex items-stretch gap-5">
+              <div className="flex items-stretch">
                 {testimonials.map((t) => (
                   <div
                     key={t.name}
-                    className="min-w-0 flex-[0_0_min(88vw,380px)] sm:flex-[0_0_min(72vw,420px)] lg:flex-[0_0_calc((100%-2.5rem)/2)] xl:flex-[0_0_calc((100%-5rem)/3)]"
+                    className="min-w-0 shrink-0 grow-0 basis-[min(84vw,340px)] pr-4 sm:basis-[min(68vw,360px)] lg:basis-[calc((100%-1rem)/2)] xl:basis-[calc((100%-2rem)/3)]"
                   >
                     <TestimonialCard name={t.name} quote={t.quote} />
                   </div>

@@ -5,38 +5,27 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import Navbar from "../components/layout/Navbar";
 import Footer from "../components/layout/Footer";
-import WhatsAppFAB from "../components/layout/WhatsAppFAB";
+import ChatWidget from "../components/layout/ChatWidget";
 import MarqueeText from "../components/ui/MarqueeText";
 import Hero from "../components/sections/Hero";
-import About from "../components/sections/About";
 import CredibilityStrip from "@/components/sections/CredibilityStrip";
 import WhyChooseUs from "../components/sections/WhyChooseUs";
 import TreatmentsOverview from "../components/sections/TreatmentsOverview";
-import Transformations from "../components/sections/Transformations";
 import InsideMayon from "../components/sections/InsideMayon";
-import SkinTreatments from "@/components/sections/SkinTreatments";
-import ScalpTherapies from "@/components/sections/ScalpTherapies";
-import LaserTreatments from "@/components/sections/LaserTreatments";
-import BodyContouring from "@/components/sections/BodyContouring";
 import BookingForm from "../components/sections/BookingForm";
-import FindUs from "../components/sections/FindUs";
 import AllTreatments from "../components/sections/AllTreatments";
 import FinalCTA from "../components/sections/FinalCTA";
 import BlogPreview from "../components/sections/BlogPreview";
 import SmoothScroll from "../components/layout/SmoothScroll";
 import { initGSAP } from "../lib/gsap";
-import PMU from "../components/sections/PMU";
-import ParamedicalPMU from "../components/sections/ParamedicalPMU";
-import SMP from "../components/sections/SMP";
 
 const Testimonials = dynamic(() => import("../components/sections/Testimonials"), { ssr: false });
 const FAQ = dynamic(() => import("../components/sections/FAQ"), { ssr: false });
 
-const MARQUEE_TOP =
-  "Mayon Aesthetic Centre ✦ Premium Aesthetic • PMU • Skin • Hair • Laser ✦ Doctor-Led Care ✦ Global PMU Expertise ✦ Personalized Treatment Plans ✦ Now Booking Consultations ✦";
+import { PMU_MARKETING } from "@/lib/site-content";
 
 const MARQUEE_MID =
-  "Doctor-Led PMU, GFC & Aqualyx ✦ Advanced Skin & Hair Technologies ✦ Luxury Clinical Experience ✦ Natural, Refined Results ✦";
+  `${PMU_MARKETING.badge} ✦ ${PMU_MARKETING.seoLine} ✦ Dermatologist-Led PMU & GFC ✦ Advanced Skin & Hair Technologies ✦ Luxury Clinical Experience ✦ Natural, Refined Results ✦`;
 
 function Preloader() {
   const reduceMotion = useReducedMotion();
@@ -155,30 +144,20 @@ export default function Page() {
       <Preloader />
       <CursorGlow />
 
-      <MarqueeText text={MARQUEE_TOP} />
       <Navbar />
-      <WhatsAppFAB />
+      <ChatWidget />
 
       <main>
         <Hero />
         <CredibilityStrip />
         <MarqueeText text={MARQUEE_MID} />
-        <About />
+      
         <WhyChooseUs />
         <InsideMayon />
         <TreatmentsOverview />
-        <PMU />
-        <SMP />
-        <ParamedicalPMU />
-        <SkinTreatments />
-        <ScalpTherapies />
-        <LaserTreatments />
-        <BodyContouring />
-        <Transformations />
 
         <Testimonials />
         <BookingForm />
-        <FindUs />
         <AllTreatments />
         <BlogPreview />
         <FAQ />

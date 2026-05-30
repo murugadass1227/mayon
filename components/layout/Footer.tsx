@@ -3,6 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { CLINIC } from "@/lib/contact";
+import { PMU_PAGE_URL } from "@/lib/site-content";
 
 type SocialLink = {
   label: string;
@@ -18,12 +19,12 @@ const clinicLinks = [
 ];
 
 const treatmentLinks = [
-  { label: "Permanent Makeup", href: "#all-treatments" },
+  { label: "Permanent Makeup", href: PMU_PAGE_URL },
   { label: "Skin Rejuvenation", href: "#all-treatments" },
   { label: "Hair & Scalp", href: "#all-treatments" },
   { label: "Laser Therapies", href: "#all-treatments" },
   { label: "Body Contouring", href: "#all-treatments" },
-  { label: "PMU Page", href: "/pmu" },
+  { label: "PMU Page", href: PMU_PAGE_URL },
 ];
 
 const socialLinks: SocialLink[] = [
@@ -104,15 +105,51 @@ const socialLinks: SocialLink[] = [
   },
 ];
 
+function isExternalHref(href: string) {
+  return href.startsWith("http://") || href.startsWith("https://");
+}
+
+function FooterLink({
+  href,
+  className,
+  children,
+}: {
+  href: string;
+  className: string;
+  children: React.ReactNode;
+}) {
+  if (isExternalHref(href)) {
+    return (
+      <a href={href} className={className}>
+        {children}
+      </a>
+    );
+  }
+
+  if (href.startsWith("/")) {
+    return (
+      <Link href={href} className={className}>
+        {children}
+      </Link>
+    );
+  }
+
+  return (
+    <a href={href} className={className}>
+      {children}
+    </a>
+  );
+}
+
 function Logo() {
   return (
-    <div className="inline-flex items-center gap-3">
+    <div className="inline-flex items-center">
       <Image
-        src="/images/logo.jpeg"
+        src="/images/mayonlogo.PNG"
         alt="Mayon Aesthetic Centre"
-        width={190}
-        height={60}
-        className="h-[40px] w-auto"
+        width={180}
+        height={45}
+        className="h-auto w-[64px] sm:w-[76px]"
       />
     </div>
   );
@@ -122,16 +159,16 @@ export default function Footer() {
   return (
     <footer className="relative bg-[#141414] text-white">
       <div className="absolute inset-0 pointer-events-none opacity-70 bg-[radial-gradient(circle_at_30%_20%,rgba(201,168,76,0.12),transparent_45%),radial-gradient(circle_at_70%_80%,rgba(92,107,90,0.10),transparent_46%)]" />
-      <div className="container-luxury relative py-16 lg:py-20">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
+      <div className="container-luxury relative py-7 sm:py-8">
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:gap-6">
           <div className="lg:col-span-4">
             <Logo />
-            <p className="mt-5 max-w-md font-body text-[15px] leading-[1.9] text-white/72">
+            <p className="mt-2 max-w-md font-body text-[12px] leading-[1.6] text-white/72 sm:text-[13px]">
               A premium destination for advanced aesthetic, PMU, skin, hair, and laser care — led by clinical expertise.
             </p>
-            <div className="mt-8">
-              <p className="label-luxury text-white/65">Social Media</p>
-              <div className="mt-5 flex flex-wrap items-center gap-3">
+            <div className="mt-4">
+              <p className="label-luxury text-[10px] text-white/65">Social Media</p>
+              <div className="mt-2 flex flex-wrap items-center gap-2">
                 {socialLinks.map((s) => (
                   <a
                     key={s.label}
@@ -139,7 +176,7 @@ export default function Footer() {
                     target={s.href === "#" ? undefined : "_blank"}
                     rel={s.href === "#" ? undefined : "noreferrer"}
                     aria-label={s.label}
-                    className="focus-luxury inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white/75 transition-colors hover:bg-white/10 hover:text-white"
+                    className="focus-luxury inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white/75 transition-colors hover:bg-white/10 hover:text-white"
                   >
                     {s.icon}
                   </a>
@@ -148,42 +185,48 @@ export default function Footer() {
             </div>
           </div>
 
-          <div className="lg:col-span-8 grid grid-cols-2 gap-10 sm:grid-cols-3">
+          <div className="grid grid-cols-2 gap-5 sm:grid-cols-3 lg:col-span-8">
             <div>
-              <p className="label-luxury text-white/65">Treatments</p>
-              <ul className="mt-5 space-y-3">
+              <p className="label-luxury text-[10px] text-white/65">Treatments</p>
+              <ul className="mt-2 space-y-1.5">
                 {treatmentLinks.map((l) => (
                   <li key={l.label}>
-                    <a className="underline-luxury focus-luxury rounded-md px-1 py-1 font-body text-white/75 hover:text-white" href={l.href}>
+                    <FooterLink
+                      href={l.href}
+                      className="underline-luxury focus-luxury rounded-md px-1 py-0 font-body text-[12px] text-white/75 hover:text-white"
+                    >
                       {l.label}
-                    </a>
+                    </FooterLink>
                   </li>
                 ))}
               </ul>
             </div>
             <div>
-              <p className="label-luxury text-white/65">Clinic</p>
-              <ul className="mt-5 space-y-3">
+              <p className="label-luxury text-[10px] text-white/65">Clinic</p>
+              <ul className="mt-2 space-y-1.5">
                 {clinicLinks.map((l) => (
                   <li key={l.href}>
-                    <a className="underline-luxury focus-luxury rounded-md px-1 py-1 font-body text-white/75 hover:text-white" href={l.href}>
+                    <FooterLink
+                      href={l.href}
+                      className="underline-luxury focus-luxury rounded-md px-1 py-0 font-body text-[12px] text-white/75 hover:text-white"
+                    >
                       {l.label}
-                    </a>
+                    </FooterLink>
                   </li>
                 ))}
               </ul>
             </div>
             <div>
-              <p className="label-luxury text-white/65">Visit</p>
-              <ul className="mt-5 space-y-3 font-body text-white/75">
-                <li className="px-1 py-1 leading-[1.8]">{CLINIC.addressShort}</li>
+              <p className="label-luxury text-[10px] text-white/65">Visit</p>
+              <ul className="mt-2 space-y-1.5 font-body text-[12px] text-white/75">
+                <li className="px-1 leading-[1.55]">{CLINIC.addressShort}</li>
                 <li>
-                  <a className="underline-luxury focus-luxury rounded-md px-1 py-1" href={`tel:${CLINIC.phone}`}>
+                  <a className="underline-luxury focus-luxury rounded-md px-1 py-0.5" href={`tel:${CLINIC.phone}`}>
                     {CLINIC.phoneDisplay}
                   </a>
                 </li>
                 <li>
-                  <a className="underline-luxury focus-luxury rounded-md px-1 py-1" href={`mailto:${CLINIC.email}`}>
+                  <a className="underline-luxury focus-luxury rounded-md px-1 py-0.5" href={`mailto:${CLINIC.email}`}>
                     {CLINIC.email}
                   </a>
                 </li>
@@ -192,22 +235,22 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col gap-3 border-t border-white/10 pt-8 sm:flex-row sm:items-center sm:justify-between">
-          <p className="font-body text-[12px] uppercase tracking-[0.18em] text-white/55">
+        <div className="mt-6 flex flex-col gap-1.5 border-t border-white/10 pt-4 sm:flex-row sm:items-center sm:justify-between">
+          <p className="font-body text-[11px] uppercase tracking-[0.16em] text-white/55">
             © {new Date().getFullYear()} MAYON Aesthetic Centre
           </p>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             <Link
               href="/privacy-policy"
-              className="focus-luxury rounded-md px-1 py-1 font-body text-[12px] uppercase tracking-[0.18em] text-white/55 hover:text-white/80"
+              className="focus-luxury rounded-md px-1 py-0.5 font-body text-[11px] uppercase tracking-[0.16em] text-white/55 hover:text-white/80"
             >
               Privacy Policy
             </Link>
             <Link
               href="/"
-              className="focus-luxury rounded-md px-1 py-1 font-body text-[12px] uppercase tracking-[0.18em] text-white/55 hover:text-white/80"
+              className="focus-luxury rounded-md px-1 py-0.5 font-body text-[11px] uppercase tracking-[0.16em] text-white/55 hover:text-white/80"
             >
-              Crafted with precision · Doctor-led care
+              Crafted with precision · Dermatologist-led care
             </Link>
           </div>
         </div>

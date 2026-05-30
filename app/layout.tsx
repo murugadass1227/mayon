@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Bodoni_Moda, Playfair_Display, Poppins } from "next/font/google";
+import { Bodoni_Moda, Playfair_Display, Roboto } from "next/font/google";
 import "./globals.css";
 
 const bodoniModa = Bodoni_Moda({
@@ -11,24 +11,33 @@ const bodoniModa = Bodoni_Moda({
 
 const playfair = Playfair_Display({
   subsets: ["latin"],
-  weight: ["400", "600", "700"],
+  weight: ["400", "500", "600", "700"],
   style: ["italic", "normal"],
   variable: "--font-heading",
   display: "swap",
 });
 
-const poppins = Poppins({
+const roboto = Roboto({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
+  weight: ["300", "400", "500", "700"],
   variable: "--font-body",
   display: "swap",
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.mayonaestheticcentre.com"),
-  title: "Mayon Aesthetic Centre | Premium Doctor-Led Treatments",
+  title: "Mayon Aesthetic Centre | India's 1st Hyper Realistic PMU",
   description:
-    "Mayon Aesthetic Centre — premium PMU, skin, hair, laser and doctor-led aesthetic treatments in Chennai. Where medical aesthetics meets luxury beauty.",
+    "Mayon Aesthetic Centre — India's 1st hyper realistic PMU and among the best PMU services in India. Premium dermatologist-led PMU, skin, hair, laser and aesthetic treatments in Chennai.",
+  keywords: [
+    "best PMU services in India",
+    "India's 1st hyper realistic PMU",
+    "hyper realistic PMU India",
+    "permanent makeup Chennai",
+    "PMU clinic India",
+    "dermatologist-led PMU",
+    "Mayon Aesthetic Centre",
+  ],
   alternates: {
     canonical: "/",
   },
@@ -38,9 +47,9 @@ export const metadata: Metadata = {
     shortcut: "/favicon.ico",
   },
   openGraph: {
-    title: "Mayon Aesthetic Centre | Premium Doctor-Led Treatments",
+    title: "Mayon Aesthetic Centre | India's 1st Hyper Realistic PMU",
     description:
-      "Mayon Aesthetic Centre — premium PMU, skin, hair, laser and doctor-led aesthetic treatments in Chennai.",
+      "India's 1st hyper realistic PMU — among the best PMU services in India. Premium dermatologist-led treatments in Chennai.",
     url: "https://www.mayonaestheticcentre.com",
     siteName: "Mayon Aesthetic Centre",
     locale: "en_IN",
@@ -56,9 +65,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Mayon Aesthetic Centre | Premium Doctor-Led Treatments",
+    title: "Mayon Aesthetic Centre | India's 1st Hyper Realistic PMU",
     description:
-      "Advanced aesthetic, PMU, skin, scalp and laser treatments — refined, doctor-led and crafted around you.",
+      "India's 1st hyper realistic PMU and best PMU services in India — dermatologist-led care in Chennai.",
     images: ["/images/logo.jpeg"],
   },
 };
@@ -68,7 +77,7 @@ const localBusinessSchema = {
   "@type": ["LocalBusiness", "MedicalClinic"],
   name: "Mayon Aesthetic Centre",
   description:
-    "Mayon Aesthetic Centre — premium PMU, skin, hair, laser and doctor-led aesthetic treatments in Chennai. Where medical aesthetics meets luxury beauty.",
+    "Mayon Aesthetic Centre — India's 1st hyper realistic PMU and among the best PMU services in India. Premium dermatologist-led PMU, skin, hair, laser and aesthetic treatments in Chennai.",
   url: "https://www.mayonaestheticcentre.com",
   image: "https://www.mayonaestheticcentre.com/images/logo.jpeg",
   telephone: "+91-7200605707",
@@ -87,7 +96,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`font-body antialiased ${bodoniModa.variable} ${playfair.variable} ${poppins.variable}`}
+        className={`font-body antialiased ${bodoniModa.variable} ${playfair.variable} ${roboto.variable}`}
       >
         {children}
         <script

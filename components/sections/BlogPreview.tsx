@@ -31,7 +31,7 @@ const posts = [
 
 export default function BlogPreview() {
   return (
-    <section id="blog" className="relative section-space overflow-hidden bg-[color:var(--color-ivory)]/35">
+    <section id="blog" className="relative overflow-hidden bg-[color:var(--color-ivory)]/35 py-6 sm:py-8">
       <div className="section-ambient-gold opacity-35" aria-hidden />
       <div className="container-luxury relative">
         <motion.div
@@ -45,16 +45,18 @@ export default function BlogPreview() {
               label="Blog"
               title="Guidance that feels calm and clinical."
               description="Short, practical reads — designed to help you choose the right treatment with confidence."
+              titleClassName="!mt-3 !text-[1.65rem] sm:!text-[1.875rem] !leading-tight"
+              className="!max-w-2xl [&_p]:!mt-3 [&_p]:!text-[14px] [&_p]:!leading-[1.7]"
             />
           </motion.div>
 
-          <motion.div variants={fadeInUp} className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-3 md:gap-6">
+          <motion.div variants={fadeInUp} className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-5">
             {posts.map((p) => (
               <article
                 key={p.title}
                 className="card-luxury glass-luxury-interactive group overflow-hidden"
               >
-                <div className="relative aspect-[16/11] overflow-hidden">
+                <div className="relative aspect-[16/9] overflow-hidden">
                   <Image
                     src={p.image}
                     alt={p.title}
@@ -63,19 +65,19 @@ export default function BlogPreview() {
                     sizes="(max-width: 768px) 92vw, 420px"
                   />
                   <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(0,0,0,0.3),transparent_62%)]" />
-                  <div className="absolute left-5 top-5 z-[1]">
+                  <div className="absolute left-4 top-4 z-[1]">
                     <LuxuryBadge>{p.tag}</LuxuryBadge>
                   </div>
                 </div>
-                <div className="px-6 py-6 sm:px-7 sm:py-7">
-                  <h3 className="font-heading text-[19px] font-[600] tracking-[-0.02em] text-[color:var(--color-charcoal)] sm:text-[20px]">
+                <div className="px-4 py-4 sm:px-5 sm:py-4">
+                  <h3 className="font-heading text-[17px] font-[600] tracking-[-0.02em] text-[color:var(--color-charcoal)] sm:text-[18px]">
                     {p.title}
                   </h3>
-                  <p className="mt-3 font-body text-[14px] leading-[1.85] text-[color:var(--color-charcoal)]/72">
+                  <p className="mt-2 font-body text-[13px] leading-[1.65] text-[color:var(--color-charcoal)]/72 sm:text-[14px]">
                     {p.excerpt}
                   </p>
-                  <div className="divider-gold mt-6" aria-hidden />
-                  <p className="mt-5 font-body text-[12px] font-[500] uppercase tracking-[0.14em] text-[color:var(--color-forest)]/85">
+                  <div className="divider-gold mt-4" aria-hidden />
+                  <p className="mt-3 font-body text-[11px] font-[500] uppercase tracking-[0.14em] text-[color:var(--color-forest)]/85">
                     Coming soon
                   </p>
                 </div>

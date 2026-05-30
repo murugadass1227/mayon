@@ -67,7 +67,7 @@ export const scrollToTarget = (
   }
 
   instance.scrollTo(target, {
-    offset: options?.offset ?? -88,
+    offset: options?.offset ?? -76,
     duration: options?.duration ?? 1.35,
     easing: luxuryEase,
     immediate: options?.immediate ?? false,

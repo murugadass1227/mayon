@@ -16,19 +16,11 @@ function CornerFrame() {
     <>
       <span
         aria-hidden
-        className="pointer-events-none absolute -left-3 -top-3 h-9 w-9 rounded-[14px] border-l-2 border-t-2 border-[color:var(--color-gold)]/55 transition-colors duration-500 group-hover/frame:border-[color:var(--color-gold)]/80"
+        className="pointer-events-none absolute -left-2 -top-2 z-[2] h-8 w-8 border-l-2 border-t-2 border-[color:var(--color-gold)]/70 transition-colors duration-500 group-hover/frame:border-[color:var(--color-gold)]"
       />
       <span
         aria-hidden
-        className="pointer-events-none absolute -right-3 -top-3 h-9 w-9 rounded-[14px] border-r-2 border-t-2 border-[color:var(--color-gold)]/55 transition-colors duration-500 group-hover/frame:border-[color:var(--color-gold)]/80"
-      />
-      <span
-        aria-hidden
-        className="pointer-events-none absolute -bottom-3 -left-3 h-9 w-9 rounded-[14px] border-b-2 border-l-2 border-[color:var(--color-gold)]/55 transition-colors duration-500 group-hover/frame:border-[color:var(--color-gold)]/80"
-      />
-      <span
-        aria-hidden
-        className="pointer-events-none absolute -bottom-3 -right-3 h-9 w-9 rounded-[14px] border-b-2 border-r-2 border-[color:var(--color-gold)]/55 transition-colors duration-500 group-hover/frame:border-[color:var(--color-gold)]/80"
+        className="pointer-events-none absolute -bottom-2 -right-2 z-[2] h-8 w-8 border-b-2 border-r-2 border-[color:var(--color-gold)]/70 transition-colors duration-500 group-hover/frame:border-[color:var(--color-gold)]"
       />
     </>
   );
@@ -46,7 +38,7 @@ function VideoControlBtn({
   return (
     <button
       type="button"
-      className="focus-luxury inline-flex h-10 w-10 items-center justify-center rounded-full border border-[color:var(--color-gold)]/35 bg-[#F7F6F0]/90 text-[color:var(--color-forest)] shadow-[0_14px_36px_rgba(0,0,0,0.12)] transition-all duration-500 [transition-timing-function:var(--ease-luxury)] hover:scale-[1.04] hover:border-[color:var(--color-gold)]/55 hover:bg-white"
+      className="focus-luxury inline-flex h-9 w-9 items-center justify-center rounded-full border border-[color:var(--color-gold)]/75 bg-black/45 text-white shadow-[0_8px_24px_rgba(0,0,0,0.28)] backdrop-blur-[2px] transition-all duration-500 [transition-timing-function:var(--ease-luxury)] hover:scale-[1.04] hover:border-[color:var(--color-gold)] hover:bg-black/55"
       aria-label={label}
       onClick={onClick}
     >
@@ -88,7 +80,31 @@ function PhoneFrame({ src, poster }: { title: string; src: string; poster?: stri
 
               <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(0,0,0,0.22),transparent_50%)] opacity-80" aria-hidden />
 
-              <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-3">
+              <div className="absolute bottom-4 left-4 z-[3] flex items-center gap-2.5">
+                <VideoControlBtn label={muted ? "Unmute video" : "Mute video"} onClick={() => setMuted((v) => !v)}>
+                  {muted ? (
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden>
+                      <path
+                        d="M11 5l-4 4H4v6h3l4 4V5zM16 9l4 6M20 9l-4 6"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  ) : (
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden>
+                      <path
+                        d="M11 5l-4 4H4v6h3l4 4V5zM16 9a4 4 0 010 6"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  )}
+                </VideoControlBtn>
+
                 <VideoControlBtn
                   label={playing ? "Pause video" : "Play video"}
                   onClick={async () => {
@@ -112,30 +128,6 @@ function PhoneFrame({ src, poster }: { title: string; src: string; poster?: stri
                   ) : (
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden>
                       <path d="M9 7l10 5-10 5V7z" fill="currentColor" />
-                    </svg>
-                  )}
-                </VideoControlBtn>
-
-                <VideoControlBtn label={muted ? "Unmute video" : "Mute video"} onClick={() => setMuted((v) => !v)}>
-                  {muted ? (
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden>
-                      <path
-                        d="M11 5l-4 4H4v6h3l4 4V5zM16 9l4 6M20 9l-4 6"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                  ) : (
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden>
-                      <path
-                        d="M11 5l-4 4H4v6h3l4 4V5zM16 9a4 4 0 010 6"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
                     </svg>
                   )}
                 </VideoControlBtn>

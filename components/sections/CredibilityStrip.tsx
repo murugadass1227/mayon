@@ -6,7 +6,7 @@ import { CREDIBILITY_STATS } from "@/lib/site-content";
 
 export default function CredibilityStrip() {
   return (
-    <section aria-label="Clinic credibility" className="relative py-10 sm:py-14">
+    <section aria-label="Clinic credibility" className="relative py-3 sm:py-4">
       <div className="section-flow-divider absolute inset-x-0 top-0 opacity-80" aria-hidden />
       <div className="container-luxury">
         <motion.div
@@ -14,22 +14,22 @@ export default function CredibilityStrip() {
           initial="hidden"
           whileInView="show"
           viewport={{ once: true, amount: 0.3 }}
-          className="grid grid-cols-1 gap-4 sm:grid-cols-3 sm:gap-5"
+          className="grid grid-cols-1 gap-2.5 sm:grid-cols-3 sm:gap-3"
         >
           {CREDIBILITY_STATS.map((s) => (
             <motion.div
               key={s.label}
               variants={fadeInUp}
-              className="card-luxury glass-luxury-interactive relative overflow-hidden rounded-[1.5rem] px-6 py-7 text-center"
+              className="card-luxury glass-luxury-interactive relative overflow-hidden rounded-xl px-4 py-4 text-center sm:px-5 sm:py-4"
             >
               <div
-                className="pointer-events-none absolute inset-x-8 top-0 h-px bg-[linear-gradient(to_right,transparent,rgba(201,168,76,0.45),transparent)]"
+                className="pointer-events-none absolute inset-x-6 top-0 h-px bg-[linear-gradient(to_right,transparent,rgba(201,168,76,0.45),transparent)]"
                 aria-hidden
               />
-              <p className="font-heading text-[28px] font-[700] tracking-[-0.02em] text-[color:var(--color-charcoal)] sm:text-[32px]">
+              <p className="font-heading text-[22px] font-[700] tracking-[-0.02em] text-[color:var(--color-charcoal)] sm:text-[26px]">
                 {s.value}
               </p>
-              <p className="mt-2.5 font-body text-[11px] font-[600] uppercase tracking-[0.22em] text-[color:var(--color-sage)]">
+              <p className="mt-1.5 font-body text-[10px] font-[600] uppercase tracking-[0.18em] text-[color:var(--color-sage)]">
                 {s.label}
               </p>
             </motion.div>

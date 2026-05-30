@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { LogoMark } from "../ui/MayonLogo";
 import { fadeInUp, staggerContainer } from "@/lib/animations";
@@ -52,7 +53,7 @@ export default function About() {
                 </div>
               </div>
 
-              <p className="relative mt-8 max-w-[320px] font-body text-[14px] leading-[1.88] text-white/84 sm:text-[15px]">
+              <p className="relative mt-8 max-w-[320px] font-body text-[14px] leading-[1.88] text-white sm:text-[15px]">
                 {ABOUT.cardLine}
               </p>
 
@@ -85,15 +86,13 @@ export default function About() {
               </p>
             ))}
 
-            <motion.a
-              href="#why"
+            <Link
+              href="/#why"
               className="btn-luxury btn-luxury-primary focus-luxury mt-10 inline-flex h-12 w-fit items-center gap-2 px-8"
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
             >
               <span className="font-body text-[12px] font-[500] uppercase tracking-[0.14em]">Why Choose Us</span>
               <ArrowIcon />
-            </motion.a>
+            </Link>
           </motion.div>
         </motion.div>
       </div>

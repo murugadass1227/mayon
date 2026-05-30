@@ -6,22 +6,31 @@ import { fadeInUp, staggerContainer } from "@/lib/animations";
 import { FAQS } from "@/lib/site-content";
 import { SectionHeader } from "./shared";
 
-function GoldIndicator() {
+function ChevronIcon() {
   return (
-    <span
-      aria-hidden
-      className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[color:var(--color-gold)]/30 bg-[color:var(--color-gold)]/8 shadow-[0_0_0_6px_rgba(201,168,76,0.06)] transition-all duration-500 [transition-timing-function:var(--ease-luxury)] group-data-[state=open]:rotate-45 group-data-[state=open]:border-[color:var(--color-gold)]/50 group-data-[state=open]:bg-[color:var(--color-gold)]/14"
-    >
-      <span className="relative h-[1px] w-4 bg-[color:var(--color-gold)]/85">
-        <span className="absolute left-1/2 top-1/2 h-4 w-[1px] -translate-x-1/2 -translate-y-1/2 bg-[color:var(--color-gold)]/85" />
-      </span>
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden>
+      <path
+        d="M6 9l6 6 6-6"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function FaqToggleIcon() {
+  return (
+    <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[color:var(--color-gold)]/30 bg-[color:var(--color-gold)]/10 text-[color:var(--color-forest)] transition-all duration-500 [transition-timing-function:var(--ease-luxury)] group-data-[state=open]:rotate-180 group-data-[state=open]:border-[color:var(--color-gold)]/50 group-data-[state=open]:bg-[color:var(--color-gold)]/16">
+      <ChevronIcon />
     </span>
   );
 }
 
 export default function FAQ() {
   return (
-    <section id="faq" className="relative section-space overflow-hidden">
+    <section id="faq" className="relative overflow-hidden py-6 sm:py-8">
       <div className="section-ambient opacity-40" aria-hidden />
       <div className="container-luxury relative">
         <motion.div
@@ -31,27 +40,31 @@ export default function FAQ() {
           viewport={{ once: true, amount: 0.3 }}
         >
           <motion.div variants={fadeInUp}>
-            <SectionHeader label="FAQ" title="Frequently Asked Questions" />
+            <SectionHeader
+              label="FAQ"
+              title="Frequently Asked Questions"
+              titleClassName="!mt-3 !text-[1.65rem] sm:!text-[1.875rem] !leading-tight"
+            />
           </motion.div>
 
-          <motion.div variants={fadeInUp} className="mt-12">
-            <Accordion.Root type="single" collapsible className="space-y-3">
+          <motion.div variants={fadeInUp} className="mt-6">
+            <Accordion.Root type="single" collapsible className="space-y-2">
               {FAQS.map((f, idx) => (
                 <Accordion.Item
                   key={f.q}
                   value={`item-${idx}`}
-                  className="glass-luxury glass-luxury-interactive overflow-hidden rounded-[1.25rem] border border-white/30"
+                  className="glass-luxury glass-luxury-interactive overflow-hidden rounded-[1rem] border border-white/30"
                 >
                   <Accordion.Header>
-                    <Accordion.Trigger className="group flex w-full items-center justify-between gap-6 px-6 py-6 text-left focus-visible:outline-none sm:px-7">
-                      <span className="font-heading text-[17px] font-[600] tracking-[-0.02em] text-[color:var(--color-charcoal)] sm:text-[20px]">
+                    <Accordion.Trigger className="group flex w-full items-center gap-4 px-4 py-3.5 text-left focus-visible:outline-none sm:px-5 sm:py-4">
+                      <span className="min-w-0 flex-1 font-heading text-[15px] font-[600] tracking-[-0.02em] text-[color:var(--color-charcoal)] sm:text-[17px]">
                         {f.q}
                       </span>
-                      <GoldIndicator />
+                      <FaqToggleIcon />
                     </Accordion.Trigger>
                   </Accordion.Header>
-                  <Accordion.Content className="accordion-content-luxury px-6 pb-6 sm:px-7 sm:pb-7">
-                    <p className="font-body text-[15px] leading-[1.92] text-[color:var(--color-charcoal)]/74">{f.a}</p>
+                  <Accordion.Content className="accordion-content-luxury px-4 pb-4 sm:px-5 sm:pb-5">
+                    <p className="font-body text-[13px] leading-[1.7] text-[color:var(--color-charcoal)]/74 sm:text-[14px]">{f.a}</p>
                   </Accordion.Content>
                 </Accordion.Item>
               ))}

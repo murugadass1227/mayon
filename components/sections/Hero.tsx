@@ -26,7 +26,7 @@ export default function Hero() {
   return (
     <section
       id="top"
-      className="relative min-h-[100dvh] overflow-hidden bg-[#F7F6F0] pt-[76px] sm:pt-[88px]"
+      className="relative min-h-[100dvh] overflow-hidden bg-[#F7F6F0] pt-[72px] sm:pt-[76px]"
       aria-label="Hero"
     >
       <div
@@ -59,7 +59,7 @@ export default function Hero() {
         />
       </div>
 
-      <div className="container-luxury relative z-[2] flex min-h-[calc(100dvh-76px)] flex-col justify-center py-10 sm:min-h-[calc(100dvh-88px)] sm:py-14 lg:py-16">
+      <div className="container-luxury relative z-[2] flex min-h-[calc(100dvh-72px)] flex-col justify-center py-10 sm:min-h-[calc(100dvh-76px)] sm:py-14 lg:py-16">
         <motion.div
           className="max-w-[700px]"
           variants={staggerContainer(0.08, 0.1)}
@@ -130,17 +130,17 @@ export default function Hero() {
 
           <motion.div
             variants={fadeInUp}
-            className="mt-11 grid grid-cols-3 gap-3 border-t border-[color:var(--color-charcoal)]/10 pt-8 sm:mt-12 sm:max-w-[540px] sm:gap-5"
+            className="mt-8 grid grid-cols-3 gap-3 border-t border-[color:var(--color-charcoal)]/10 pt-6 sm:mt-9 sm:gap-4"
           >
             {HERO_STATS.map((s) => (
               <div
                 key={s.label}
-                className="glass-luxury rounded-2xl px-3 py-4 text-left sm:px-4 sm:py-5"
+                className="card-luxury glass-luxury flex min-h-[92px] flex-col items-center justify-center rounded-2xl px-3 py-4 text-center sm:min-h-[100px] sm:px-5 sm:py-5"
               >
-                <p className="font-heading text-[24px] font-[700] tracking-[-0.02em] text-[color:var(--color-forest)] sm:text-[30px]">
+                <p className="font-heading text-[20px] font-[700] leading-none tracking-[-0.02em] text-[color:var(--color-forest)] sm:text-[26px]">
                   {s.value}
                 </p>
-                <p className="mt-1.5 font-body text-[9px] font-[500] uppercase tracking-[0.14em] text-[#6B6B6B] sm:text-[11px]">
+                <p className="mt-2 font-body text-[9px] font-[600] uppercase leading-snug tracking-[0.14em] text-[#6B6B6B] sm:text-[10px] sm:tracking-[0.16em]">
                   {s.label}
                 </p>
               </div>

@@ -6,8 +6,8 @@ export default {
     extend: {
       fontFamily: {
         logo: ["var(--font-logo)", "Georgia", "serif"],
-        heading: ["var(--font-heading)", "Georgia", "serif"],
-        body: ["var(--font-body)", "system-ui", "sans-serif"],
+        heading: ["var(--font-heading)", "Playfair Display", "Georgia", "serif"],
+        body: ["var(--font-body)", "Roboto", "system-ui", "sans-serif"],
       },
       fontSize: {
         "hero-xl": ["4.25rem", { lineHeight: "1.05", letterSpacing: "-0.02em" }],

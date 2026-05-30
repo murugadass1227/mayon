@@ -24,7 +24,7 @@ export default function MarqueeText({ text, className }: MarqueeTextProps) {
 
   const strip = useMemo(() => {
     const base =
-      "Doctor-Led Care ✦ Premium Aesthetic Centre ✦ Advanced Treatments ✦ Mayon Aesthetic Centre ✦";
+      "Dermatologist-Led Care ✦ Premium Aesthetic Centre ✦ Advanced Treatments ✦ Mayon Aesthetic Centre ✦";
     return text?.trim().length ? text : base;
   }, [text]);
 

@@ -1,36 +1,46 @@
 /** Revamp copy — single source for homepage & PMU page sections */
 
-export const CLINIC_TAGLINE = "Premium Aesthetic • PMU • Skin • Hair • Laser Clinic";
+export const PMU_PAGE_URL = "https://mayonaesthetics.com/Permanent-Makeup.html";
+
+export const PMU_MARKETING = {
+  badge: "India's 1st Hyper Realistic PMU",
+  seoLine: "Best PMU Services in India",
+  shortDescription:
+    "Home to India's 1st hyper realistic PMU — among the best PMU services in India, with Guinness World Record artistry and dermatologist-led care.",
+} as const;
+
+export const CLINIC_TAGLINE = "Premium Aesthetic • Skin • Hair • Laser  • PMU Clinic";
 
 export const HERO = {
   eyebrow: CLINIC_TAGLINE,
   title: "Where Medical Aesthetics Meets Luxury Beauty",
   paragraphs: [
-    "Welcome to Mayon Aesthetic Centre — a premium destination for advanced aesthetic treatments, global-standard PMU artistry, skin correction, scalp wellness, laser therapies, and doctor-led rejuvenation procedures.",
-    "Our clinic combines clinical expertise, modern technology, and luxury care to deliver refined, natural-looking transformations tailored to every individual.",
+    "Welcome to Mayon Aesthetic Centre — India's 1st hyper realistic PMU destination and a premium clinic for advanced aesthetic treatments, global-standard PMU artistry, skin correction, scalp wellness, laser therapies, and dermatologist-led rejuvenation procedures.",
+    "Recognised among the best PMU services in India, we combine clinical expertise, modern technology, and luxury care to deliver refined, natural-looking transformations tailored to every individual.",
   ],
   trustLines: [
-    "Doctor-Led Aesthetic Procedures",
-    "Global PMU Expertise",
-    "Advanced Skin & Hair Solutions",
+    PMU_MARKETING.badge,
+    "Dermatologist-Led Aesthetic Procedures",
+    PMU_MARKETING.seoLine,
   ],
 };
 
 export const ABOUT = {
   title: "Advanced Aesthetic Care with Precision & Expertise",
   paragraphs: [
-    "Mayon Aesthetic Centre is a luxury aesthetic and PMU clinic dedicated to enhancing confidence through advanced beauty, skin, scalp, and rejuvenation treatments.",
+    "Mayon Aesthetic Centre is a luxury aesthetic and PMU clinic — home to India's 1st hyper realistic PMU and among the best PMU services in India — dedicated to enhancing confidence through advanced beauty, skin, scalp, and rejuvenation treatments.",
     "Our clinic is recognized for delivering sophisticated, customized aesthetic solutions using premium technologies, international techniques, and personalized treatment planning.",
-    "From flawless PMU artistry and corrective skin therapies to doctor-led hair restoration and body contouring procedures, every treatment is designed to achieve elegant, natural-looking results while maintaining the highest standards of safety and care.",
+    "From flawless PMU artistry and corrective skin therapies to dermatologist-led hair restoration and body contouring procedures, every treatment is designed to achieve elegant, natural-looking results while maintaining the highest standards of safety and care.",
   ],
   cardLine:
     "Our clinic combines clinical expertise, modern technology, and luxury care to deliver refined, natural-looking transformations tailored to every individual.",
-  tags: ["Doctor-Led Aesthetic Procedures", "Global PMU Expertise", "Advanced Skin & Hair Solutions"],
+  tags: [PMU_MARKETING.badge, "Dermatologist-Led Aesthetic Procedures", PMU_MARKETING.seoLine],
 };
 
 export const WHY_CHOOSE = [
+  PMU_MARKETING.badge,
   "Global PMU Educator Expertise",
-  "Doctor-Led PMU, GFC & Aqualyx Procedures",
+  "Dermatologist-Led PMU & GFC Procedures",
   "Advanced Skin & Hair Technologies",
   "Luxury Clinical Experience",
   "Personalized Treatment Planning",
@@ -41,12 +51,24 @@ export const WHY_CHOOSE = [
 
 export const PMU_INTRO = {
   title: "Permanent Makeup (PMU)",
-  subtitle: "Luxury Semi-Permanent Beauty Enhancements",
+  subtitle: `${PMU_MARKETING.badge} · ${PMU_MARKETING.seoLine}`,
   paragraphs: [
     "Permanent Makeup (PMU) is an advanced cosmetic artistry procedure designed to enhance facial features using semi-permanent pigments for naturally refined and long-lasting results.",
-    "At Mayon Aesthetic Centre, all PMU procedures are doctor-led and performed with advanced facial mapping, customized pigment selection, and precision artistry to create balanced, elegant enhancements suited to every client.",
+    "At Mayon Aesthetic Centre — India's 1st hyper realistic PMU clinic and one of the best PMU services in India — all procedures are dermatologist-led and performed with advanced facial mapping, customized pigment selection, and precision artistry to create balanced, elegant enhancements suited to every client.",
   ],
 };
+
+/** Homepage treatments carousel — PMU card copy */
+export const TREATMENT_PMU_OVERVIEW = {
+  tag: "PMU",
+  title: "Permanent Makeup",
+  subtitle: `${PMU_MARKETING.badge} — naturally refined.`,
+  description: `${PMU_MARKETING.shortDescription} Microblading, lip blush, eyeliner and paramedical pigmentation performed by a Guinness World Record PMU specialist with premium pigments and luxury healed results.`,
+  bullets: ["Hyper realistic brows & ombré", "Lip blush & eyeliner PMU", "Paramedical camouflage"],
+  image: "/images/treatments/pmu.png",
+  exploreHref: PMU_PAGE_URL,
+  category: "Permanent Makeup",
+} as const;
 
 /** Gallery sources for each PMU category block (brows / lips / eyeliner). */
 export const PMU_MEDIA = {
@@ -264,7 +286,7 @@ export const SKIN_MAIN: SkinMainTreatment[] = [
     fallbackSrc:
       "/images/Chemical Peels  Skin Refinement/F35cBLHroruXCJVxc1xYo6IJpb2i16U_FZ5RRsvHOZh2_bT0oFAiVWEtTgIY7I6hVjuAw_BHpElzOMxa7zy-ZQXxAOomAGdQP0b1ehCKiqp4w0DSeqjEVfHAb5KTi8criv56MhvCDCLSryjr4VeAlA4hMp-R9RscTKoUr0BJLDuL08G-G9P8tE.jpg",
     tag: "Clinical",
-    highlights: ["Doctor-led protocols", "Targeted skin correction", "Customized for your skin type"],
+    highlights: ["Dermatologist-led protocols", "Targeted skin correction", "Customized for your skin type"],
   },
   {
     title: "Advanced Skin Enhancement Protocols",
@@ -353,13 +375,13 @@ export const SCALP_THERAPIES = [
   {
     title: "GFC + Derma Root Protocol",
     description:
-      "A doctor-led bio-stimulated hair regrowth procedure designed for active hair fall and thinning hair using advanced growth factor technology combined with scalp infusion therapy.",
+      "A dermatologist-led bio-stimulated hair regrowth procedure designed for active hair fall and thinning hair using advanced growth factor technology combined with scalp infusion therapy.",
     idealFor: "Active hair fall • Early-stage thinning • Weak hair follicles",
   },
   {
     title: "GFC Elite",
     description:
-      "A doctor-led pure growth factor regeneration treatment designed to support healthier hair growth and scalp rejuvenation for thinning hair concerns.",
+      "A dermatologist-led pure growth factor regeneration treatment designed to support healthier hair growth and scalp rejuvenation for thinning hair concerns.",
   },
 ];
 
@@ -387,36 +409,22 @@ export const LASER_TREATMENTS = [
   },
 ];
 
-export const AQUALYX = {
-  title: "Aqualyx Fat Dissolving Injections",
-  subtitle: "Doctor-Led Non-Surgical Body Contouring",
-  description:
-    "Aqualyx is an advanced doctor-led fat dissolving procedure designed to target stubborn localized fat deposits and contour specific body areas without surgery. This treatment helps sculpt and refine areas resistant to workouts and diet.",
-  areas: ["Double Chin", "Arms", "Abdomen", "Waistline", "Thighs"],
-  benefits: [
-    "Non-surgical contouring",
-    "Targets stubborn fat pockets",
-    "Refines body shape",
-    "Long-lasting sculpting results",
-  ],
-};
-
 export const FAQS = [
+  {
+    q: "Why is Mayon known for hyper realistic PMU in India?",
+    a: "Mayon Aesthetic Centre is recognised for India's 1st hyper realistic PMU — offering among the best PMU services in India with Guinness World Record artistry, dermatologist-led protocols, and naturally refined healed results.",
+  },
   {
     q: "Is PMU permanent?",
     a: "PMU is semi-permanent and gradually fades over time depending on skin type, lifestyle, and aftercare.",
   },
   {
-    q: "Are PMU procedures doctor-led?",
+    q: "Are PMU procedures dermatologist-led?",
     a: "Yes, PMU procedures at Mayon Aesthetic Centre are performed under professional expertise with precision-based planning and customization.",
   },
   {
     q: "Is GFC suitable for hair fall?",
     a: "GFC treatments are designed for active hair fall and early thinning concerns to support healthier scalp and hair growth.",
-  },
-  {
-    q: "Is Aqualyx a surgical treatment?",
-    a: "No, Aqualyx is a non-surgical fat dissolving procedure designed for targeted body contouring.",
   },
   {
     q: "Do laser treatments require downtime?",
@@ -433,14 +441,14 @@ export const FINAL_CTA = {
 
 export const CREDIBILITY_STATS = [
   { value: "25,000+", label: "Happy Clients" },
-  { value: "Doctor-Led", label: "Clinical Care" },
+  { value: "Dermatologist-Led", label: "Clinical Care" },
   { value: "Global PMU", label: "Educator Expertise" },
 ];
 
 export const HERO_STATS = [
   { value: "12+", label: "Years Expertise" },
   { value: "10K+", label: "Refined Results" },
-  { value: "100%", label: "Doctor-Led" },
+  { value: "100%", label: "Dermatologist Led" },
 ];
 
 /** Inside Mayon carousel — Cloudinary video URLs */
