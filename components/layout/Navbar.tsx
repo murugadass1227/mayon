@@ -5,6 +5,10 @@ import Image from "next/image";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { PhoneIcon } from "../ui/MayonLogo";
 import { getLenis, scrollToTarget } from "@/lib/lenis";
+
+const BOOKING_SECTION_ID = "booking";
+const BOOKING_PAGE_HREF = "/contact#booking";
+const NAV_SCROLL_OFFSET = -88;
 type NavItem = { label: string; href: string };
 
 const navItems: NavItem[] = [
@@ -52,6 +56,26 @@ export default function Navbar() {
 
   const closeMenu = useCallback(() => setMenuOpen(false), []);
 
+  const scrollToBooking = useCallback(() => {
+    const booking = document.getElementById(BOOKING_SECTION_ID);
+    if (!(booking instanceof HTMLElement)) return false;
+
+    window.requestAnimationFrame(() =>
+      scrollToTarget(booking, { offset: NAV_SCROLL_OFFSET })
+    );
+    return true;
+  }, []);
+
+  const handleBookingNavigate = useCallback(
+    (e: React.MouseEvent) => {
+      e.preventDefault();
+      closeMenu();
+      if (scrollToBooking()) return;
+      window.location.href = BOOKING_PAGE_HREF;
+    },
+    [closeMenu, scrollToBooking]
+  );
+
   const handleAnchor =
     (href: string) =>
     (e: React.MouseEvent) => {
@@ -60,7 +84,7 @@ export default function Navbar() {
       const target = document.querySelector(href);
       if (!(target instanceof HTMLElement)) {
         closeMenu();
-        window.location.href = `/${href}`;
+        window.location.href = href === `#${BOOKING_SECTION_ID}` ? BOOKING_PAGE_HREF : `/${href}`;
         return;
       }
 
@@ -99,6 +123,12 @@ export default function Navbar() {
       </a>
     );
   };
+
+  useEffect(() => {
+    if (window.location.hash !== `#${BOOKING_SECTION_ID}`) return;
+    const timer = window.setTimeout(() => scrollToBooking(), 150);
+    return () => window.clearTimeout(timer);
+  }, [scrollToBooking]);
 
   useEffect(() => {
     const update = (y: number) => setScrolled(y > 8);
@@ -165,7 +195,7 @@ export default function Navbar() {
 
         <Link
           href="/"
-          className="focus-luxury absolute left-1/2 z-[2] shrink-0 -translate-x-1/2 rounded-xl xl:static xl:translate-x-0"
+          className="focus-luxury pointer-events-none absolute left-1/2 z-[2] shrink-0 -translate-x-1/2 rounded-xl xl:pointer-events-auto xl:static xl:translate-x-0"
         >
           <Image
             src="/images/mayonlogo.PNG"
@@ -173,7 +203,7 @@ export default function Navbar() {
             width={640}
             height={160}
             priority
-            className="h-auto w-[160px] invert sm:w-[190px] md:w-[210px] xl:w-[240px]"
+            className="pointer-events-auto h-auto w-[min(248px,calc(100vw-7rem))] invert sm:w-[190px] md:w-[210px] xl:w-[240px]"
           />
         </Link>
 
@@ -198,10 +228,10 @@ export default function Navbar() {
         </div>
 
         <a
-          href="#booking"
-          onClick={handleAnchor("#booking")}
-          className={`${mobileOnlyActionClass} bg-[color:var(--color-forest)] text-[color:var(--color-cream)] hover:bg-[#264033]`}
-          aria-label="Book a consultation"
+          href={BOOKING_PAGE_HREF}
+          onClick={handleBookingNavigate}
+          className={`${mobileOnlyActionClass} relative z-[51] bg-[color:var(--color-forest)] text-[color:var(--color-cream)] hover:bg-[#264033]`}
+          aria-label="Book and visit"
         >
           <PhoneIcon />
         </a>
@@ -229,14 +259,22 @@ export default function Navbar() {
           </ul>
 
           <a
-            href="#booking"
-            onClick={handleAnchor("#booking")}
+            href={BOOKING_PAGE_HREF}
+            onClick={handleBookingNavigate}
             className="btn-luxury focus-luxury mt-8 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[color:var(--color-forest)] px-5 text-[color:var(--color-cream)] shadow-[0_10px_28px_rgba(45,74,62,0.22)] hover:bg-[#264033]"
-            aria-label="Book a consultation"
+            aria-label="Book and visit"
           >
             <PhoneIcon />
             <span className="font-body text-[12px] font-[500] uppercase tracking-[0.14em]">Book Consultation</span>
           </a>
+
+          <Link
+            href="/privacy-policy"
+            onClick={closeMenu}
+            className="btn-luxury btn-luxury-outline focus-luxury mt-3 inline-flex h-11 w-full items-center justify-center px-5"
+          >
+            <span className="font-body text-[12px] font-[500] uppercase tracking-[0.14em]">Privacy Policy</span>
+          </Link>
         </div>
       </div>
     </header>

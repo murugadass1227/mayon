@@ -39,6 +39,19 @@ function encodeWhatsAppMessage(lines: Array<string | null | undefined>): string 
   );
 }
 
+/** Navbar / quick action — general consultation booking. */
+export function buildWhatsAppNavBookMessage(): string {
+  return encodeWhatsAppMessage([
+    `Hi ${CLINIC.name},`,
+    "",
+    "I'd like to book a consultation.",
+    "",
+    "Could you please share your available dates and times?",
+    "",
+    "Thank you.",
+  ]);
+}
+
 /** Quick book from a treatment card (category only). */
 export function buildWhatsAppQuickBookMessage(treatment: string): string {
   return encodeWhatsAppMessage([

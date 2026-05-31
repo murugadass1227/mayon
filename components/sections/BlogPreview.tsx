@@ -77,9 +77,7 @@ export default function BlogPreview() {
                     {p.excerpt}
                   </p>
                   <div className="divider-gold mt-4" aria-hidden />
-                  <p className="mt-3 font-body text-[11px] font-[500] uppercase tracking-[0.14em] text-[color:var(--color-forest)]/85">
-                    Coming soon
-                  </p>
+                  
                 </div>
               </article>
             ))}

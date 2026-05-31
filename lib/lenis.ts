@@ -53,21 +53,36 @@ export const initLenis = (): LenisInstance | null => {
 
 export const getLenis = (): LenisInstance | null => lenis;
 
+function resolveScrollElement(target: string | number | HTMLElement): HTMLElement | null {
+  if (typeof target === "string" && target.startsWith("#")) {
+    const el = document.querySelector(target);
+    return el instanceof HTMLElement ? el : null;
+  }
+  if (target instanceof HTMLElement) return target;
+  return null;
+}
+
 export const scrollToTarget = (
   target: string | number | HTMLElement,
   options?: { offset?: number; duration?: number; immediate?: boolean }
 ): void => {
+  const offset = options?.offset ?? -76;
   const instance = lenis;
+
   if (!instance) {
-    if (typeof target === "string" && target.startsWith("#")) {
-      const el = document.querySelector(target);
-      el?.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
+    const el = resolveScrollElement(target);
+    if (!el) return;
+
+    const top = el.getBoundingClientRect().top + window.scrollY + offset;
+    window.scrollTo({
+      top: Math.max(0, top),
+      behavior: options?.immediate ? "auto" : "smooth",
+    });
     return;
   }
 
   instance.scrollTo(target, {
-    offset: options?.offset ?? -76,
+    offset,
     duration: options?.duration ?? 1.35,
     easing: luxuryEase,
     immediate: options?.immediate ?? false,
