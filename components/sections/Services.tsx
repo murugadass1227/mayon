@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { fadeInUp, staggerContainer } from "@/lib/animations";
@@ -101,14 +102,12 @@ export default function Services() {
                 </a>
               );
             })}
-            <a
+            <Link
               href={PMU_PAGE_URL}
-              target="_blank"
-              rel="noopener noreferrer"
               className={`${tabClass} border-[#E8E2D6] bg-white/60 text-[#5C5C5C] hover:border-[color:var(--color-gold)]/45 hover:text-[color:var(--color-charcoal)]`}
             >
               PMU
-            </a>
+            </Link>
           </nav>
         </div>
       </div>
@@ -163,13 +162,15 @@ export default function Services() {
                         </motion.h3>
                         <motion.div
                           variants={staggerContainer(0.04, 0.08)}
-                          className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2"
+                          className="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-2 lg:gap-6"
                         >
                           {group.therapies.map((therapy) => (
                             <ServiceBlock
                               key={therapy.title}
                               title={therapy.title}
                               description={therapy.description}
+                              image={therapy.image}
+                              imageAlt={therapy.imageAlt}
                             />
                           ))}
                         </motion.div>

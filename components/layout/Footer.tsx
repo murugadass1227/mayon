@@ -24,7 +24,7 @@ const treatmentLinks = [
   { label: "Hair & Scalp", href: "/services#hair-scalp" },
   { label: "Foot Care", href: "/services#foot" },
   { label: "Laser Therapies", href: "/services#laser" },
-  { label: "Permanent Makeup", href: PMU_PAGE_URL },
+  { label: "Permanent Makeup", href: "/pmu" },
 ];
 
 const socialLinks: SocialLink[] = [

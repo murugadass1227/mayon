@@ -2,11 +2,9 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { PhoneIcon } from "../ui/MayonLogo";
 import { getLenis, scrollToTarget } from "@/lib/lenis";
-import { PMU_PAGE_URL } from "@/lib/site-content";
-
 type NavItem = { label: string; href: string };
 
 const navItems: NavItem[] = [
@@ -21,8 +19,38 @@ const navItems: NavItem[] = [
 const navLinkClass =
   "focus-luxury whitespace-nowrap rounded-md px-1 py-1 font-body text-[11px] font-[500] uppercase tracking-[0.1em] text-[#5C5C5C] transition-colors duration-300 hover:text-[color:var(--color-charcoal)] 2xl:text-[12px] 2xl:tracking-[0.12em]";
 
+const mobileNavLinkClass =
+  "focus-luxury block border-b border-[#E8E2D6]/70 px-1 py-4 font-body text-[14px] font-[500] uppercase tracking-[0.14em] text-[#5C5C5C] transition-colors duration-300 hover:text-[color:var(--color-charcoal)] last:border-b-0";
+
+const mobileActionClass =
+  "focus-luxury flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[color:var(--color-charcoal)] transition-colors duration-300 hover:bg-[#EDE8DC]";
+
+const mobileOnlyActionClass = `${mobileActionClass} xl:hidden`;
+
+function MenuIcon({ open }: { open: boolean }) {
+  return (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden className="shrink-0">
+      {open ? (
+        <path
+          d="M6 6l12 12M18 6L6 18"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+        />
+      ) : (
+        <>
+          <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+        </>
+      )}
+    </svg>
+  );
+}
+
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const closeMenu = useCallback(() => setMenuOpen(false), []);
 
   const handleAnchor =
     (href: string) =>
@@ -31,18 +59,20 @@ export default function Navbar() {
 
       const target = document.querySelector(href);
       if (!(target instanceof HTMLElement)) {
+        closeMenu();
         window.location.href = `/${href}`;
         return;
       }
 
       e.preventDefault();
+      closeMenu();
       window.requestAnimationFrame(() => scrollToTarget(target));
     };
 
-  const renderNavLink = (item: NavItem, className: string) => {
+  const renderNavLink = (item: NavItem, className: string, onNavigate?: () => void) => {
     if (item.href.startsWith("http://") || item.href.startsWith("https://")) {
       return (
-        <a href={item.href} className={className}>
+        <a href={item.href} className={className} onClick={onNavigate}>
           {item.label}
         </a>
       );
@@ -50,7 +80,7 @@ export default function Navbar() {
 
     if (item.href.startsWith("/")) {
       return (
-        <Link href={item.href} className={className}>
+        <Link href={item.href} className={className} onClick={onNavigate}>
           {item.label}
         </Link>
       );
@@ -59,7 +89,10 @@ export default function Navbar() {
     return (
       <a
         href={item.href.startsWith("#") ? item.href : `/${item.href}`}
-        onClick={handleAnchor(item.href)}
+        onClick={(e) => {
+          handleAnchor(item.href)(e);
+          onNavigate?.();
+        }}
         className={className}
       >
         {item.label}
@@ -84,6 +117,30 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") closeMenu();
+    };
+
+    const onResize = () => {
+      if (window.matchMedia("(min-width: 1280px)").matches) closeMenu();
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+    window.addEventListener("resize", onResize);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("resize", onResize);
+    };
+  }, [menuOpen, closeMenu]);
+
   const headerClass = useMemo(() => {
     const base =
       "fixed top-0 left-0 right-0 z-50 border-b border-[#E8E2D6] bg-[#F7F6F0] transition-shadow duration-500 [transition-timing-function:var(--ease-luxury)]";
@@ -92,16 +149,31 @@ export default function Navbar() {
   }, [scrolled]);
 
   return (
+    <>
     <header className={headerClass}>
-      <nav className="container-luxury relative flex h-[72px] items-center justify-center sm:h-[76px] xl:justify-between">
-        <Link href="/" className="focus-luxury relative z-[2] shrink-0 rounded-xl">
+      <nav className="container-luxury relative flex h-[72px] items-center justify-between sm:h-[76px]">
+        <button
+          type="button"
+          className={`${mobileOnlyActionClass} relative z-[51]`}
+          aria-label={menuOpen ? "Close menu" : "Open menu"}
+          aria-expanded={menuOpen}
+          aria-controls="mobile-nav-menu"
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          <MenuIcon open={menuOpen} />
+        </button>
+
+        <Link
+          href="/"
+          className="focus-luxury absolute left-1/2 z-[2] shrink-0 -translate-x-1/2 rounded-xl xl:static xl:translate-x-0"
+        >
           <Image
             src="/images/mayonlogo.PNG"
             alt="Mayon Aesthetic Centre"
             width={640}
             height={160}
             priority
-            className="h-auto w-[190px] invert sm:w-[210px] xl:w-[240px]"
+            className="h-auto w-[160px] invert sm:w-[190px] md:w-[210px] xl:w-[240px]"
           />
         </Link>
 
@@ -124,7 +196,60 @@ export default function Navbar() {
             <span className="font-body text-[12px] font-[500] uppercase tracking-[0.14em]">Book Consultation</span>
           </a>
         </div>
+
+        <a
+          href="#booking"
+          onClick={handleAnchor("#booking")}
+          className={`${mobileOnlyActionClass} bg-[color:var(--color-forest)] text-[color:var(--color-cream)] hover:bg-[#264033]`}
+          aria-label="Book a consultation"
+        >
+          <PhoneIcon />
+        </a>
       </nav>
+
+      <div
+        id="mobile-nav-menu"
+        className={`absolute left-0 right-0 top-full z-[51] overflow-hidden border-b border-[#E8E2D6] bg-[#F7F6F0] shadow-[0_16px_40px_rgba(0,0,0,0.08)] transition-[max-height,opacity] duration-500 [transition-timing-function:var(--ease-luxury)] xl:hidden ${
+          menuOpen
+            ? "pointer-events-auto max-h-[calc(100dvh-72px)] opacity-100 sm:max-h-[calc(100dvh-76px)]"
+            : "pointer-events-none max-h-0 opacity-0 border-b-0 shadow-none"
+        }`}
+        aria-hidden={!menuOpen}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Mobile navigation"
+      >
+        <div className="container-luxury overflow-y-auto py-6">
+          <ul>
+            {navItems.map((item) => (
+              <li key={item.href}>
+                {renderNavLink(item, mobileNavLinkClass, closeMenu)}
+              </li>
+            ))}
+          </ul>
+
+          <a
+            href="#booking"
+            onClick={handleAnchor("#booking")}
+            className="btn-luxury focus-luxury mt-8 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[color:var(--color-forest)] px-5 text-[color:var(--color-cream)] shadow-[0_10px_28px_rgba(45,74,62,0.22)] hover:bg-[#264033]"
+            aria-label="Book a consultation"
+          >
+            <PhoneIcon />
+            <span className="font-body text-[12px] font-[500] uppercase tracking-[0.14em]">Book Consultation</span>
+          </a>
+        </div>
+      </div>
     </header>
+
+    <button
+      type="button"
+      className={`fixed inset-x-0 bottom-0 top-[72px] z-[49] bg-[#2D2D2D]/40 backdrop-blur-[2px] transition-opacity duration-500 [transition-timing-function:var(--ease-luxury)] sm:top-[76px] xl:hidden ${
+        menuOpen ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0"
+      }`}
+      aria-label="Close menu"
+      tabIndex={menuOpen ? 0 : -1}
+      onClick={closeMenu}
+    />
+    </>
   );
 }

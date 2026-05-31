@@ -1,6 +1,6 @@
 /** Revamp copy — single source for homepage & PMU page sections */
 
-export const PMU_PAGE_URL = "https://mayonaesthetics.com/Permanent-Makeup.html";
+export const PMU_PAGE_URL = "/pmu";
 
 export const PMU_MARKETING = {
   badge: "India's 1st Hyper Realistic PMU",
