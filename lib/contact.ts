@@ -10,6 +10,48 @@ export const CLINIC = {
   hours: "Mon–Sat · 10:30 – 07:30",
 } as const;
 
+function formatPreferredDate(isoDate: string): string {
+  const d = new Date(`${isoDate}T12:00:00`);
+  if (Number.isNaN(d.getTime())) return isoDate;
+  return d.toLocaleDateString("en-IN", {
+    weekday: "short",
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  });
+}
+
+function formatPreferredTime(time: string): string {
+  const [hourStr, minuteStr] = time.split(":");
+  const hour = Number(hourStr);
+  const minute = Number(minuteStr);
+  if (Number.isNaN(hour) || Number.isNaN(minute)) return time;
+  const period = hour >= 12 ? "PM" : "AM";
+  const hour12 = hour % 12 || 12;
+  return `${hour12}:${String(minute).padStart(2, "0")} ${period}`;
+}
+
+function encodeWhatsAppMessage(lines: Array<string | null | undefined>): string {
+  return encodeURIComponent(
+    lines
+      .filter((line): line is string => Boolean(line))
+      .join("\n")
+  );
+}
+
+/** Quick book from a treatment card (category only). */
+export function buildWhatsAppQuickBookMessage(treatment: string): string {
+  return encodeWhatsAppMessage([
+    `Hi ${CLINIC.name},`,
+    "",
+    `I'd like to book an appointment for *${treatment}*.`,
+    "",
+    "Could you please share your available dates and times?",
+    "",
+    "Thank you.",
+  ]);
+}
+
 export function buildWhatsAppBookingMessage(data: {
   name: string;
   phone: string;
@@ -18,22 +60,24 @@ export function buildWhatsAppBookingMessage(data: {
   time?: string;
   category: string;
   notes?: string;
-}) {
-  const lines = [
-    "Hello Mayon Aesthetic Centre,",
-    "I would like to book a consultation.",
-    "Prior appointment is mandatory.",
+}): string {
+  return encodeWhatsAppMessage([
+    `Hi ${CLINIC.name},`,
+    "",
+    "I'd like to book a consultation. Here are my details:",
     "",
     `Name: ${data.name}`,
     `Phone: ${data.phone}`,
     data.email ? `Email: ${data.email}` : null,
-    `Preferred Date: ${data.date}`,
-    data.time ? `Preferred Time: ${data.time}` : null,
+    `Preferred date: ${formatPreferredDate(data.date)}`,
+    data.time ? `Preferred time: ${formatPreferredTime(data.time)}` : null,
     `Treatment: ${data.category}`,
     data.notes ? `Notes: ${data.notes}` : null,
-  ].filter(Boolean);
-
-  return encodeURIComponent(lines.join("\n"));
+    "",
+    "Prior appointment is mandatory — please confirm my slot when possible.",
+    "",
+    "Thank you.",
+  ]);
 }
 
 export type IndianPhoneValidation = {
@@ -94,14 +138,15 @@ export function validateIndianPhoneNumber(input: string): IndianPhoneValidation 
   };
 }
 
-export function buildWhatsAppLeadMessage(data: { name: string; phone: string }) {
-  const lines = [
-    "Hello Mayon Aesthetic Centre,",
-    "I would like to enquire about your treatments.",
+export function buildWhatsAppLeadMessage(data: { name: string; phone: string }): string {
+  return encodeWhatsAppMessage([
+    `Hi ${CLINIC.name},`,
+    "",
+    "I'm interested in your treatments and would love to know more.",
     "",
     `Name: ${data.name}`,
     `Phone: ${data.phone}`,
-  ];
-
-  return encodeURIComponent(lines.join("\n"));
+    "",
+    "Please reach out when convenient. Thank you.",
+  ]);
 }

@@ -61,7 +61,7 @@ export default function BookingForm() {
             <SectionHeader
               label="Book & Visit"
               title="Reserve your consultation and find us in Velachery."
-              description="Send your appointment request on WhatsApp, or visit our clinic using the details and map below."
+              description="Fill in your details and send a friendly, ready-to-go message on WhatsApp — or visit us using the map and contact info below."
               titleClassName="!mt-3 !text-[1.65rem] sm:!text-[1.875rem] !leading-tight"
               className="!max-w-3xl [&_p]:!mt-3 [&_p]:!text-[14px] [&_p]:!leading-[1.7]"
             />
@@ -153,10 +153,10 @@ export default function BookingForm() {
                 type="submit"
                 className="btn-luxury btn-luxury-primary focus-luxury mt-4 inline-flex h-10 w-full items-center justify-center text-[13px] sm:w-auto sm:px-8"
               >
-                Send Booking on WhatsApp
+                Send on WhatsApp
               </button>
               <p className="mt-2 font-body text-[11px] leading-[1.55] text-[color:var(--color-charcoal)]/62">
-                Opens WhatsApp with your appointment details pre-filled.
+                Opens WhatsApp with a clear booking message — just review and tap send.
               </p>
             </motion.form>
 

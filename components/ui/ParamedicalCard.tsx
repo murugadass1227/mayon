@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import RotatingImage from "./RotatingImage";
+import BookTreatmentButton from "./BookTreatmentButton";
 import { LuxuryBadge } from "@/components/sections/shared";
 import type { ParamedicalTreatment } from "@/lib/site-content";
 
@@ -97,6 +98,7 @@ export default function ParamedicalCard({
               </p>
             ) : null}
             {benefits && benefits.length > 0 ? <BenefitsList items={benefits} /> : null}
+            <BookTreatmentButton treatment={title} className="mt-6 sm:mt-8" />
           </div>
         </div>
       </motion.article>
@@ -135,6 +137,7 @@ export default function ParamedicalCard({
           </p>
         ) : null}
         {benefits && benefits.length > 0 ? <BenefitsList items={benefits} /> : null}
+        <BookTreatmentButton treatment={title} className="mt-5 sm:mt-6" />
       </div>
     </motion.article>
   );

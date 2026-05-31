@@ -6,7 +6,7 @@ import useEmblaCarousel from "embla-carousel-react";
 import Autoplay from "embla-carousel-autoplay";
 import { motion } from "framer-motion";
 import { fadeInUp, staggerContainer } from "@/lib/animations";
-import { CLINIC } from "@/lib/contact";
+import { CLINIC, buildWhatsAppQuickBookMessage } from "@/lib/contact";
 import { TREATMENT_PMU_OVERVIEW } from "@/lib/site-content";
 import { CarouselNav, LuxuryBadge, SectionHeader } from "./shared";
 
@@ -160,7 +160,7 @@ export default function TreatmentsOverview() {
                       </ul>
                       <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
                         <a
-                          href={`${CLINIC.whatsappUrl}?text=${encodeURIComponent(`Hello, I would like to book ${t.category} at Mayon Aesthetic Centre.`)}`}
+                          href={`${CLINIC.whatsappUrl}?text=${buildWhatsAppQuickBookMessage(t.category)}`}
                           target="_blank"
                           rel="noreferrer"
                           className="btn-luxury btn-luxury-primary focus-luxury inline-flex h-10 items-center justify-center gap-2 px-5 text-[13px]"

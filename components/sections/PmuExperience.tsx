@@ -19,6 +19,7 @@ import {
   type PmuTreatment,
 } from "@/lib/pmu-content";
 import ParamedicalCard from "@/components/ui/ParamedicalCard";
+import BookTreatmentButton from "@/components/ui/BookTreatmentButton";
 import { LuxuryBadge, SectionDivider, SectionHeader } from "./shared";
 
 const NAV_OFFSET = 76;
@@ -111,13 +112,7 @@ function FeaturedTreatment({ treatment }: { treatment: PmuTreatment }) {
           <p className="mt-6 font-body text-[15px] leading-[1.92] text-[color:var(--color-charcoal)]/78 sm:text-[16px]">
             {treatment.description}
           </p>
-          <a
-            href="#booking"
-            className="btn-luxury btn-luxury-primary focus-luxury mt-8 inline-flex h-11 w-fit items-center gap-2 px-7"
-          >
-            <span className="font-body text-[12px] font-[500] uppercase tracking-[0.14em]">Book Consultation</span>
-            <ArrowIcon />
-          </a>
+          <BookTreatmentButton treatment={treatment.title} className="mt-8" />
         </div>
       </div>
     </motion.article>
@@ -150,6 +145,7 @@ function TreatmentCard({ treatment }: { treatment: PmuTreatment }) {
         <p className="mt-4 font-body text-[14px] leading-[1.88] text-[color:var(--color-charcoal)]/76 sm:text-[15px] sm:leading-[1.9]">
           {treatment.description}
         </p>
+        <BookTreatmentButton treatment={treatment.title} className="mt-5 sm:mt-6" />
       </div>
     </motion.article>
   );

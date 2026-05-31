@@ -4,6 +4,7 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import { fadeInUp } from "@/lib/animations";
 import { GoldDot } from "@/components/sections/shared";
+import BookTreatmentButton from "@/components/ui/BookTreatmentButton";
 
 type ServiceBlockProps = {
   title: string;
@@ -43,7 +44,7 @@ export default function ServiceBlock({
           />
         </div>
 
-        <div className="flex min-w-0 flex-1 flex-col justify-center p-5 sm:p-6 lg:p-7">
+        <div className="flex min-w-0 flex-1 flex-col p-5 sm:p-6 lg:p-7">
           <h3 className="font-heading text-[18px] font-[600] tracking-[-0.02em] text-[color:var(--color-charcoal)] sm:text-[20px]">
             {title}
           </h3>
@@ -70,6 +71,7 @@ export default function ServiceBlock({
               ))}
             </ul>
           ) : null}
+          <BookTreatmentButton treatment={title} className="mt-5 sm:mt-6" />
         </div>
       </motion.article>
     );
@@ -78,7 +80,7 @@ export default function ServiceBlock({
   return (
     <motion.article
       variants={fadeInUp}
-      className="glass-luxury glass-luxury-interactive group relative overflow-hidden rounded-[1.25rem] px-6 py-6 sm:px-7 sm:py-7"
+      className="glass-luxury glass-luxury-interactive group relative flex h-full flex-col overflow-hidden rounded-[1.25rem] px-6 py-6 sm:px-7 sm:py-7"
     >
       <div
         className="pointer-events-none absolute inset-x-0 top-0 h-px bg-[linear-gradient(to_right,transparent,rgba(201,168,76,0.35),transparent)] opacity-0 transition-opacity duration-500 group-hover:opacity-100"
@@ -109,6 +111,7 @@ export default function ServiceBlock({
           ))}
         </ul>
       ) : null}
+      <BookTreatmentButton treatment={title} className="mt-5 sm:mt-6" />
     </motion.article>
   );
 }
