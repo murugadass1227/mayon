@@ -25,7 +25,7 @@ const FAQ = dynamic(() => import("../components/sections/FAQ"), { ssr: false });
 import { PMU_MARKETING } from "@/lib/site-content";
 
 const MARQUEE_MID =
-  `${PMU_MARKETING.badge} ✦ ${PMU_MARKETING.seoLine} ✦ Dermatologist-Led PMU & GFC ✦ Advanced Skin & Hair Technologies ✦ Luxury Clinical Experience ✦ Natural, Refined Results ✦`;
+  `${PMU_MARKETING.badge} ✦ Dermatologist-Led PMU & GFC ✦ Advanced Skin & Hair Technologies ✦ Luxury Clinical Experience ✦ Natural, Refined Results ✦`;
 
 function Preloader() {
   const reduceMotion = useReducedMotion();

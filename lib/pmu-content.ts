@@ -17,7 +17,7 @@ export type PmuAftercareBlock = {
 export const PMU_PAGE_HERO = {
   label: "Permanent Makeup",
   title: "Hyper Realistic PMU Artistry",
-  subtitle: `${PMU_MARKETING.badge} · ${PMU_MARKETING.seoLine}`,
+  subtitle: PMU_MARKETING.badge,
   description:
     "Permanent Makeup (PMU) is an advanced cosmetic artistry procedure designed to enhance facial features using semi-permanent pigments for naturally refined and long-lasting results — performed with advanced facial mapping, customized pigment selection, and precision artistry at Mayon Aesthetic Centre.",
 };
@@ -37,7 +37,7 @@ export const PMU_COSMETIC_TREATMENTS: PmuTreatment[] = [
     description:
       "Ombré brows deliver a soft, powdered finish that transitions from light to deep for a perfectly dimensional look. Ideal for oily or combination skin types where hair strokes may not hold as well. Wake up every morning with brows that look freshly filled in — no pencil needed. A long-lasting, low-maintenance solution for bold yet beautiful brows.",
     tag: "Brows",
-    image: "/images/Ombré Brows.jpg",
+    image: "/images/Ombré brows.jpeg",
     imageAlt: "Ombré brow permanent makeup at Mayon Aesthetic Centre",
   },
   {
@@ -53,7 +53,7 @@ export const PMU_COSMETIC_TREATMENTS: PmuTreatment[] = [
     description:
       "Lip blush enhances your natural lip shape with a wash of soft, custom colour that flatters your skin tone. This technique adds subtle definition, symmetry, and the illusion of fuller lips. Say goodbye to constant lip liner touch-ups and hello to effortlessly pretty lips around the clock. A gentle, semi-permanent treatment that enhances — never overpowers — your natural beauty.",
     tag: "Lips",
-    image: "/images/Lip Blush.jpg",
+    image: "/images/Lip blush.jpeg",
     imageAlt: "Lip blush permanent makeup at Mayon Aesthetic Centre",
   },
   {
@@ -61,7 +61,7 @@ export const PMU_COSMETIC_TREATMENTS: PmuTreatment[] = [
     description:
       "Designed specifically for deeper or uneven lip tones, dark lip neutralization corrects and balances your natural lip colour. Using carefully selected corrective pigments, we create a smooth, even base that allows your true lip colour to shine. This transformative treatment gives you the confidence to wear any lip shade with ease. Finally, a solution that celebrates and enhances every skin tone beautifully.",
     tag: "Lips",
-    image: "/images/Dark Lip Neutralization.jpg",
+    image: "/images/Lip neutrilasation.jpeg",
     imageAlt: "Dark lip neutralization PMU at Mayon Aesthetic Centre",
   },
   {

@@ -28,9 +28,8 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://www.mayonaestheticcentre.com"),
   title: "Mayon Aesthetic Centre | India's 1st Hyper Realistic PMU",
   description:
-    "Mayon Aesthetic Centre — India's 1st hyper realistic PMU and among the best PMU services in India. Premium dermatologist-led PMU, skin, hair, laser and aesthetic treatments in Chennai.",
+    "Mayon Aesthetic Centre — India's 1st hyper realistic PMU. Premium dermatologist-led PMU, skin, hair, laser and aesthetic treatments in Chennai.",
   keywords: [
-    "best PMU services in India",
     "India's 1st hyper realistic PMU",
     "hyper realistic PMU India",
     "permanent makeup Chennai",
@@ -49,7 +48,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Mayon Aesthetic Centre | India's 1st Hyper Realistic PMU",
     description:
-      "India's 1st hyper realistic PMU — among the best PMU services in India. Premium dermatologist-led treatments in Chennai.",
+      "India's 1st hyper realistic PMU. Premium dermatologist-led treatments in Chennai.",
     url: "https://www.mayonaestheticcentre.com",
     siteName: "Mayon Aesthetic Centre",
     locale: "en_IN",
@@ -67,7 +66,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Mayon Aesthetic Centre | India's 1st Hyper Realistic PMU",
     description:
-      "India's 1st hyper realistic PMU and best PMU services in India — dermatologist-led care in Chennai.",
+      "India's 1st hyper realistic PMU — dermatologist-led care in Chennai.",
     images: ["/images/logo.jpeg"],
   },
 };
@@ -77,7 +76,7 @@ const localBusinessSchema = {
   "@type": ["LocalBusiness", "MedicalClinic"],
   name: "Mayon Aesthetic Centre",
   description:
-    "Mayon Aesthetic Centre — India's 1st hyper realistic PMU and among the best PMU services in India. Premium dermatologist-led PMU, skin, hair, laser and aesthetic treatments in Chennai.",
+    "Mayon Aesthetic Centre — India's 1st hyper realistic PMU. Premium dermatologist-led PMU, skin, hair, laser and aesthetic treatments in Chennai.",
   url: "https://www.mayonaestheticcentre.com",
   image: "https://www.mayonaestheticcentre.com/images/logo.jpeg",
   telephone: "+91-7200605707",

@@ -229,10 +229,7 @@ export default function PmuExperience() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
             >
-              <div className="flex flex-wrap gap-2">
-                <LuxuryBadge>{PMU_MARKETING.badge}</LuxuryBadge>
-                <LuxuryBadge>{PMU_MARKETING.seoLine}</LuxuryBadge>
-              </div>
+              <LuxuryBadge>{PMU_MARKETING.badge}</LuxuryBadge>
 
               <h1 className="mt-6 font-heading text-[34px] font-[600] leading-[1.06] tracking-[-0.025em] text-[color:var(--color-charcoal)] sm:text-[42px] lg:text-[48px]">
                 {PMU_PAGE_HERO.title}

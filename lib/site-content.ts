@@ -4,9 +4,8 @@ export const PMU_PAGE_URL = "/pmu";
 
 export const PMU_MARKETING = {
   badge: "India's 1st Hyper Realistic PMU",
-  seoLine: "Best PMU Services in India",
   shortDescription:
-    "Home to India's 1st hyper realistic PMU — among the best PMU services in India, with Guinness World Record artistry and dermatologist-led care.",
+    "Home to India's 1st hyper realistic PMU, with Guinness World Record artistry and dermatologist-led care.",
 } as const;
 
 export const CLINIC_TAGLINE = "Premium Aesthetic • Skin • Hair • Laser  • PMU Clinic";
@@ -16,25 +15,21 @@ export const HERO = {
   title: "Where Medical Aesthetics Meets Luxury Beauty",
   paragraphs: [
     "Welcome to Mayon Aesthetic Centre — India's 1st hyper realistic PMU destination and a premium clinic for advanced aesthetic treatments, global-standard PMU artistry, skin correction, scalp wellness, laser therapies, and dermatologist-led rejuvenation procedures.",
-    "Recognised among the best PMU services in India, we combine clinical expertise, modern technology, and luxury care to deliver refined, natural-looking transformations tailored to every individual.",
+    "We combine clinical expertise, modern technology, and luxury care to deliver refined, natural-looking transformations tailored to every individual.",
   ],
-  trustLines: [
-    PMU_MARKETING.badge,
-    "Dermatologist-Led Aesthetic Procedures",
-    PMU_MARKETING.seoLine,
-  ],
+  trustLines: [PMU_MARKETING.badge, "Dermatologist-Led Aesthetic Procedures"],
 };
 
 export const ABOUT = {
   title: "Advanced Aesthetic Care with Precision & Expertise",
   paragraphs: [
-    "Mayon Aesthetic Centre is a luxury aesthetic and PMU clinic — home to India's 1st hyper realistic PMU and among the best PMU services in India — dedicated to enhancing confidence through advanced beauty, skin, scalp, and rejuvenation treatments.",
+    "Mayon Aesthetic Centre is a luxury aesthetic and PMU clinic — home to India's 1st hyper realistic PMU — dedicated to enhancing confidence through advanced beauty, skin, scalp, and rejuvenation treatments.",
     "Our clinic is recognized for delivering sophisticated, customized aesthetic solutions using premium technologies, international techniques, and personalized treatment planning.",
     "From flawless PMU artistry and corrective skin therapies to dermatologist-led hair restoration and body contouring procedures, every treatment is designed to achieve elegant, natural-looking results while maintaining the highest standards of safety and care.",
   ],
   cardLine:
     "Our clinic combines clinical expertise, modern technology, and luxury care to deliver refined, natural-looking transformations tailored to every individual.",
-  tags: [PMU_MARKETING.badge, "Dermatologist-Led Aesthetic Procedures", PMU_MARKETING.seoLine],
+  tags: [PMU_MARKETING.badge, "Dermatologist-Led Aesthetic Procedures"],
 };
 
 export const WHY_CHOOSE = [
@@ -51,10 +46,10 @@ export const WHY_CHOOSE = [
 
 export const PMU_INTRO = {
   title: "Permanent Makeup (PMU)",
-  subtitle: `${PMU_MARKETING.badge} · ${PMU_MARKETING.seoLine}`,
+  subtitle: PMU_MARKETING.badge,
   paragraphs: [
     "Permanent Makeup (PMU) is an advanced cosmetic artistry procedure designed to enhance facial features using semi-permanent pigments for naturally refined and long-lasting results.",
-    "At Mayon Aesthetic Centre — India's 1st hyper realistic PMU clinic and one of the best PMU services in India — all procedures are dermatologist-led and performed with advanced facial mapping, customized pigment selection, and precision artistry to create balanced, elegant enhancements suited to every client.",
+    "At Mayon Aesthetic Centre — India's 1st hyper realistic PMU clinic — all procedures are dermatologist-led and performed with advanced facial mapping, customized pigment selection, and precision artistry to create balanced, elegant enhancements suited to every client.",
   ],
 };
 
@@ -79,7 +74,7 @@ export const PMU_MEDIA = {
   },
   lips: {
     imageFolder: "Pigmentation Treatment",
-    fallbackSrc: "/images/pmu-editorial.jpg",
+    fallbackSrc: "/images/Lip neutrilasation.jpeg",
     alt: "Lip PMU and lip neutralisation at Mayon Aesthetic Centre",
   },
   eyeliner: {
@@ -187,8 +182,7 @@ export const PARAMEDICAL_TREATMENTS: ParamedicalTreatment[] = [
     descriptionFollowUp:
       "Using customized pigment matching techniques, this treatment helps reduce the visibility of vitiligo patches while maintaining natural-looking skin harmony.",
     imageFolder: "Vitiligo Camouflage",
-    fallbackSrc:
-      "/images/Vitiligo Camouflage/V7AiPPjoRWeMo7U6QyLNx-klHSPwwAfPJXQBCv6Za9RFUM3DL-lBGwi-6G_oXV6eIAZCGPcNyXtBzXBe9gdkZlGD582rslsPPNiqSuQa23JOAs8V-cBDwNWfyS-eT94rDIKYb547EPIqKGynb9HGJqp2My1-w2kcf4uXXStF10aDMz8v_dlrZisdGq4XIwVB.jpg",
+    fallbackSrc: "/images/Vitiligo.jpeg",
     tag: "Correction",
     benefits: [
       "Skin tone blending correction",
@@ -203,8 +197,7 @@ export const PARAMEDICAL_TREATMENTS: ParamedicalTreatment[] = [
     description:
       "A corrective pigmentation treatment designed to reduce the visibility of scars by blending them with the surrounding skin tone using customized pigments.",
     imageFolder: "Scar Camouflage",
-    fallbackSrc:
-      "/images/Scar Camouflage/pM4YeRNtUGOZtF0T0Pbaxgj4VY_s194N8p1VA021iGey9X3bPiWVNJ98Eo02XapcoPo8qaeLVIa5U0kb-ZCXfxTwEkZWl1Eq8mLH4TCeDr2uFE5bjni1JZvle1FeK6vbWZtY7FHBv3K5P4ZUQ1ElHpmCymsgNBlAOneq1sTBiThaGAgOLxlmuTR5ZWAt9kF.jpg",
+    fallbackSrc: "/images/Scar camouflage.jpeg",
     tag: "Precision",
     benefits: [
       "Scar tone blending correction",
@@ -412,7 +405,7 @@ export const LASER_TREATMENTS = [
 export const FAQS = [
   {
     q: "Why is Mayon known for hyper realistic PMU in India?",
-    a: "Mayon Aesthetic Centre is recognised for India's 1st hyper realistic PMU — offering among the best PMU services in India with Guinness World Record artistry, dermatologist-led protocols, and naturally refined healed results.",
+    a: "Mayon Aesthetic Centre is recognised for India's 1st hyper realistic PMU, with Guinness World Record artistry, dermatologist-led protocols, and naturally refined healed results.",
   },
   {
     q: "Is PMU permanent?",
