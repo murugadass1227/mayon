@@ -16,7 +16,7 @@ export default function FinalCTA() {
     >
       <div className="absolute inset-0">
         <Image
-          src="/images/treatments/skin.png"
+          src="/images/Skin rejuvenation (2).jpeg"
           alt=""
           fill
           className="object-cover opacity-[0.14] transition-transform duration-[1.4s] [transition-timing-function:var(--ease-luxury)]"

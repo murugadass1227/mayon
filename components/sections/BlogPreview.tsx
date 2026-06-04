@@ -24,7 +24,7 @@ const posts = [
     title: "Glow protocols: facials vs medi-facials",
     excerpt:
       "Hydration, pigmentation, texture — learn which facial route works best based on your goal and skin behaviour.",
-    image: "/images/treatments/skin.png",
+    image: "/images/Skin rejuvenation (2).jpeg",
     tag: "Skin",
   },
 ];

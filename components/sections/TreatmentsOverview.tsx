@@ -40,7 +40,7 @@ const treatments: Treatment[] = [
     description:
       "Hydrafacials, medi-facials, pigmentation correction and youth-restoring programs designed for clarity, hydration and refined radiance.",
     bullets: ["Hydrafacial & medi-facials", "Pigmentation correction", "Anti-ageing programs"],
-    image: "/images/treatments/skin.png",
+    image: "/images/Skin rejuvenation (2).jpeg",
     exploreHref: "/services#skin",
     category: "Skin Rejuvenation",
   },
