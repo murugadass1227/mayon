@@ -17,7 +17,7 @@ export const HERO = {
     "Welcome to Mayon Aesthetic Centre — India's 1st hyper realistic PMU destination and a premium clinic for advanced aesthetic treatments, global-standard PMU artistry, skin correction, scalp wellness, laser therapies, and dermatologist-led rejuvenation procedures.",
     "We combine clinical expertise, modern technology, and luxury care to deliver refined, natural-looking transformations tailored to every individual.",
   ],
-  trustLines: [PMU_MARKETING.badge, "Dermatologist-Led Aesthetic Procedures"],
+  trustLines: ["Dermatologist-Led Aesthetic Procedures", PMU_MARKETING.badge],
 };
 
 export const ABOUT = {

@@ -163,7 +163,7 @@ export const SERVICE_SECTIONS: ServiceSection[] = [
             title: "Heel Regenesis Protocol™",
             description:
               "An intensive heel restoration treatment designed to soften thickened skin, repair cracks, and improve overall heel health.",
-            image: "/images/Heel Regenesis Protocol.jpg",
+            image: "/images/Heel regenesis protocol.mp4",
             imageAlt: "Heel regenesis foot restoration at Mayon Aesthetic Centre",
           },
           {
@@ -227,14 +227,14 @@ export const SERVICE_SECTIONS: ServiceSection[] = [
             title: "Underarms & Bikini",
             description:
               "Hygienic, efficient laser hair reduction for underarms and intimate zones with dermatologist oversight.",
-            image: "/images/Underarms & Bikini.jpg",
+            image: "/images/Arms & Legs.jpg",
             imageAlt: "Underarm and bikini laser hair removal at Mayon Aesthetic Centre",
           },
           {
             title: "Arms & Legs",
             description:
               "Full-area laser plans for smooth, long-lasting hair reduction on arms and legs.",
-            image: "/images/Arms & Legs.jpg",
+            image: "/images/legs and arms laser.jpeg",
             imageAlt: "Arms and legs laser hair removal at Mayon Aesthetic Centre",
           },
           {

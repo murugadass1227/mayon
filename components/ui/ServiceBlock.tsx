@@ -6,6 +6,10 @@ import { fadeInUp } from "@/lib/animations";
 import { GoldDot } from "@/components/sections/shared";
 import BookTreatmentButton from "@/components/ui/BookTreatmentButton";
 
+function isVideoSrc(src: string) {
+  return /\.(mp4|webm|mov)(\?.*)?$/i.test(src);
+}
+
 type ServiceBlockProps = {
   title: string;
   description: string;
@@ -30,13 +34,25 @@ export default function ServiceBlock({
         className="card-luxury group flex h-full flex-col overflow-hidden sm:flex-row"
       >
         <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden sm:aspect-auto sm:h-auto sm:w-[40%] sm:min-h-[220px] md:min-h-[240px]">
-          <Image
-            src={image}
-            alt={imageAlt ?? title}
-            fill
-            className="object-cover transition-transform duration-700 [transition-timing-function:var(--ease-luxury)] group-hover:scale-[1.05]"
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 360px"
-          />
+          {isVideoSrc(image) ? (
+            <video
+              src={image}
+              className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 [transition-timing-function:var(--ease-luxury)] group-hover:scale-[1.05]"
+              autoPlay
+              muted
+              loop
+              playsInline
+              aria-label={imageAlt ?? title}
+            />
+          ) : (
+            <Image
+              src={image}
+              alt={imageAlt ?? title}
+              fill
+              className="object-cover transition-transform duration-700 [transition-timing-function:var(--ease-luxury)] group-hover:scale-[1.05]"
+              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 360px"
+            />
+          )}
           <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(45,74,62,0.18),transparent_50%)] sm:bg-[linear-gradient(to_right,rgba(45,74,62,0.12),transparent_55%)]" />
           <span
             className="pointer-events-none absolute left-3 top-3 h-6 w-6 rounded-tl-md border-l border-t border-[color:var(--color-gold)]/45 opacity-0 transition-opacity duration-500 group-hover:opacity-100 sm:left-4 sm:top-4"
