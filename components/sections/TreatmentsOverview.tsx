@@ -29,7 +29,7 @@ const treatments: Treatment[] = [
     description:
       "GFC, Derma Root infusion and detox protocols formulated to restore healthier scalp, denser hair and lasting confidence.",
     bullets: ["GFC growth factor", "Scalp detox & infusion", "Hair density protocols"],
-    image: "/images/treatments/scalp.png",
+    image: "/images/Hair and scalp treatment.jpeg",
     exploreHref: "/services#hair-scalp",
     category: "Hair & Scalp",
   },
@@ -51,7 +51,7 @@ const treatments: Treatment[] = [
     description:
       "Painless full-body laser hair reduction, Pico for pigmentation and Q-Switch toning — performed on premium platforms.",
     bullets: ["Full-body LHR", "Pico pigmentation", "Q-Switch skin toning"],
-    image: "/images/treatments/laser.png",
+    image: "/images/laser.png",
     exploreHref: "/services#laser",
     category: "Laser Therapies",
   },
