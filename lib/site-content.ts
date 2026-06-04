@@ -33,9 +33,11 @@ export const ABOUT = {
 };
 
 export const WHY_CHOOSE = [
+
+  "Dermatologist-Led PMU & GFC Procedures",
   PMU_MARKETING.badge,
   "Global PMU Educator Expertise",
-  "Dermatologist-Led PMU & GFC Procedures",
+ 
   "Advanced Skin & Hair Technologies",
   "Luxury Clinical Experience",
   "Personalized Treatment Planning",
