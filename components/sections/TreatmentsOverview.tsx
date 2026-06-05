@@ -117,13 +117,14 @@ export default function TreatmentsOverview() {
             <CarouselNav onPrev={onPrev} onNext={onNext} prevLabel="Previous treatment" nextLabel="Next treatment" />
           </motion.div>
 
-          <motion.div variants={fadeInUp} className="mt-5 overflow-hidden" ref={emblaRef}>
-            <div className="flex gap-4 sm:gap-5">
-              {treatments.map((t) => (
-                <article
-                  key={t.title}
-                  className="min-w-0 flex-[0_0_92%] sm:flex-[0_0_78%] lg:flex-[0_0_62%] xl:flex-[0_0_54%]"
-                >
+          <motion.div variants={fadeInUp} className="mt-5 w-full">
+            <div className="overflow-hidden touch-pan-x" ref={emblaRef}>
+              <div className="flex items-stretch">
+                {treatments.map((t) => (
+                  <article
+                    key={t.title}
+                    className="min-w-0 shrink-0 grow-0 basis-[min(86vw,420px)] pr-4 sm:basis-[min(72vw,520px)] sm:pr-5 lg:basis-[min(58vw,560px)] xl:basis-[min(50vw,640px)]"
+                  >
                   <div className="card-luxury group grid h-full grid-cols-1 overflow-hidden md:grid-cols-2">
                     <div className="relative min-h-[160px] overflow-hidden md:min-h-[260px]">
                       <Image
@@ -182,6 +183,7 @@ export default function TreatmentsOverview() {
                   </div>
                 </article>
               ))}
+              </div>
             </div>
           </motion.div>
         </motion.div>

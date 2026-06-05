@@ -1,6 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import Image from "next/image";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import Navbar from "../components/layout/Navbar";
@@ -56,18 +57,23 @@ function Preloader() {
               <motion.div
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] } }}
-                className="flex items-center justify-center gap-4"
+                className="flex flex-col items-center"
               >
-                <span className="relative inline-flex h-10 w-10 items-center justify-center">
-                  <span className="absolute inset-0 rounded-[14px] bg-[color:var(--color-forest)]/90" />
-                  <span className="absolute inset-[7px] rounded-[12px] border border-[color:var(--color-gold)]/55" />
-                  <span className="absolute left-[14px] top-[9px] h-[20px] w-[14px] rounded-full bg-[color:var(--color-cream)]/90 rotate-[-12deg]" />
-                </span>
-                <div className="leading-none">
-                  <p className="font-logo text-[18px] font-[700] tracking-[0.12em] text-[color:var(--color-charcoal)]">
+                <div className="relative h-28 w-28 overflow-hidden rounded-2xl bg-[#1A1A1A] shadow-[0_12px_40px_rgba(45,74,62,0.18)] ring-1 ring-[color:var(--color-gold)]/25">
+                  <Image
+                    src="/images/chatlogo.png"
+                    alt="Mayon Aesthetic Centre"
+                    width={112}
+                    height={112}
+                    priority
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+                <div className="mt-6 leading-none text-center">
+                  <p className="font-logo text-[20px] font-[700] tracking-[0.12em] text-[color:var(--color-charcoal)]">
                     MAYON
                   </p>
-                  <p className="font-body text-[10px] font-[400] tracking-[0.38em] uppercase text-[color:var(--color-charcoal)]/70">
+                  <p className="mt-1.5 font-body text-[10px] font-[400] tracking-[0.38em] uppercase text-[color:var(--color-charcoal)]/70">
                     Aesthetic Centre
                   </p>
                 </div>
