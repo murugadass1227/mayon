@@ -62,7 +62,7 @@ const treatments: Treatment[] = [
     description:
       "Medical foot therapies and luxury heel restoration designed to soften, smooth and renew — clinic-grade comfort.",
     bullets: ["Heel crack restoration", "Foot rejuvenation", "Medical pedicure"],
-    image: "/images/treatments/heel-foot.png",
+    image: "/images/feet care.png",
     exploreHref: "/services#foot",
     category: "Heel & Foot Care",
   },
@@ -119,19 +119,19 @@ export default function TreatmentsOverview() {
 
           <motion.div variants={fadeInUp} className="mt-5 w-full">
             <div className="overflow-hidden touch-pan-x" ref={emblaRef}>
-              <div className="flex items-stretch">
+              <div className="flex items-start">
                 {treatments.map((t) => (
                   <article
                     key={t.title}
-                    className="min-w-0 shrink-0 grow-0 basis-[min(86vw,420px)] pr-4 sm:basis-[min(72vw,520px)] sm:pr-5 lg:basis-[min(58vw,560px)] xl:basis-[min(50vw,640px)]"
+                    className="min-w-0 shrink-0 grow-0 basis-[min(86vw,420px)] self-start pr-4 sm:basis-[min(72vw,520px)] sm:pr-5 lg:basis-[min(58vw,560px)] xl:basis-[min(50vw,640px)]"
                   >
-                  <div className="card-luxury group grid h-full grid-cols-1 overflow-hidden md:grid-cols-2">
-                    <div className="relative min-h-[160px] overflow-hidden md:min-h-[260px]">
+                  <div className="card-luxury group flex flex-col overflow-hidden md:grid md:grid-cols-2 md:items-stretch">
+                    <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden md:aspect-auto md:min-h-[280px] md:h-full">
                       <Image
                         src={t.image}
                         alt={t.title}
                         fill
-                        className="object-cover transition-transform duration-700 [transition-timing-function:var(--ease-luxury)] group-hover:scale-[1.04]"
+                        className="object-cover object-center transition-transform duration-700 [transition-timing-function:var(--ease-luxury)] group-hover:scale-[1.04]"
                         sizes="(max-width: 768px) 92vw, 480px"
                       />
                       <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(0,0,0,0.32),transparent_58%)]" />

@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
 import { CLINIC } from "@/lib/contact";
+import { MayonLogoImage } from "../ui/MayonLogo";
 
 type SocialLink = {
   label: string;
@@ -132,13 +132,7 @@ function FooterLink({
 function Logo() {
   return (
     <div className="inline-flex items-center">
-      <Image
-        src="/images/mayonlogo.PNG"
-        alt="Mayon Aesthetic Centre"
-        width={640}
-        height={160}
-        className="h-auto w-[172px] invert sm:w-[200px] lg:w-[228px]"
-      />
+      <MayonLogoImage className="h-auto w-[172px] sm:w-[200px] lg:w-[228px]" />
     </div>
   );
 }

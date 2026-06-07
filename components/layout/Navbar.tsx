@@ -1,10 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { PhoneIcon } from "../ui/MayonLogo";
+import { MayonLogoImage, PhoneIcon } from "../ui/MayonLogo";
+import { CLINIC } from "@/lib/contact";
 import { getLenis, scrollToTarget } from "@/lib/lenis";
+
+const CALL_HREF = `tel:${CLINIC.ivrPhone}`;
 
 const BOOKING_SECTION_ID = "booking";
 const BOOKING_PAGE_HREF = "/contact#booking";
@@ -65,16 +67,6 @@ export default function Navbar() {
     );
     return true;
   }, []);
-
-  const handleBookingNavigate = useCallback(
-    (e: React.MouseEvent) => {
-      e.preventDefault();
-      closeMenu();
-      if (scrollToBooking()) return;
-      window.location.href = BOOKING_PAGE_HREF;
-    },
-    [closeMenu, scrollToBooking]
-  );
 
   const handleAnchor =
     (href: string) =>
@@ -197,14 +189,7 @@ export default function Navbar() {
           href="/"
           className="focus-luxury pointer-events-none absolute left-1/2 z-[2] shrink-0 -translate-x-1/2 rounded-xl xl:pointer-events-auto xl:static xl:translate-x-0"
         >
-          <Image
-            src="/images/mayonlogo.PNG"
-            alt="Mayon Aesthetic Centre"
-            width={640}
-            height={160}
-            priority
-            className="pointer-events-auto h-auto w-[min(248px,calc(100vw-7rem))] invert sm:w-[190px] md:w-[210px] xl:w-[240px]"
-          />
+          <MayonLogoImage className="pointer-events-auto h-auto w-[min(248px,calc(100vw-7rem))] sm:w-[190px] md:w-[210px] xl:w-[240px]" />
         </Link>
 
         <div className="absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 xl:block">
@@ -217,21 +202,19 @@ export default function Navbar() {
 
         <div className="relative z-[2] hidden shrink-0 items-center xl:flex">
           <a
-            href="#booking"
-            onClick={handleAnchor("#booking")}
+            href={CALL_HREF}
             className="btn-luxury focus-luxury inline-flex h-11 items-center gap-2 whitespace-nowrap rounded-full bg-[color:var(--color-forest)] px-5 text-[color:var(--color-cream)] shadow-[0_10px_28px_rgba(45,74,62,0.22)] hover:bg-[#264033]"
-            aria-label="Book a consultation"
+            aria-label={`Call us at ${CLINIC.ivrPhoneDisplay}`}
           >
             <PhoneIcon />
-            <span className="font-body text-[12px] font-[500] uppercase tracking-[0.14em]">Book Consultation</span>
+            <span className="font-body text-[12px] font-[500] uppercase tracking-[0.14em]">Call Now</span>
           </a>
         </div>
 
         <a
-          href={BOOKING_PAGE_HREF}
-          onClick={handleBookingNavigate}
+          href={CALL_HREF}
           className={`${mobileOnlyActionClass} relative z-[51] bg-[color:var(--color-forest)] text-[color:var(--color-cream)] hover:bg-[#264033]`}
-          aria-label="Book and visit"
+          aria-label={`Call us at ${CLINIC.ivrPhoneDisplay}`}
         >
           <PhoneIcon />
         </a>
@@ -259,13 +242,13 @@ export default function Navbar() {
           </ul>
 
           <a
-            href={BOOKING_PAGE_HREF}
-            onClick={handleBookingNavigate}
+            href={CALL_HREF}
+            onClick={closeMenu}
             className="btn-luxury focus-luxury mt-8 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[color:var(--color-forest)] px-5 text-[color:var(--color-cream)] shadow-[0_10px_28px_rgba(45,74,62,0.22)] hover:bg-[#264033]"
-            aria-label="Book and visit"
+            aria-label={`Call us at ${CLINIC.ivrPhoneDisplay}`}
           >
             <PhoneIcon />
-            <span className="font-body text-[12px] font-[500] uppercase tracking-[0.14em]">Book Consultation</span>
+            <span className="font-body text-[12px] font-[500] uppercase tracking-[0.14em]">Call Now</span>
           </a>
 
           <Link

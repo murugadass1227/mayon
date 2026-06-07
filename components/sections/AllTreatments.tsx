@@ -6,6 +6,23 @@ import { fadeInUp, staggerContainer } from "@/lib/animations";
 import { SectionHeader } from "./shared";
 
 const groups = [
+ 
+  {
+    title: "Skin Rejuvenation",
+    items: [
+      "Hydrafacial",
+      "Medi Facials",
+      "Advanced Skin Enhancement",
+      "Event-Based Prep",
+      "Condition-Based Correction",
+      "Derma Polish Renewal",
+      "Follicular Smoothening",
+      "Back Acne Control Protocol",
+      "Heel Regenesis Protocol",
+      "Nail Matrix Restore",
+      "Sole Renewal Protocol",
+    ],
+  },
   {
     title: "Permanent Makeup",
     items: [
@@ -25,22 +42,6 @@ const groups = [
       "Areola Restoration",
       "Burn Mark Camouflage",
       "Custom Corrective Plans",
-    ],
-  },
-  {
-    title: "Skin Rejuvenation",
-    items: [
-      "Hydrafacial",
-      "Medi Facials",
-      "Advanced Skin Enhancement",
-      "Event-Based Prep",
-      "Condition-Based Correction",
-      "Derma Polish Renewal",
-      "Follicular Smoothening",
-      "Back Acne Control Protocol",
-      "Heel Regenesis Protocol",
-      "Nail Matrix Restore",
-      "Sole Renewal Protocol",
     ],
   },
   {

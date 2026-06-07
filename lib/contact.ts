@@ -2,6 +2,8 @@ export const CLINIC = {
   name: "Mayon Aesthetic Centre",
   phone: "+917200605707",
   phoneDisplay: "+91 72006 05707",
+  ivrPhone: "08044481920",
+  ivrPhoneDisplay: "080-44481920",
   email: "mayonaestheticcentre@gmail.com",
   address: "1st Floor, Lingavel Towers, Velachery Bypass Rd, Velachery, Chennai, Tamil Nadu 600042",
   addressShort: "Velachery, Chennai",

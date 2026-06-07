@@ -64,3 +64,15 @@ function PhoneIcon() {
 }
 
 export { PhoneIcon, LogoMark };
+
+function MayonLogoImage({ className }: { className?: string }) {
+  return (
+    <div
+      className={`logo-forest shrink-0 ${className ?? ""}`}
+      role="img"
+      aria-label="Mayon Aesthetic Centre"
+    />
+  );
+}
+
+export { MayonLogoImage };

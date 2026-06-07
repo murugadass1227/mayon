@@ -603,6 +603,19 @@ video {
   display: none; /* Chrome/Safari */
 }
 
+.logo-forest {
+  aspect-ratio: 6249 / 4545;
+  background-color: var(--color-forest);
+  -webkit-mask-image: url("/images/mayonlogo.PNG");
+  mask-image: url("/images/mayonlogo.PNG");
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
