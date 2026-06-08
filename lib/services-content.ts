@@ -163,7 +163,7 @@ export const SERVICE_SECTIONS: ServiceSection[] = [
             title: "Heel Regenesis Protocol™",
             description:
               "An intensive heel restoration treatment designed to soften thickened skin, repair cracks, and improve overall heel health.",
-            image: "/images/Heel regenesis protocol.mp4",
+            image: "/images/feet care.png",
             imageAlt: "Heel regenesis foot restoration at Mayon Aesthetic Centre",
           },
           {
@@ -210,7 +210,7 @@ export const SERVICE_SECTIONS: ServiceSection[] = [
             imageAlt: "Pico laser pigmentation treatment at Mayon Aesthetic Centre",
           },
           {
-            title: "Tattoo Lightening",
+            title: "Tattoo Removal",
             description:
               "Targeted laser sessions to gradually lighten unwanted tattoo pigment with a structured treatment plan.",
             image: "/images/Tattoo Lightening.jpg",

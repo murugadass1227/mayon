@@ -66,7 +66,7 @@ const groups = [
     items: [
       "Q Switch Laser",
       "Pico Laser",
-      "Tattoo Lightening",
+      "Tattoo Removal",
       "Face & Upper Lip",
       "Underarms & Bikini",
       "Arms & Legs",
