@@ -19,11 +19,15 @@ const clinicLinks = [
 
 const treatmentLinks = [
   { label: "All Services", href: "/services" },
-  { label: "Skin Rejuvenation", href: "/services#skin" },
-  { label: "Hair & Scalp", href: "/services#hair-scalp" },
-  { label: "Foot Care", href: "/services#foot" },
-  { label: "Laser Therapies", href: "/services#laser" },
-  { label: "Permanent Makeup", href: "/pmu" },
+  { label: "Skin", href: "/services#skin" },
+  { label: "Hair", href: "/services#hair" },
+  { label: "Anti Aging", href: "/services#anti-aging" },
+  { label: "Laser", href: "/services#laser" },
+  { label: "Body", href: "/services#body" },
+  { label: "Foot", href: "/services#foot" },
+  { label: "PMU", href: "/services#pmu" },
+  { label: "Vitiligo Camouflage", href: "/services#vitiligo-camouflage" },
+  { label: "Wellness", href: "/services#wellness" },
 ];
 
 const socialLinks: SocialLink[] = [

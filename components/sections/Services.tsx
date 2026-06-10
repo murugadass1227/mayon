@@ -28,7 +28,8 @@ export default function Services() {
   const [activeId, setActiveId] = useState(SERVICE_SECTIONS[0]?.id ?? "skin");
 
   const scrollFromHash = useCallback(() => {
-    const hash = window.location.hash.replace("#", "");
+    const raw = window.location.hash.replace("#", "");
+    const hash = raw === "hair-scalp" ? "hair" : raw;
     if (!hash || !SERVICE_SECTIONS.some((s) => s.id === hash)) return;
     window.setTimeout(() => scrollToSection(hash), 120);
     setActiveId(hash);
@@ -102,12 +103,6 @@ export default function Services() {
                 </a>
               );
             })}
-            <Link
-              href={PMU_PAGE_URL}
-              className={`${tabClass} border-[#E8E2D6] bg-white/60 text-[#5C5C5C] hover:border-[color:var(--color-gold)]/45 hover:text-[color:var(--color-charcoal)]`}
-            >
-              PMU
-            </Link>
           </nav>
         </div>
       </div>
@@ -125,7 +120,7 @@ export default function Services() {
             <SectionHeader
               label="Our Services"
               title="Dermatologist-led treatments, curated for you."
-              description="Explore skin enhancement, scalp therapies, foot restoration, and laser care — or visit our dedicated PMU experience for permanent makeup artistry."
+              description="Explore skin, hair, anti-ageing, laser, body, foot, PMU, vitiligo camouflage, and wellness — dermatologist-led care across every specialty."
             />
           </motion.div>
 
@@ -171,8 +166,30 @@ export default function Services() {
                               description={therapy.description}
                               image={therapy.image}
                               imageAlt={therapy.imageAlt}
+                              benefits={therapy.benefits}
                             />
                           ))}
+                          {section.id === "pmu" ? (
+                            <div className="lg:col-span-2">
+                              <Link
+                                href={PMU_PAGE_URL}
+                                className="btn-luxury btn-luxury-outline focus-luxury inline-flex h-11 items-center gap-2 px-6"
+                              >
+                                <span className="font-body text-[12px] font-[500] uppercase tracking-[0.14em]">
+                                  Explore full PMU experience
+                                </span>
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden>
+                                  <path
+                                    d="M5 12h14M13 6l6 6-6 6"
+                                    stroke="currentColor"
+                                    strokeWidth="1.8"
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                  />
+                                </svg>
+                              </Link>
+                            </div>
+                          ) : null}
                         </motion.div>
                       </div>
                     ))}

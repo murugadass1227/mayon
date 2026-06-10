@@ -1,8 +1,8 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { LogoMark } from "../ui/MayonLogo";
 import { fadeInUp, staggerContainer } from "@/lib/animations";
 import { ABOUT } from "@/lib/site-content";
 import { SectionEyebrow } from "./shared";
@@ -44,13 +44,14 @@ export default function About() {
               />
 
               <div className="relative flex flex-col items-center">
-                <LogoMark size={80} variant="light" />
-                <div className="mt-6 flex flex-col items-center gap-1">
-                  <span className="font-logo text-[28px] font-[700] tracking-[0.08em] text-white sm:text-[32px]">MAYON</span>
-                  <span className="font-body text-[11px] font-[400] tracking-[0.38em] uppercase text-white/75">
-                    Aesthetic Centre
-                  </span>
-                </div>
+                <Image
+                  src="/images/logo.jpeg"
+                  alt="Mayon Aesthetic Centre"
+                  width={320}
+                  height={320}
+                  priority
+                  className="h-auto w-[min(280px,78vw)] rounded-[4px] object-contain shadow-[0_12px_40px_rgba(0,0,0,0.18)]"
+                />
               </div>
 
               <p className="relative mt-8 max-w-[320px] font-body text-[14px] leading-[1.88] text-white sm:text-[15px]">

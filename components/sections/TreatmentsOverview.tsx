@@ -30,7 +30,7 @@ const treatments: Treatment[] = [
       "GFC, Derma Root infusion and detox protocols formulated to restore healthier scalp, denser hair and lasting confidence.",
     bullets: ["GFC growth factor", "Scalp detox & infusion", "Hair density protocols"],
     image: "/images/Hair and scalp treatment.jpeg",
-    exploreHref: "/services#hair-scalp",
+    exploreHref: "/services#hair",
     category: "Hair & Scalp",
   },
   {

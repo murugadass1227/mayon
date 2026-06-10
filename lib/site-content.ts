@@ -63,7 +63,7 @@ export const TREATMENT_PMU_OVERVIEW = {
   subtitle: `${PMU_MARKETING.badge} — naturally refined.`,
   description: `${PMU_MARKETING.shortDescription} Microblading, lip blush, eyeliner and paramedical pigmentation performed by a Guinness World Record PMU specialist with premium pigments and luxury healed results.`,
   bullets: ["Hyper realistic brows & ombré", "Lip blush & eyeliner PMU", "Paramedical camouflage"],
-  image: "/images/treatments/pmu.png",
+  image: "/images/image.png",
   exploreHref: PMU_PAGE_URL,
   category: "Permanent Makeup",
 } as const;
@@ -72,7 +72,7 @@ export const TREATMENT_PMU_OVERVIEW = {
 export const PMU_MEDIA = {
   brows: {
     imageFolder: "PMU — Permanent Makeup",
-    fallbackSrc: "/images/treatments/pmu.png",
+    fallbackSrc: "/images/image.png",
     alt: "Brow PMU artistry at Mayon Aesthetic Centre",
   },
   lips: {
