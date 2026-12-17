@@ -1,5 +1,8 @@
 .next/
 node_modules/
+coverage/
+playwright-report/
+test-results/
 
 # logs
 npm-debug.log*
@@ -9,10 +12,11 @@ pnpm-debug.log*
 
 # env
 .env
-.env.*.local
+.env.local
+.env*.local
+!.env.example
 
 # OS / editor
 .DS_Store
 Thumbs.db
 .vscode/
-
