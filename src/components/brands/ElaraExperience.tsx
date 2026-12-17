@@ -161,7 +161,7 @@ export function ElaraExperience({
             <RevealImage className="relative mx-auto max-w-[540px] overflow-hidden rounded-3xl border border-[#C59B38]/35 bg-white p-2.5 shadow-[0_28px_68px_rgba(58,6,66,0.16)]">
               <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
                 <Image
-                  src={hero?.image_url || "/images/elara/elara-hero.jpg"}
+                  src={hero?.image_url || "https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/hero-images/elara/elara-hero.jpg"}
                   alt={hero?.image_alt || "Mayon Elara beauty editorial portrait"}
                   fill
                   priority
@@ -226,7 +226,7 @@ export function ElaraExperience({
           <div className="lg:col-span-5">
             <RevealImage className="relative aspect-[16/11] overflow-hidden rounded-2xl border border-[#C59B38]/30 shadow-[0_16px_40px_rgba(58,6,66,0.12)] sm:aspect-[4/4.6] sm:rounded-3xl">
               <Image
-                src={about?.image_url || "/images/elara/elara-brows.jpg"}
+                src={about?.image_url || "https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/elara/elara-brows.jpg"}
                 alt={about?.image_alt || "Natural brow and skin finishing at Mayon Elara"}
                 fill
                 sizes="(max-width: 1024px) 100vw, 42vw"
@@ -445,7 +445,7 @@ export function ElaraExperience({
             <div className="lg:col-span-5">
               <RevealImage className="relative aspect-[4/4.2] overflow-hidden rounded-3xl border border-[#C59B38]/35 shadow-[0_20px_50px_rgba(58,6,66,0.12)]">
                 <Image
-                  src="/images/elara/elara-camouflage.jpg"
+                  src="https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/elara/elara-camouflage.jpg"
                   alt="Vitiligo, scar and stretch mark pigment camouflage consultation at Mayon Elara"
                   fill
                   sizes="(max-width: 1024px) 100vw, 42vw"
@@ -559,7 +559,7 @@ export function ElaraExperience({
               </div>
               <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-[#E6DCE8] sm:col-span-5">
                 <Image
-                  src="/images/elara/elara-lashes.jpg"
+                  src="https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/elara/elara-lashes.jpg"
                   alt="Lash extensions, lash lift and eyeliner artistry at Mayon Elara"
                   fill
                   sizes="(max-width: 768px) 100vw, 25vw"
@@ -625,7 +625,7 @@ export function ElaraExperience({
             <div className="lg:col-span-6">
               <RevealImage className="relative aspect-[4/3.6] overflow-hidden rounded-3xl border border-[#C59B38]/35 shadow-[0_24px_60px_rgba(58,6,66,0.14)]">
                 <Image
-                  src="/images/elara/elara-nails.jpg"
+                  src="https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/elara/elara-nails.jpg"
                   alt="Nail extensions, French nails and bespoke nail art at Mayon Elara"
                   fill
                   sizes="(max-width: 1024px) 100vw, 48vw"
@@ -661,7 +661,7 @@ export function ElaraExperience({
               <div className="lg:col-span-5">
                 <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-[#C59B38]/35 shadow-md">
                   <Image
-                    src="/images/elara/elara-hand-foot.jpg"
+                    src="https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/elara/elara-hand-foot.jpg"
                     alt="Heel Regeneresis Protocol and specialised hand & foot restoration ritual suite"
                     fill
                     sizes="(max-width: 1024px) 100vw, 40vw"

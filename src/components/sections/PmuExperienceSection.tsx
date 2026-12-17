@@ -167,7 +167,7 @@ export function PmuExperienceSection({
               <RevealImage immediate className="lg:col-span-6">
                 <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-[#DDDCD5] bg-[#E1E8DF] shadow-[0_18px_45px_rgba(24,56,45,0.12)] sm:aspect-[4/3] sm:rounded-2xl">
                   <Image
-                    src={hero.image_url || "/images/pmu-editorial.jpg"}
+                    src={hero.image_url || "https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/pmu-paramedical-indian.jpg"}
                     alt={hero.image_alt || "Permanent makeup artistry at Mayon Aesthetic Centre"}
                     fill
                     priority
@@ -227,7 +227,7 @@ export function PmuExperienceSection({
                 <div className="grid grid-cols-1 lg:grid-cols-12">
                   <div className="relative min-h-[210px] overflow-hidden bg-[#E1E8DF] sm:min-h-[280px] lg:col-span-5 lg:min-h-[400px]">
                     <Image
-                      src={featuredCosmetic.image_url || "/images/Combination Brows.jpg"}
+                      src={featuredCosmetic.image_url || "https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/pmu-brows-indian.jpg"}
                       alt={featuredCosmetic.image_alt || featuredCosmetic.name}
                       fill
                       priority

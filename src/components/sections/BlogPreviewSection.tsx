@@ -38,7 +38,7 @@ export function BlogPreviewSection({
               <article className="card-luxury card-luxury-hover group flex h-full flex-col overflow-hidden">
                 <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#E1E8DF] sm:aspect-[16/10]">
                   <Image
-                    src={post.image_url || "/images/Skin rejuvenation (2).jpeg"}
+                    src={post.image_url || "https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/treatments-skin-indian.jpg"}
                     alt={post.image_alt || post.title}
                     fill
                     sizes="(max-width: 768px) 92vw, 31vw"

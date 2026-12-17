@@ -5,7 +5,7 @@ import { SectionEyebrow } from "@/components/website/SectionPrimitives";
 import type { SectionWithItems } from "@/config/defaults";
 
 export function FinalCtaSection({ section }: { section: SectionWithItems }) {
-  const bgImage = section.image_url || "/images/Skin rejuvenation (2).jpeg";
+  const bgImage = section.image_url || "https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/treatments-skin-indian.jpg";
 
   return (
     <section

@@ -25,9 +25,9 @@ function isVideoAsset(src: string) {
 }
 
 const SAFE_IMAGE_ALIASES: Record<string, string> = {
-  "/images/GFC + Derma Root Protocol.jpg": "/images/treatments/gfc-derma-root-protocol.jpg",
-  "/images/Face & Upper Lip.jpg": "/images/treatments/face-upper-lip.jpg",
-  "/images/Underarms & Bikini.jpg": "/images/treatments/underarms-bikini.jpg",
+  "/images/GFC + Derma Root Protocol.jpg": "https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/services/gfc-derma-root.jpg",
+  "/images/Face & Upper Lip.jpg": "https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/services/face-upper-lip.jpg",
+  "/images/Underarms & Bikini.jpg": "https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/services/underarm-laser.jpg",
 };
 
 function TreatmentCard({

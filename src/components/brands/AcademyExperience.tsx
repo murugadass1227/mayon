@@ -151,7 +151,7 @@ export function AcademyExperience({
             <RevealImage className="relative mx-auto max-w-[560px] overflow-hidden rounded-3xl border border-[#D2DFEE] bg-white p-2.5 shadow-[0_28px_68px_rgba(6,38,82,0.16)]">
               <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
                 <Image
-                  src={hero?.image_url || "/images/academy/academy-hero.jpg"}
+                  src={hero?.image_url || "https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/hero-images/academy/academy-hero.jpg"}
                   alt={hero?.image_alt || "MAP Academy practical brow calibration training"}
                   fill
                   priority
@@ -216,7 +216,7 @@ export function AcademyExperience({
           <div className="lg:col-span-5">
             <RevealImage className="relative aspect-[16/11] overflow-hidden rounded-2xl border border-[#D2DFEE] shadow-[0_16px_40px_rgba(6,38,82,0.12)] sm:aspect-[4/4.2] sm:rounded-3xl">
               <Image
-                src={about?.image_url || "/images/academy/academy-fellowship.jpg"}
+                src={about?.image_url || "https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/academy/academy-fellowship.jpg"}
                 alt={about?.image_alt || "PMU hands-on clinical workstation lab at MAP Academy"}
                 fill
                 sizes="(max-width: 1024px) 100vw, 42vw"
@@ -483,7 +483,7 @@ export function AcademyExperience({
             <div className="lg:col-span-5">
               <RevealImage className="relative aspect-[4/3.6] overflow-hidden rounded-3xl border border-white/25 shadow-2xl">
                 <Image
-                  src={international.image_url || "/images/academy/academy-masterclass.jpg"}
+                  src={international.image_url || "https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/academy/academy-masterclass.jpg"}
                   alt={international.image_alt || "International masterclass at MAP Academy"}
                   fill
                   sizes="(max-width: 1024px) 100vw, 40vw"
@@ -504,7 +504,7 @@ export function AcademyExperience({
             <div className="lg:col-span-5">
               <RevealImage className="relative aspect-[4/3.5] overflow-hidden rounded-3xl border border-[#D2DFEE] shadow-[0_20px_50px_rgba(6,38,82,0.12)]">
                 <Image
-                  src={stories.image_url || "/images/academy/academy-stories.jpg"}
+                  src={stories.image_url || "https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/academy/academy-stories.jpg"}
                   alt={stories.image_alt || "Indian graduates celebrating certification at MAP Academy"}
                   fill
                   sizes="(max-width: 1024px) 100vw, 42vw"

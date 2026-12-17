@@ -339,7 +339,7 @@ export const getPublishedTreatmentsCatalogue = unstable_cache(
       return { categories: fallbackCats, subcategories: fallbackSubs, treatments: fallbackTreatments };
     }
   },
-  ["public-treatments-catalogue"],
+  ["public-treatments-catalogue-v2"],
   {
     tags: [CACHE_TAGS.treatments, CACHE_TAGS.services, CACHE_TAGS.pmu, CACHE_TAGS.elara, CACHE_TAGS.academy],
     revalidate: 300,

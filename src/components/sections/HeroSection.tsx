@@ -6,7 +6,7 @@ import { SectionEyebrow } from "@/components/website/SectionPrimitives";
 import type { SectionWithItems } from "@/config/defaults";
 
 export function HeroSection({ section }: { section: SectionWithItems }) {
-  const heroImage = section.image_url || "/images/heropage.jpg";
+  const heroImage = section.image_url || "https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/hero-images/mayon/hero-indian-clinic.jpg";
   const heroAlt = section.image_alt || "Luxury aesthetic portrait at Mayon Aesthetic Centre";
   const paragraphs = Array.isArray(section.body_paragraphs) ? section.body_paragraphs : [];
   const badges = Array.isArray(section.badges) ? section.badges : [];

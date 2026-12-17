@@ -278,7 +278,7 @@ BEGIN
     '#booking',
     'Explore Treatments',
     '#treatments',
-    '/images/heropage.jpg',
+    'https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/hero-images/mayon/hero-indian-clinic.jpg',
     'Luxury aesthetic portrait at Mayon Aesthetic Centre',
     '["Dermatologist-Led Aesthetic Procedures", "India''s 1st Hyper Realistic PMU"]'::jsonb,
     1, true, true
@@ -369,7 +369,7 @@ BEGIN
     (
       v_sec_id, 'hair-scalp', 'Hair & Scalp', 'Visibly denser hair through dermatologist-led trichology.',
       'GFC, Derma Root infusion and detox protocols formulated to restore healthier scalp, denser hair and lasting confidence.',
-      'Scalp', '/images/Hair and scalp treatment.jpeg', 'Hair and scalp treatments at Mayon Aesthetic Centre',
+      'Scalp', 'https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/treatments-hair-indian.jpg', 'Hair and scalp treatments at Mayon Aesthetic Centre',
       'Explore Scalp Treatments', '/services#hair-scalp',
       '["GFC growth factor", "Scalp detox & infusion", "Hair density protocols"]'::jsonb,
       '{"category": "Hair & Scalp"}'::jsonb,
@@ -378,7 +378,7 @@ BEGIN
     (
       v_sec_id, 'skin', 'Skin Rejuvenation', 'Dermatologist-led facials & advanced skin correction.',
       'Hydrafacials, medi-facials, pigmentation correction and youth-restoring programs designed for clarity, hydration and refined radiance.',
-      'Face', '/images/Skin rejuvenation (2).jpeg', 'Skin rejuvenation at Mayon Aesthetic Centre',
+      'Face', 'https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/treatments-skin-indian.jpg', 'Skin rejuvenation at Mayon Aesthetic Centre',
       'Explore Face Treatments', '/services#skin',
       '["Hydrafacial & medi-facials", "Pigmentation correction", "Anti-ageing programs"]'::jsonb,
       '{"category": "Skin Rejuvenation"}'::jsonb,
@@ -387,7 +387,7 @@ BEGIN
     (
       v_sec_id, 'laser', 'Laser Therapies', 'Comfortable, precision laser for skin & hair.',
       'Painless full-body laser hair reduction, Pico for pigmentation and Q-Switch toning — performed on premium platforms.',
-      'Body', '/images/laser.png', 'Laser therapies at Mayon Aesthetic Centre',
+      'Body', 'https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/treatments-laser-indian.jpg', 'Laser therapies at Mayon Aesthetic Centre',
       'Explore Body Treatments', '/services#laser',
       '["Full-body LHR", "Pico pigmentation", "Q-Switch skin toning"]'::jsonb,
       '{"category": "Laser Therapies"}'::jsonb,
@@ -396,7 +396,7 @@ BEGIN
     (
       v_sec_id, 'foot', 'Heel & Foot Care', 'Restorative care for cracked heels & tired feet.',
       'Medical foot therapies and luxury heel restoration designed to soften, smooth and renew — clinic-grade comfort.',
-      'Heel', '/images/feet care.png', 'Heel and foot care at Mayon Aesthetic Centre',
+      'Heel', 'https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/treatments-foot-indian.jpg', 'Heel and foot care at Mayon Aesthetic Centre',
       'Explore Heel Treatments', '/services#foot',
       '["Heel crack restoration", "Foot rejuvenation", "Medical pedicure"]'::jsonb,
       '{"category": "Heel & Foot Care"}'::jsonb,
@@ -405,7 +405,7 @@ BEGIN
     (
       v_sec_id, 'pmu', 'Permanent Makeup', 'India''s 1st Hyper Realistic PMU — naturally refined.',
       'Home to India''s 1st hyper realistic PMU, with Guinness World Record artistry and dermatologist-led care. Microblading, lip blush, eyeliner and paramedical pigmentation performed by a Guinness World Record PMU specialist with premium pigments and luxury healed results.',
-      'PMU', '/images/treatments/pmu.png', 'Permanent Makeup artistry at Mayon Aesthetic Centre',
+      'PMU', 'https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/pmu-brows-indian.jpg', 'Permanent Makeup artistry at Mayon Aesthetic Centre',
       'Explore PMU Treatments', '/pmu',
       '["Hyper realistic brows & ombré", "Lip blush & eyeliner PMU", "Paramedical camouflage"]'::jsonb,
       '{"category": "Permanent Makeup"}'::jsonb,
@@ -501,7 +501,7 @@ BEGIN
     '#booking',
     'Explore All Treatments',
     '#all-treatments',
-    '/images/Skin rejuvenation (2).jpeg',
+    'https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/treatments-skin-indian.jpg',
     'Mayon Aesthetic Centre refined treatment ambience',
     12, true, true
   );
@@ -549,7 +549,7 @@ BEGIN
     '#booking',
     'All Services',
     '/services',
-    '/images/pmu-editorial.jpg',
+    'https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/pmu-paramedical-indian.jpg',
     'Permanent makeup artistry at Mayon Aesthetic Centre',
     '["India''s 1st Hyper Realistic PMU"]'::jsonb,
     1, true, true
@@ -795,143 +795,143 @@ BEGIN
       'tone-balance-therapy', 'Tone Balance Therapy™', c_skin, s_adv_skin,
       'A targeted skin correction protocol designed to improve uneven skin tone, restore radiance, and enhance overall skin uniformity.',
       'A targeted skin correction protocol designed to improve uneven skin tone, restore radiance, and enhance overall skin uniformity.',
-      '/images/Tone balance protocol.jpeg', 'Tone balance skin therapy at Mayon Aesthetic Centre', 'Dermatologist-Led', true, 1, true
+      'https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/services/tone-balance.jpg', 'Tone balance skin therapy at Mayon Aesthetic Centre', 'Dermatologist-Led', true, 1, true
     ),
     (
       'radiance-boost-protocol', 'Radiance Boost Protocol™', c_skin, s_adv_skin,
       'A glow-enhancing treatment that revitalizes tired-looking skin, improves brightness, and promotes a fresh, luminous appearance.',
       'A glow-enhancing treatment that revitalizes tired-looking skin, improves brightness, and promotes a fresh, luminous appearance.',
-      '/images/Radiance boost protocol.jpeg', 'Radiance boost facial treatment at Mayon Aesthetic Centre', '', true, 2, true
+      'https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/services/radiance-boost.jpg', 'Radiance boost facial treatment at Mayon Aesthetic Centre', '', true, 2, true
     ),
     (
       'glass-skin-refinement', 'Glass Skin Refinement™', c_skin, s_adv_skin,
       'An advanced hydration-focused therapy that improves skin smoothness, enhances clarity, and creates a healthy, radiant glow.',
       'An advanced hydration-focused therapy that improves skin smoothness, enhances clarity, and creates a healthy, radiant glow.',
-      '/images/Glass skin refinement protocol.jpeg', 'Glass skin refinement treatment at Mayon Aesthetic Centre', '', true, 3, true
+      'https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/services/glass-skin.jpg', 'Glass skin refinement treatment at Mayon Aesthetic Centre', '', true, 3, true
     ),
     (
       'bridal-skin-prep-program', 'Bridal Skin Prep Program™', c_skin, s_adv_skin,
       'A structured skin-conditioning program created to enhance glow, refine texture, and prepare the skin for important occasions.',
       'A structured skin-conditioning program created to enhance glow, refine texture, and prepare the skin for important occasions.',
-      '/images/Wedding skin prep program.jpeg', 'Bridal skin preparation program at Mayon Aesthetic Centre', '', true, 4, true
+      'https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/skin-bridal-indian.jpg', 'Bridal skin preparation program at Mayon Aesthetic Centre', '', true, 4, true
     ),
     (
       'groom-skin-reset', 'Groom Skin Reset™', c_skin, s_adv_skin,
       'A customized men''s skin therapy focused on oil control, skin refinement, hydration balance, and a healthy, refreshed appearance.',
       'A customized men''s skin therapy focused on oil control, skin refinement, hydration balance, and a healthy, refreshed appearance.',
-      '/images/Groom Skin Reset.jpg', 'Groom skin reset treatment at Mayon Aesthetic Centre', '', true, 5, true
+      'https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/skin-groom-indian.jpg', 'Groom skin reset treatment at Mayon Aesthetic Centre', '', true, 5, true
     ),
     -- Skin: Back Skin Refinement Correction
     (
       'derma-polish-renewal', 'Derma Polish Renewal™', c_skin, s_back_skin,
       'A skin-refining protocol that improves back skin clarity, brightness, and texture while restoring a smoother appearance.',
       'A skin-refining protocol that improves back skin clarity, brightness, and texture while restoring a smoother appearance.',
-      '/images/Derma polish renewal protocol.jpeg', 'Derma polish back skin renewal at Mayon Aesthetic Centre', '', true, 6, true
+      'https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/services/derma-polish.jpg', 'Derma polish back skin renewal at Mayon Aesthetic Centre', '', true, 6, true
     ),
     (
       'follicular-smoothening-therapy', 'Follicular Smoothening Therapy™', c_skin, s_back_skin,
       'A corrective treatment for rough, bumpy, or strawberry skin that helps improve texture and overall skin uniformity.',
       'A corrective treatment for rough, bumpy, or strawberry skin that helps improve texture and overall skin uniformity.',
-      '/images/Follicular Smoothening therapy.jpeg', 'Follicular smoothening skin therapy at Mayon Aesthetic Centre', '', true, 7, true
+      'https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/services/follicular-smoothening.jpg', 'Follicular smoothening skin therapy at Mayon Aesthetic Centre', '', true, 7, true
     ),
     (
       'clarifying-back-acne-control', 'Clarifying Back Acne Control™', c_skin, s_back_skin,
       'A targeted therapy designed to manage back acne, reduce congestion, control excess oil, and improve skin clarity.',
       'A targeted therapy designed to manage back acne, reduce congestion, control excess oil, and improve skin clarity.',
-      '/images/Clarifying back acne control protocol.jpeg', 'Clarifying back acne control treatment at Mayon Aesthetic Centre', '', true, 8, true
+      'https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/services/back-acne.jpg', 'Clarifying back acne control treatment at Mayon Aesthetic Centre', '', true, 8, true
     ),
     -- Hair & Scalp
     (
       'trico-detox', 'Trico Detox™', c_hair, s_scalp,
       'Advanced scalp purification therapy designed to deeply cleanse follicles, regulate excess oil, remove buildup, and create a healthier scalp environment.',
       'Advanced scalp purification therapy designed to deeply cleanse follicles, regulate excess oil, remove buildup, and create a healthier scalp environment.',
-      '/images/Trico detox.jpeg', 'Trico detox scalp purification at Mayon Aesthetic Centre', '', true, 1, true
+      'https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/services/trico-detox.jpg', 'Trico detox scalp purification at Mayon Aesthetic Centre', '', true, 1, true
     ),
     (
       'folly-revive', 'Folly Revive™', c_hair, s_scalp,
       'Oxygenating scalp therapy that helps rebalance the scalp, soothe irritation, reduce oiliness, and support long-term scalp comfort.',
       'Oxygenating scalp therapy that helps rebalance the scalp, soothe irritation, reduce oiliness, and support long-term scalp comfort.',
-      '/images/Folly revive.jpeg', 'Folly revive oxygenating scalp therapy at Mayon Aesthetic Centre', '', true, 2, true
+      'https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/services/folly-revive.jpg', 'Folly revive oxygenating scalp therapy at Mayon Aesthetic Centre', '', true, 2, true
     ),
     (
       'derma-root-infusion', 'Derma Root Infusion™', c_hair, s_scalp,
       'A scalp nutrition therapy focused on improving follicular nourishment, strengthening weak roots, and enhancing the overall scalp ecosystem.',
       'A scalp nutrition therapy focused on improving follicular nourishment, strengthening weak roots, and enhancing the overall scalp ecosystem.',
-      '/images/Derma root infusion.jpeg', 'Derma root infusion scalp therapy at Mayon Aesthetic Centre', '', true, 3, true
+      'https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/services/derma-root.jpg', 'Derma root infusion scalp therapy at Mayon Aesthetic Centre', '', true, 3, true
     ),
     (
       'gfc-derma-root-protocol', 'GFC + Derma Root Protocol™', c_hair, s_scalp,
       'Bio-stimulated scalp restoration therapy combining advanced infusion techniques and growth factor activation to support healthier, stronger hair growth.',
       'Bio-stimulated scalp restoration therapy combining advanced infusion techniques and growth factor activation to support healthier, stronger hair growth.',
-      '/images/treatments/gfc-derma-root-protocol.jpg', 'GFC and derma root scalp protocol at Mayon Aesthetic Centre', 'Dermatologist-Led', true, 4, true
+      'https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/services/gfc-derma-root.jpg', 'GFC and derma root scalp protocol at Mayon Aesthetic Centre', 'Dermatologist-Led', true, 4, true
     ),
     (
       'gfc-elite', 'GFC Elite™', c_hair, s_scalp,
       'Doctor-performed growth factor therapy designed to stimulate follicles, improve scalp health, and support visible hair density improvement.',
       'Doctor-performed growth factor therapy designed to stimulate follicles, improve scalp health, and support visible hair density improvement.',
-      '/images/GFC Elite.jpeg', 'GFC elite growth factor scalp therapy at Mayon Aesthetic Centre', 'Dermatologist-Led', true, 5, true
+      'https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/services/gfc-elite.jpg', 'GFC elite growth factor scalp therapy at Mayon Aesthetic Centre', 'Dermatologist-Led', true, 5, true
     ),
     -- Foot
     (
       'heel-regenesis-protocol', 'Heel Regenesis Protocol™', c_foot, s_foot,
       'An intensive heel restoration treatment designed to soften thickened skin, repair cracks, and improve overall heel health.',
       'An intensive heel restoration treatment designed to soften thickened skin, repair cracks, and improve overall heel health.',
-      '/images/Heel regenesis protocol.mp4', 'Heel regenesis foot restoration at Mayon Aesthetic Centre', '', true, 1, true
+      'https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/services/heel-regenesis.jpg', 'Heel regenesis foot restoration at Mayon Aesthetic Centre', '', true, 1, true
     ),
     (
       'nail-matrix-restore-therapy', 'Nail Matrix Restore Therapy™', c_foot, s_foot,
       'A nail and cuticle care protocol focused on hygiene, nourishment, and maintaining healthy-looking nails.',
       'A nail and cuticle care protocol focused on hygiene, nourishment, and maintaining healthy-looking nails.',
-      '/images/Nail Matrix restore therapy.jpeg', 'Nail matrix restore foot therapy at Mayon Aesthetic Centre', '', true, 2, true
+      'https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/services/nail-matrix.jpg', 'Nail matrix restore foot therapy at Mayon Aesthetic Centre', '', true, 2, true
     ),
     (
       'sole-renewal-protocol', 'Sole Renewal Protocol™', c_foot, s_foot,
       'A complete foot maintenance therapy combining softening, exfoliation, hydration, and nail care for healthier, smoother feet.',
       'A complete foot maintenance therapy combining softening, exfoliation, hydration, and nail care for healthier, smoother feet.',
-      '/images/Sole renewal protocol.jpeg', 'Sole renewal foot care protocol at Mayon Aesthetic Centre', '', true, 3, true
+      'https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/services/sole-renewal.jpg', 'Sole renewal foot care protocol at Mayon Aesthetic Centre', '', true, 3, true
     ),
     -- Laser
     (
       'q-switch-laser', 'Q Switch Laser', c_laser, s_laser,
       'Advanced Q-Switch toning for clearer, more even skin texture and refined pigmentation control.',
       'Advanced Q-Switch toning for clearer, more even skin texture and refined pigmentation control.',
-      '/images/Q Switch Laser.jpg', 'Q switch laser skin treatment at Mayon Aesthetic Centre', '', false, 1, true
+      'https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/services/q-switch.jpg', 'Q switch laser skin treatment at Mayon Aesthetic Centre', '', false, 1, true
     ),
     (
       'pico-laser', 'Pico Laser', c_laser, s_laser,
       'Pico technology for stubborn pigmentation, melasma support, and overall skin brightening with minimal downtime.',
       'Pico technology for stubborn pigmentation, melasma support, and overall skin brightening with minimal downtime.',
-      '/images/Pico Laser.jpg', 'Pico laser pigmentation treatment at Mayon Aesthetic Centre', '', false, 2, true
+      'https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/services/pico-laser.jpg', 'Pico laser pigmentation treatment at Mayon Aesthetic Centre', '', false, 2, true
     ),
     (
       'tattoo-lightening', 'Tattoo Lightening', c_laser, s_laser,
       'Targeted laser sessions to gradually lighten unwanted tattoo pigment with a structured treatment plan.',
       'Targeted laser sessions to gradually lighten unwanted tattoo pigment with a structured treatment plan.',
-      '/images/Tattoo Lightening.jpg', 'Laser tattoo lightening at Mayon Aesthetic Centre', '', false, 3, true
+      'https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/services/tattoo-lightening.jpg', 'Laser tattoo lightening at Mayon Aesthetic Centre', '', false, 3, true
     ),
     (
       'face-upper-lip-laser', 'Face & Upper Lip', c_laser, s_laser,
       'Precise facial laser hair reduction tailored for sensitive areas with comfort-focused settings.',
       'Precise facial laser hair reduction tailored for sensitive areas with comfort-focused settings.',
-      '/images/treatments/face-upper-lip.jpg', 'Face and upper lip laser hair removal at Mayon Aesthetic Centre', '', false, 4, true
+      'https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/services/face-upper-lip.jpg', 'Face and upper lip laser hair removal at Mayon Aesthetic Centre', '', false, 4, true
     ),
     (
       'underarms-bikini-laser', 'Underarms & Bikini', c_laser, s_laser,
       'Hygienic, efficient laser hair reduction for underarms and intimate zones with dermatologist oversight.',
       'Hygienic, efficient laser hair reduction for underarms and intimate zones with dermatologist oversight.',
-      '/images/treatments/underarms-bikini.jpg', 'Underarm and bikini laser hair removal at Mayon Aesthetic Centre', '', false, 5, true
+      'https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/services/underarm-laser.jpg', 'Underarm and bikini laser hair removal at Mayon Aesthetic Centre', '', false, 5, true
     ),
     (
       'arms-legs-laser', 'Arms & Legs', c_laser, s_laser,
       'Full-area laser plans for smooth, long-lasting hair reduction on arms and legs.',
       'Full-area laser plans for smooth, long-lasting hair reduction on arms and legs.',
-      '/images/legs and arms laser.jpeg', 'Arms and legs laser hair removal at Mayon Aesthetic Centre', '', false, 6, true
+      'https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/services/arms-legs.jpg', 'Arms and legs laser hair removal at Mayon Aesthetic Centre', '', false, 6, true
     ),
     (
       'full-body-laser-plans', 'Full Body Plans', c_laser, s_laser,
       'Comprehensive full-body laser hair reduction packages designed for convenience and consistent results.',
       'Comprehensive full-body laser hair reduction packages designed for convenience and consistent results.',
-      '/images/Full Body Plans.jpg', 'Full body laser hair removal at Mayon Aesthetic Centre', '', false, 7, true
+      'https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/services/full-body-laser.jpg', 'Full body laser hair removal at Mayon Aesthetic Centre', '', false, 7, true
     )
   ON CONFLICT (slug) DO UPDATE SET
     name = EXCLUDED.name,
@@ -953,49 +953,49 @@ BEGIN
       'mayon-feather-brows', 'Mayon Feather Brows™', c_pmu_cos, s_cos_pmu,
       'Our signature trademarked technique, Mayon Feather Brows™, redefines natural brow artistry with hand-crafted hair strokes.',
       'Our signature trademarked technique, Mayon Feather Brows™, redefines natural brow artistry. Each hair stroke is hand-crafted to mimic the exact texture and direction of your real brows. Designed for those who want effortlessly flawless brows that look undetectably real. Trust the specialists — this is our most refined and exclusive offering.',
-      '/images/Combination Brows.jpg', 'Mayon Feather Brows permanent makeup at Mayon Aesthetic Centre',
+      'https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/services/feather-brows.jpg', 'Mayon Feather Brows permanent makeup at Mayon Aesthetic Centre',
       'Signature', true, true, 1, true
     ),
     (
       'ombre-brows', 'Ombré Brows', c_pmu_cos, s_cos_pmu,
       'Soft, powdered brow finish transitioning from light to deep for a perfectly dimensional, low-maintenance look.',
       'Ombré brows deliver a soft, powdered finish that transitions from light to deep for a perfectly dimensional look. Ideal for oily or combination skin types where hair strokes may not hold as well. Wake up every morning with brows that look freshly filled in — no pencil needed. A long-lasting, low-maintenance solution for bold yet beautiful brows.',
-      '/images/Ombré brows.jpeg', 'Ombré brow permanent makeup at Mayon Aesthetic Centre',
+      'https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/services/ombre-brows.jpg', 'Ombré brow permanent makeup at Mayon Aesthetic Centre',
       'Brows', false, false, 2, true
     ),
     (
       'combination-brows', 'Combination Brows', c_pmu_cos, s_cos_pmu,
       'Delicate hair strokes at the front blended with a soft powder finish throughout for structured, realistic brows.',
       'Combination brows blend the best of both worlds — delicate hair strokes at the front with a soft powder finish throughout. This technique creates incredible depth, definition, and a naturally full appearance. Perfect for anyone wanting structured yet realistic-looking brows that suit every occasion. The ultimate brow style for those who can''t choose between natural and glamorous.',
-      '/images/pmu-editorial.jpg', 'Combination brow permanent makeup at Mayon Aesthetic Centre',
+      'https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/services/combination-brows.jpg', 'Combination brow permanent makeup at Mayon Aesthetic Centre',
       'Brows', false, false, 3, true
     ),
     (
       'lip-blush', 'Lip Blush', c_pmu_cos, s_cos_pmu,
       'Enhances your natural lip shape with a wash of soft, custom colour for subtle definition and symmetry.',
       'Lip blush enhances your natural lip shape with a wash of soft, custom colour that flatters your skin tone. This technique adds subtle definition, symmetry, and the illusion of fuller lips. Say goodbye to constant lip liner touch-ups and hello to effortlessly pretty lips around the clock. A gentle, semi-permanent treatment that enhances — never overpowers — your natural beauty.',
-      '/images/Lip blush.jpeg', 'Lip blush permanent makeup at Mayon Aesthetic Centre',
+      'https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/services/lip-blush.jpg', 'Lip blush permanent makeup at Mayon Aesthetic Centre',
       'Lips', false, false, 4, true
     ),
     (
       'dark-lip-neutralization', 'Dark Lip Neutralization', c_pmu_cos, s_cos_pmu,
       'Corrects and balances deeper or uneven lip tones using carefully selected corrective pigments.',
       'Designed specifically for deeper or uneven lip tones, dark lip neutralization corrects and balances your natural lip colour. Using carefully selected corrective pigments, we create a smooth, even base that allows your true lip colour to shine. This transformative treatment gives you the confidence to wear any lip shade with ease. Finally, a solution that celebrates and enhances every skin tone beautifully.',
-      '/images/Lip neutrilasation.jpeg', 'Dark lip neutralization PMU at Mayon Aesthetic Centre',
+      'https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/services/dark-lip.jpg', 'Dark lip neutralization PMU at Mayon Aesthetic Centre',
       'Lips', false, false, 5, true
     ),
     (
       'eyeliner-pmu', 'Eyeliner', c_pmu_cos, s_cos_pmu,
       'Defines your eyes with precision and long-lasting colour tailored from subtle lash enhancement to classic liner.',
       'Our PMU eyeliner treatment defines your eyes with precision and long-lasting colour that never smudges or fades. Choose from a subtle lash enhancement to a more defined liner look — completely tailored to your eye shape. Wake up looking polished and put-together without reaching for a single makeup brush. A game-changing treatment for anyone who loves defined eyes every single day.',
-      '/images/Eyeliner.jpg', 'Permanent eyeliner PMU at Mayon Aesthetic Centre',
+      'https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/pmu-eyeliner-indian.jpg', 'Permanent eyeliner PMU at Mayon Aesthetic Centre',
       'Eyes', false, false, 6, true
     ),
     (
       'scalp-micropigmentation', 'Scalp Micropigmentation', c_pmu_cos, s_cos_pmu,
       'Non-surgical procedure replicating natural hair follicles to create the appearance of fuller scalp density.',
       'Scalp micropigmentation is a non-surgical solution that replicates the natural appearance of hair follicles on the scalp. Whether you''re experiencing thinning hair or full hair loss, SMP creates the look of a fuller, denser head of hair. Our precise pigment application is customised to match your natural hair colour and skin tone seamlessly. Regain your confidence with a treatment that delivers natural, lasting results.',
-      '/images/SCALP pingmentation.jpeg', 'Scalp micropigmentation at Mayon Aesthetic Centre',
+      'https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/pmu-smp-indian.jpg', 'Scalp micropigmentation at Mayon Aesthetic Centre',
       'Scalp', false, false, 7, true
     )
   ON CONFLICT (slug) DO UPDATE SET
@@ -1019,8 +1019,8 @@ BEGIN
       'An advanced corrective pigmentation procedure designed to help blend depigmented areas with surrounding natural skin tone.',
       'An advanced corrective pigmentation procedure designed to help blend depigmented areas with the surrounding natural skin tone for a more balanced and refined appearance.',
       'Using customized pigment matching techniques, this treatment helps reduce the visibility of vitiligo patches while maintaining natural-looking skin harmony.',
-      '/images/Vitiligo.jpeg', 'Vitiligo Camouflage Correction at Mayon Aesthetic Centre',
-      '["/images/Vitiligo.jpeg", "/images/Vitiligo Camouflage/V7AiPPjoRWeMo7U6QyLNx-klHSPwwAfPJXQBCv6Za9RFUM3DL-lBGwi-6G_oXV6eIAZCGPcNyXtBzXBe9gdkZlGD582rslsPPNiqSuQa23JOAs8V-cBDwNWfyS-eT94rDIKYb547EPIqKGynb9HGJqp2My1-w2kcf4uXXStF10aDMz8v_dlrZisdGq4XIwVB.jpg", "/images/Vitiligo Camouflage/V9iatiENEx16RYubx7WCzk8D8UcRgOGveFOVweXwy0zuFrVXpgKiGKlnCGfZt_4Yf2PYLyX1hxVLEvNuqlnY7eh6FOEbH_n6XsH5W9I6iYrQ0QJV6xW_mKwiC0QOUwV0t2JM8P2V5nH5oqH2Kb49pD34dnoiq_u80RrBmTDBvPXy8JXWh185j0PT3DXUYq.jpg"]'::jsonb,
+      'https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/services/vitiligo.jpg', 'Vitiligo Camouflage Correction at Mayon Aesthetic Centre',
+      '["https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/services/vitiligo.jpg"]'::jsonb,
       '["Skin tone blending correction", "Customized pigment matching", "Natural-looking camouflage results", "Improves appearance of depigmented areas", "Confidence-enhancing corrective solution"]'::jsonb,
       'Correction', true, 1, true
     ),
@@ -1029,8 +1029,8 @@ BEGIN
       'A corrective pigmentation treatment designed to reduce the visibility of scars by blending them with surrounding skin tone.',
       'A corrective pigmentation treatment designed to reduce the visibility of scars by blending them with the surrounding skin tone using customized pigments.',
       '',
-      '/images/Scar camouflage.jpeg', 'Scar Camouflage at Mayon Aesthetic Centre',
-      '["/images/Scar camouflage.jpeg", "/images/Scar Camouflage/pM4YeRNtUGOZtF0T0Pbaxgj4VY_s194N8p1VA021iGey9X3bPiWVNJ98Eo02XapcoPo8qaeLVIa5U0kb-ZCXfxTwEkZWl1Eq8mLH4TCeDr2uFE5bjni1JZvle1FeK6vbWZtY7FHBv3K5P4ZUQ1ElHpmCymsgNBlAOneq1sTBiThaGAgOLxlmuTR5ZWAt9kF.jpg"]'::jsonb,
+      'https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/services/scar-camouflage.jpg', 'Scar Camouflage at Mayon Aesthetic Centre',
+      '["https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/services/scar-camouflage.jpg"]'::jsonb,
       '["Scar tone blending correction", "Customized pigment matching", "Natural-looking camouflage finish"]'::jsonb,
       'Precision', false, 2, true
     ),
@@ -1039,9 +1039,9 @@ BEGIN
       'An advanced corrective procedure focused on minimizing the appearance of stretch marks through skin tone blending.',
       'An advanced corrective procedure focused on minimizing the appearance of stretch marks through skin tone blending techniques.',
       '',
-      '/images/Stretch Mark Camouflage/lirTPcm4ExJO1RwzGIpP1aZcPlOme9kJBj2H_dlBuceN69SPE9h-a4cb9Asd6PloRIxQkeX3mOzP2csQf6-qT9VXCGCWI1_AMGy7bvYcYLhujBK16gzt438pKfU6iBDIR5F60bIqTBh0vQ-CSPC1fiIyg1YAYP7lobDe_YABMd2QoUTedhMJz8bIfR1rzg.jpg',
+      'https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/services/stretch-mark.jpg',
       'Stretch Mark Camouflage at Mayon Aesthetic Centre',
-      '["/images/Stretch Mark Camouflage/lirTPcm4ExJO1RwzGIpP1aZcPlOme9kJBj2H_dlBuceN69SPE9h-a4cb9Asd6PloRIxQkeX3mOzP2csQf6-qT9VXCGCWI1_AMGy7bvYcYLhujBK16gzt438pKfU6iBDIR5F60bIqTBh0vQ-CSPC1fiIyg1YAYP7lobDe_YABMd2QoUTedhMJz8bIfR1rzg.jpg", "/images/Stretch Mark Camouflage/GKU6xuuYPhdwerO-4Xcrz8L3o-WmdR7ZO2nqd2SlfG0zy14SjEK5fBRwH1gS22Age-eKp6bPMApomAPws9jo-HO_ZjEwDljBg9dT1Tu98Tb7SNQ_Cjny53zR_QokzB20llS4eMrEvOmmpyAkDsNfzD1Z_Qac53fTK4AokP0ZsEszj9U-dTcTUIg5xy90Kd.jpg"]'::jsonb,
+      '["https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/services/stretch-mark.jpg"]'::jsonb,
       '["Stretch mark tone refinement", "Skin tone blending techniques", "Subtle, natural-looking results"]'::jsonb,
       'Refinement', false, 3, true
     ),
@@ -1050,9 +1050,9 @@ BEGIN
       'A restorative pigmentation procedure designed to recreate or enhance the natural appearance of the areola.',
       'A restorative pigmentation procedure designed to recreate or enhance the natural appearance of the areola with customized color and symmetry correction.',
       '',
-      '/images/Areola Restoration/YVQyy1OnTpeci6bag7a6tezF1RMh21GUu8tVaAmAVi0WdQuMuUrPC5USbuCC0PTyiFgvmYn1bqNBJOr2tx2setKT3qZKZ2sg67GQWaUS3IWWPAQn9Tn4aoDxTfEiVVA3eXOFIUcrRJq8nKIlCu9S17v6a18f3ws9r9iKUKOwercx9J6_TdxhWVi6u9cWANUm.jpg',
+      'https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/services/areola-consult.jpg',
       'Areola Restoration at Mayon Aesthetic Centre',
-      '["/images/Areola Restoration/YVQyy1OnTpeci6bag7a6tezF1RMh21GUu8tVaAmAVi0WdQuMuUrPC5USbuCC0PTyiFgvmYn1bqNBJOr2tx2setKT3qZKZ2sg67GQWaUS3IWWPAQn9Tn4aoDxTfEiVVA3eXOFIUcrRJq8nKIlCu9S17v6a18f3ws9r9iKUKOwercx9J6_TdxhWVi6u9cWANUm.jpg"]'::jsonb,
+      '["https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/services/areola-consult.jpg"]'::jsonb,
       '["Color & symmetry correction", "Customized restorative shading", "Natural areola appearance"]'::jsonb,
       'Artistry', false, 4, true
     ),
@@ -1061,9 +1061,9 @@ BEGIN
       'A specialized corrective pigmentation treatment designed to improve the visual appearance of healed burn marks.',
       'A specialized corrective pigmentation treatment designed to improve the visual appearance of healed burn marks through advanced skin tone restoration techniques.',
       '',
-      '/images/Post-Surgical Tattooing/Miwv9DblcDDqcuU6o9rtCGT0MLBz3yndCX0KquBlsnCtBY9j2VLL88iiLD_mVDVV6bY16zFjvR9oO6_XioSsqU14rrBDxKXBMsFhs41WhoTutGj_ziuB9y5mhEmm_bp73BF4HuC_X3w2gFh_8Ki40JaJx7ZrS1nxilKwJ3UWwhH_dwDPnN2b03emm5P2BDjT.jpg',
+      'https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/services/burn-mark.jpg',
       'Burn Mark Camouflage at Mayon Aesthetic Centre',
-      '["/images/Post-Surgical Tattooing/Miwv9DblcDDqcuU6o9rtCGT0MLBz3yndCX0KquBlsnCtBY9j2VLL88iiLD_mVDVV6bY16zFjvR9oO6_XioSsqU14rrBDxKXBMsFhs41WhoTutGj_ziuB9y5mhEmm_bp73BF4HuC_X3w2gFh_8Ki40JaJx7ZrS1nxilKwJ3UWwhH_dwDPnN2b03emm5P2BDjT.jpg"]'::jsonb,
+      '["https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/services/burn-mark.jpg"]'::jsonb,
       '["Healed burn mark camouflage", "Advanced tone restoration", "Precision pigment placement"]'::jsonb,
       'Restore', false, 5, true
     )
@@ -1166,7 +1166,7 @@ VALUES
     'PMU',
     'Microblading vs ombré vs powder — understand what suits your face, skin type, and lifestyle for natural healed results.',
     '<p>Choosing between Microblading, Ombré Brows, Powder Brows, and Combination Brows depends on your skin type, natural brow density, and desired finish. During your consultation at Mayon Aesthetic Centre, facial mapping and custom pigment selection ensure naturally refined healed results.</p>',
-    '/images/treatments/pmu.png',
+    'https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/pmu-brows-indian.jpg',
     'How to choose the right PMU brow style',
     1, true
   ),
@@ -1176,7 +1176,7 @@ VALUES
     'Laser',
     'Comfort, safety, and timelines — a clear guide to sessions, aftercare, and why device quality matters.',
     '<p>Dermatologist-supervised laser hair reduction uses precision platforms calibrated for comfort and safety across sensitive and full-body areas. Structured session intervals target active hair growth phases for smooth, long-lasting reduction with minimal downtime.</p>',
-    '/images/treatments/laser.png',
+    'https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/treatments-laser-indian.jpg',
     'Laser hair reduction: what to expect',
     2, true
   ),
@@ -1186,7 +1186,7 @@ VALUES
     'Skin',
     'Hydration, pigmentation, texture — learn which facial route works best based on your goal and skin behaviour.',
     '<p>While salon facials focus on surface relaxation, dermatologist-led medi-facials and Hydrafacial protocols target hydration, uneven tone, congestion, and cellular renewal using medical-grade serums and personalized clinical assessment.</p>',
-    '/images/Skin rejuvenation (2).jpeg',
+    'https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/treatments-skin-indian.jpg',
     'Glow protocols: facials vs medi-facials',
     3, true
   )

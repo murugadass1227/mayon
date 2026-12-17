@@ -68,7 +68,7 @@ export function TreatmentsOverviewSection({
                   <div className="card-luxury card-luxury-hover group flex h-full flex-col overflow-hidden lg:grid lg:grid-cols-12">
                     <div className="relative aspect-[16/9] max-h-[175px] w-full overflow-hidden sm:aspect-[16/10] sm:max-h-none lg:col-span-5 lg:aspect-auto lg:min-h-[300px]">
                       <Image
-                        src={item.image_url || "/images/Skin rejuvenation (2).jpeg"}
+                        src={item.image_url || "https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/treatments-skin-indian.jpg"}
                         alt={item.image_alt || item.title}
                         fill
                         sizes="(max-width: 1024px) 90vw, 320px"
