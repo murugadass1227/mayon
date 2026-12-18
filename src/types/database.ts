@@ -377,6 +377,23 @@ export type Database = {
   };
   public: {
     Tables: {
+      academy_3d_assets: TableDef<{
+        id:string; asset_type:string; storage_path:string; filename:string;
+        mime_type:string; file_size:number; alt_text:string; version:number;
+        created_at:string; updated_at:string;
+      }>;
+      academy_animation_settings: TableDef<{
+        id:string; state:string; experience_enabled:boolean; skip_story_enabled:boolean;
+        desktop_quality_preset:string; mobile_quality_preset:string;
+        desktop_scroll_duration:number; mobile_scroll_duration:number;
+        fallback_mode:string; ctas:Record<string,Json>; created_at:string; updated_at:string;
+      }>;
+      academy_story_scenes: TableDef<{
+        id:string; settings_id:string; scene_order:number; slug:string; title:string; description:string;
+        progress_start:number; progress_end:number; model_asset_id:string|null; poster_asset_id:string|null;
+        fallback_video_asset_id:string|null; configuration:Json; is_published:boolean;
+        created_at:string; updated_at:string;
+      }>;
       profiles: TableDef<ProfileRow>;
       site_settings: TableDef<SiteSettingsRow>;
       navigation_items: TableDef<NavigationItemRow>;
@@ -424,6 +441,10 @@ export type Database = {
           p_actor_id?: string | null;
         };
         Returns: AppointmentEnquiryRow;
+      };
+      save_academy_story: {
+        Args: { actor:string; payload:Json; publish:boolean };
+        Returns: string;
       };
       is_admin: {
         Args: Record<PropertyKey, never>;

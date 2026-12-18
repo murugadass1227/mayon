@@ -1,0 +1,14 @@
+{
+  "fallbackOrder": ["posters", "video", "static-noscript"],
+  "posters": {
+    "home": "/academy-3d/posters/home.webp",
+    "chennai": "/academy-3d/posters/chennai.webp",
+    "reception": "/academy-3d/posters/reception.webp",
+    "classroom": "/academy-3d/posters/classroom.webp",
+    "graduation": "/academy-3d/posters/graduation.webp"
+  },
+  "ctas": {
+    "primary": { "label": "Explore Our Programmes", "href": "#academy-programmes" },
+    "secondary": { "label": "Register Now", "href": "#academy-admissions" }
+  }
+}

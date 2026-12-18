@@ -1,0 +1,25 @@
+{
+  "models": {
+    "student": "/academy-3d/models/characters/student.glb",
+    "mentor": "/academy-3d/models/characters/mentor.glb",
+    "chennai": "/academy-3d/models/chennai/chennai.glb",
+    "classroom": "/academy-3d/models/classroom/classroom.glb",
+    "graduation": "/academy-3d/models/graduation/graduation.glb",
+    "home": "/academy-3d/models/home/home.glb",
+    "reception": "/academy-3d/models/reception/reception.glb"
+  },
+  "posters": {
+    "chennai": "/academy-3d/posters/chennai.webp",
+    "classroom": "/academy-3d/posters/classroom.webp",
+    "graduation": "/academy-3d/posters/graduation.webp",
+    "home": "/academy-3d/posters/home.webp",
+    "reception": "/academy-3d/posters/reception.webp"
+  },
+  "textures": {
+    "crest": "/academy-3d/textures/map-academy-crest.webp",
+    "classroomScreen": "/academy-3d/textures/classroom-screen.webp",
+    "browPracticeSheet": "/academy-3d/textures/brow-practice-sheet.webp",
+    "sketchbookPage": "/academy-3d/textures/sketchbook-page.webp",
+    "chennaiSignboard": "/academy-3d/textures/chennai-signboard.webp"
+  }
+}

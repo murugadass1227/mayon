@@ -2,6 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { AcademyCinematicExperience } from "@/components/academy/cinematic/AcademyCinematicExperience";
+import { defaults, type Story } from "@/lib/academy/story";
 import {
   FadeIn,
   RevealImage,
@@ -23,6 +25,7 @@ import type {
 } from "@/types/database";
 
 type Props = {
+  story?: Story;
   settings: SiteSettingsRow;
   sections: Record<string, SectionWithItems>;
   categories: TreatmentCategoryRow[];
@@ -42,6 +45,7 @@ const ACADEMY_NAV = [
 ];
 
 export function AcademyExperience({
+  story = defaults,
   settings,
   sections,
   categories,
@@ -79,11 +83,12 @@ export function AcademyExperience({
     )}`;
 
   return (
-    <div data-brand="academy" className="bg-[#FFFFFF] pt-[64px] text-[#101E33] sm:pt-[78px]">
+    <div data-brand="academy" className="academy-page bg-[#FFFFFF] pt-[64px] text-[#101E33] sm:pt-[78px]">
+      {story.enabled && <AcademyCinematicExperience story={story} />}
       {/* ===================================================================== */}
       {/* HERO                                                                  */}
       {/* ===================================================================== */}
-      <section className="relative overflow-hidden border-b border-[#D2DFEE] bg-gradient-to-br from-[#FFFFFF] via-[#EEF4FB]/80 to-[#FFFFFF] py-7 sm:py-16 lg:py-20">
+      <section id="academy-intro" tabIndex={-1} className="relative scroll-mt-[64px] overflow-hidden border-b border-[#D2DFEE] bg-gradient-to-br from-[#FFFFFF] via-[#EEF4FB]/80 to-[#FFFFFF] py-7 sm:scroll-mt-[78px] sm:py-16 lg:py-20">
         <div
           className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-[radial-gradient(circle,rgba(11,60,122,0.12),transparent_68%)]"
           aria-hidden
@@ -154,7 +159,7 @@ export function AcademyExperience({
                   src={hero?.image_url || "https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/hero-images/academy/academy-hero.jpg"}
                   alt={hero?.image_alt || "MAP Academy practical brow calibration training"}
                   fill
-                  priority
+                  priority={!story.enabled}
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   className="object-cover"
                 />
@@ -211,7 +216,7 @@ export function AcademyExperience({
       {/* ===================================================================== */}
       {/* 1. ABOUT MAP ACADEMY                                                  */}
       {/* ===================================================================== */}
-      <section id="academy-about" className="py-10 sm:py-16 lg:py-20">
+      <section id="academy-about" className="scroll-mt-[140px] py-10 sm:scroll-mt-[152px] sm:py-16 lg:py-20">
         <div className="container-luxury grid grid-cols-1 items-center gap-6 sm:gap-10 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <RevealImage className="relative aspect-[16/11] overflow-hidden rounded-2xl border border-[#D2DFEE] shadow-[0_16px_40px_rgba(6,38,82,0.12)] sm:aspect-[4/4.2] sm:rounded-3xl">
@@ -248,7 +253,7 @@ export function AcademyExperience({
       {fellowshipCat ? (
         <section
           id="academy-programmes"
-          className="border-y border-[#D2DFEE] bg-[#EEF4FB]/60 py-10 sm:py-16 lg:py-20"
+          className="scroll-mt-[140px] border-y border-[#D2DFEE] bg-[#EEF4FB]/60 py-10 sm:scroll-mt-[152px] sm:py-16 lg:py-20"
         >
           <div className="container-luxury">
             <FadeIn className="flex flex-col gap-3.5 sm:gap-4 lg:flex-row lg:items-end lg:justify-between">
@@ -353,7 +358,7 @@ export function AcademyExperience({
       {/* ===================================================================== */}
       {/* 3. MASTERCLASSES & 4. INDIVIDUAL WORKSHOPS                            */}
       {/* ===================================================================== */}
-      <section id="academy-masterclasses" className="py-16 sm:py-20">
+      <section id="academy-masterclasses" className="scroll-mt-[140px] py-16 sm:scroll-mt-[152px] sm:py-20">
         <div className="container-luxury grid grid-cols-1 gap-8 lg:grid-cols-12">
           {masterclassCat ? (
             <div className="rounded-3xl border border-[#D2DFEE] bg-[#F7FAFD] p-6 sm:p-8 lg:col-span-7">
@@ -394,7 +399,7 @@ export function AcademyExperience({
           {workshopCat ? (
             <div
               id="academy-workshops"
-              className="flex flex-col justify-between rounded-3xl border border-[#0B3C7A]/20 bg-[#062652] p-6 text-white sm:p-8 lg:col-span-5"
+              className="flex scroll-mt-[140px] flex-col justify-between rounded-3xl border border-[#0B3C7A]/20 bg-[#062652] p-6 text-white sm:scroll-mt-[152px] sm:p-8 lg:col-span-5"
             >
               <div>
                 <p className="font-body text-[11px] font-semibold uppercase tracking-[0.2em] text-[#93C5FD]">
@@ -441,7 +446,7 @@ export function AcademyExperience({
       {/* 5. INTERNATIONAL TRAINING OPPORTUNITIES                               */}
       {/* ===================================================================== */}
       {international ? (
-        <section id="academy-international" className="bg-[#0B3C7A] py-16 text-white sm:py-20">
+        <section id="academy-international" className="scroll-mt-[140px] bg-[#0B3C7A] py-16 text-white sm:scroll-mt-[152px] sm:py-20">
           <div className="container-luxury grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
             <div className="lg:col-span-7">
               <FadeIn>
@@ -499,7 +504,7 @@ export function AcademyExperience({
       {/* 6. STUDENT ACHIEVEMENTS & SUCCESS STORIES                             */}
       {/* ===================================================================== */}
       {stories ? (
-        <section id="academy-stories" className="py-16 sm:py-20">
+        <section id="academy-stories" className="scroll-mt-[140px] py-16 sm:scroll-mt-[152px] sm:py-20">
           <div className="container-luxury grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
             <div className="lg:col-span-5">
               <RevealImage className="relative aspect-[4/3.5] overflow-hidden rounded-3xl border border-[#D2DFEE] shadow-[0_20px_50px_rgba(6,38,82,0.12)]">
@@ -620,7 +625,7 @@ export function AcademyExperience({
       {/* ===================================================================== */}
       {/* 8 & 9. ADMISSIONS, BROCHURE & CONTACT MAP ACADEMY                     */}
       {/* ===================================================================== */}
-      <section id="academy-admissions" className="py-16 sm:py-20">
+      <section id="academy-admissions" className="scroll-mt-[140px] py-16 sm:scroll-mt-[152px] sm:py-20">
         <div className="container-luxury grid grid-cols-1 gap-10 lg:grid-cols-12">
           <div className="space-y-6 lg:col-span-5">
             <div>

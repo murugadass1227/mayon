@@ -62,6 +62,7 @@ function buildSidebarNav(brand: BrandKey): NavEntry[] {
         children: [
           { label: "Header & Branding", href: "/admin/content/header" },
           { label: "MAP Academy Page", href: "/admin/content/map-academy" },
+          { label: "Student Journey", href: "/admin/map-academy/story" },
           { label: "Footer & Contacts", href: "/admin/content/footer" },
         ],
       },
@@ -145,6 +146,7 @@ function getBreadcrumbs(pathname: string): { label: string; href?: string }[] {
     "privacy-policy": "Privacy Policy",
     "mayon-elara": "Mayon Elara Page",
     "map-academy": "MAP Academy Page",
+    story: "Student Journey",
     services: "Services & Programmes",
     pmu: "PMU Management",
     videos: "Inside Mayon Videos",
@@ -163,7 +165,7 @@ function getBreadcrumbs(pathname: string): { label: string; href?: string }[] {
     acc += `/${seg}`;
     crumbs.push({
       label: map[seg] ?? seg,
-      href: i < parts.length - 1 ? `/admin${acc}` : undefined,
+      href: acc === "/map-academy" ? "/admin/content/map-academy" : i < parts.length - 1 ? `/admin${acc}` : undefined,
     });
   }
   return crumbs;

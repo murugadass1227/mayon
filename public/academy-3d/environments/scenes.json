@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "brand": "MAP Academy",
+  "location": "Chennai, India",
+  "chapters": [
+    {
+      "slug": "home",
+      "chapter": 1,
+      "title": "The Dream",
+      "range": [0.0, 0.2],
+      "model": "/academy-3d/models/home/home.glb",
+      "poster": "/academy-3d/posters/home.webp",
+      "assetTier": "blender-stylized-v1"
+    },
+    {
+      "slug": "chennai",
+      "chapter": 2,
+      "title": "The Journey",
+      "range": [0.2, 0.4],
+      "model": "/academy-3d/models/chennai/chennai.glb",
+      "poster": "/academy-3d/posters/chennai.webp",
+      "assetTier": "blender-stylized-v1"
+    },
+    {
+      "slug": "reception",
+      "chapter": 3,
+      "title": "Enter MAP Academy",
+      "range": [0.4, 0.6],
+      "model": "/academy-3d/models/reception/reception.glb",
+      "poster": "/academy-3d/posters/reception.webp",
+      "assetTier": "blender-stylized-v1"
+    },
+    {
+      "slug": "classroom",
+      "chapter": 4,
+      "title": "Learn and Master",
+      "range": [0.6, 0.8],
+      "model": "/academy-3d/models/classroom/classroom.glb",
+      "poster": "/academy-3d/posters/classroom.webp",
+      "assetTier": "blender-stylized-v1"
+    },
+    {
+      "slug": "graduation",
+      "chapter": 5,
+      "title": "Learn. Master. Transform.",
+      "range": [0.8, 1.0],
+      "model": "/academy-3d/models/graduation/graduation.glb",
+      "poster": "/academy-3d/posters/graduation.webp",
+      "assetTier": "blender-stylized-v1"
+    }
+  ]
+}
