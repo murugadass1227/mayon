@@ -18,14 +18,23 @@ export async function updateSessionAndGuardAdmin(request: NextRequest) {
   const isAdminRoute =
     (normalizedPath === "/admin" || normalizedPath.startsWith("/admin/")) && !isLegacyAdminLogin;
   const isAdminLoginRoute = normalizedPath === "/adminlogin" || isLegacyAdminLogin;
+  const storyPreview = request.nextUrl.searchParams.get("storyPreview");
+  const isStoryPreview =
+    normalizedPath === "/map-academy" && request.nextUrl.searchParams.has("storyPreview");
+  const isAcademyPreviewRoute = normalizedPath === "/map-academy/preview";
+  const requiresAdminGuard = isAdminRoute || isStoryPreview || isAcademyPreviewRoute;
 
-  if (isAdminRoute || isAdminLoginRoute) {
+  if (normalizedPath === "/map-academy" && !isStoryPreview) {
+    return response;
+  }
+
+  if (requiresAdminGuard || isAdminLoginRoute) {
     response.headers.set("X-Robots-Tag", "noindex, nofollow, noarchive");
   }
 
   const { url, anonKey, configured } = getSupabasePublicConfig();
   if (!configured) {
-    if (isAdminRoute) {
+    if (requiresAdminGuard) {
       return NextResponse.redirect(new URL("/adminlogin?error=config", request.url));
     }
     if (isLegacyAdminLogin) {
@@ -46,7 +55,7 @@ export async function updateSessionAndGuardAdmin(request: NextRequest) {
             headers: request.headers,
           },
         });
-        if (isAdminRoute || isAdminLoginRoute) {
+        if (requiresAdminGuard || isAdminLoginRoute) {
           response.headers.set("X-Robots-Tag", "noindex, nofollow, noarchive");
         }
         cookiesToSet.forEach(({ name, value, options }) =>
@@ -79,7 +88,7 @@ export async function updateSessionAndGuardAdmin(request: NextRequest) {
     return NextResponse.redirect(new URL("/adminlogin", request.url));
   }
 
-  if (isAdminRoute) {
+  if (requiresAdminGuard) {
     if (!user) {
       const nextTarget = sanitizeRedirectPath(`${pathname}${search}`, "/admin");
       const loginUrl = new URL("/adminlogin", request.url);
@@ -107,6 +116,21 @@ export async function updateSessionAndGuardAdmin(request: NextRequest) {
 
     if (isLegacyAdminDashboard) {
       return NextResponse.redirect(new URL("/admin", request.url));
+    }
+
+    if (isStoryPreview) {
+      const previewUrl = request.nextUrl.clone();
+      previewUrl.pathname = "/map-academy/preview";
+      previewUrl.search = "";
+      if (storyPreview !== null) {
+        previewUrl.searchParams.set("revision", storyPreview);
+      }
+      const rewrite = NextResponse.rewrite(previewUrl, {
+        request: { headers: request.headers },
+      });
+      rewrite.headers.set("X-Robots-Tag", "noindex, nofollow, noarchive");
+      response.cookies.getAll().forEach((cookie) => rewrite.cookies.set(cookie));
+      return rewrite;
     }
   }
 

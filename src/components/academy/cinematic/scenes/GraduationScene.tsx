@@ -12,8 +12,8 @@ export function GraduationScene({ scene }: { scene: Chapter }) {
       <primitive object={room} />
       {sign && (
         <AcademyCrestMedallion
-          radius={0.39}
-          position={[sign.position.x, Math.max(2.26, sign.position.y), sign.position.z]}
+          radius={0.33}
+          position={[sign.position.x, sign.position.y, sign.position.z]}
         />
       )}
       {/* Subtle crest on stage podium */}

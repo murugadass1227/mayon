@@ -95,10 +95,10 @@ function flowerStall(p, x, z) {
       0.072
     )
   }
-  for (let i = -4; i <= 4; i++) {
+  for (let i = -5; i <= 5; i++) {
     const c = i % 2 ? '#f7f0df' : i % 4 === 0 ? '#f49c1a' : '#ffcb2e'
-    for (let j = 0; j < 6; j++) {
-      egg(g, c, i * 0.13, 1.94 - j * 0.075, 0.35, 0.036, 0.04, 0.036)
+    for (let j = 0; j < 9; j++) {
+      egg(g, c, i * 0.105, 1.95 - j * 0.048, 0.35, 0.022, 0.025, 0.022)
     }
   }
 }
@@ -188,11 +188,11 @@ export function chennai(p) {
   flowerStall(p, 1.68, -0.95)
 
   // MAP Academy directional avenue signpost on visible right side
-  cyl(p, ink, 3.15, 0.92, -0.95, 0.036, 1.84)
-  cyl(p, gold, 3.15, 0.05, -0.95, 0.09, 0.1)
-  box(p, ink, 3.15, 1.84, -0.95, 1.06, 0.54, 0.065)
-  box(p, gold, 3.15, 1.84, -0.95, 1.08, 0.56, 0.045)
-  group(p, 'Direction', 3.15, 1.84, -0.912)
+  cyl(p, ink, 2.55, 0.92, -0.95, 0.036, 1.84)
+  cyl(p, gold, 2.55, 0.05, -0.95, 0.09, 0.1)
+  box(p, ink, 2.55, 1.84, -0.95, 1.06, 0.54, 0.065)
+  box(p, gold, 2.55, 1.84, -0.95, 1.08, 0.56, 0.045)
+  group(p, 'Direction', 2.55, 1.84, -0.912)
   plant(p, -3.6, 0, 1.29, 0.98)
 }
 
@@ -262,8 +262,10 @@ export function classroom(p) {
 
 export function graduation(p) {
   room(p)
-  // Sign mounted high above stage so it never overlaps the graduate's head
-  panels(p, -1.87, 2.28)
+  // Position crest cleanly centered between mentor and graduate inside the stage arch
+  panels(p, -1.87, 1.84)
+  const sign = p.getObjectByName('Sign')
+  if (sign) sign.position.x = -0.36
   cyl(p, ink, 0, -0.035, 0, 1.72, 0.072)
   ring(p, gold, 0, 0.002, 0, 1.7, 0.012).rotation.x = pi / 2
   // Sleek academy presentation podium on stage left

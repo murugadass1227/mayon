@@ -83,6 +83,14 @@ export function AcademyCinematicExperience({ story }: { story: Story }) {
                 video={mode === "posters" && story.fallback === "video" && active}
               />
             )}
+            <noscript>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                className={styles.poster}
+                alt=""
+                src={story.scenes[0] ? `/academy-3d/fallback/${story.scenes[0].slug}.webp` : "/academy-3d/fallback/home.webp"}
+              />
+            </noscript>
             {live && (
               <SceneTransition visible={visible}>
                 <SceneBoundary failed={fallbackToPosters}>

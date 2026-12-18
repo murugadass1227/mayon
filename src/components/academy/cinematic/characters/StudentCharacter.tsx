@@ -132,13 +132,13 @@ export function StudentCharacter({ time, slug }: { slug: Slug; time: RefObject<n
 
           {["chennai", "reception"].includes(slug) && (
             <group ref={bag}>
-              {/* Saddle-leather shoulder tote matching editorial posters */}
-              <mesh position={[-0.175, 0.94, -0.02]} rotation={[0.1, 0, 0.08]} castShadow>
-                <boxGeometry args={[0.085, 0.26, 0.22]} />
+              {/* Saddle-leather shoulder tote matching editorial aesthetic */}
+              <mesh position={[-0.145, 0.9, 0.01]} rotation={[0.08, 0, 0.06]} castShadow>
+                <boxGeometry args={[0.075, 0.24, 0.21]} />
                 <meshStandardMaterial color="#703d29" roughness={0.68} />
               </mesh>
-              <mesh position={[-0.155, 1.16, -0.01]} rotation={[0, 0, 0.14]} castShadow>
-                <cylinderGeometry args={[0.012, 0.012, 0.36, 8]} />
+              <mesh position={[-0.13, 1.13, 0.01]} rotation={[0, 0, 0.14]} castShadow>
+                <cylinderGeometry args={[0.011, 0.011, 0.34, 8]} />
                 <meshStandardMaterial color="#582e1e" roughness={0.7} />
               </mesh>
             </group>

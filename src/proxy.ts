@@ -11,5 +11,7 @@ export const config = {
     "/admin/:path*",
     "/adminlogin",
     "/api/admin/:path*",
+    "/map-academy",
+    "/map-academy/preview",
   ],
 };
