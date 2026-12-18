@@ -21,6 +21,7 @@ export function AcademyCinematicExperience({ story }: { story: Story }) {
   const { mode, low, fallbackToPosters, degradeQuality } = useAdaptiveQuality(story);
   const live = mode === "webgl";
   const reduced = mode === "static";
+  const showFallback = mode === "posters" || mode === "static";
 
   const { index, timeRef, animating } = useScrollController(
     rootRef,
@@ -75,7 +76,7 @@ export function AcademyCinematicExperience({ story }: { story: Story }) {
       >
         <div ref={screenRef} className={styles.screen}>
           <div className={styles.media} aria-hidden>
-            {!visible && (
+            {showFallback && (
               <FallbackExperience
                 key={scene.slug}
                 scene={scene}

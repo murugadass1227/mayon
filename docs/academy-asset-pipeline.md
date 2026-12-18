@@ -18,7 +18,7 @@
 
 ### Web Runtime Assets (`public/academy-3d/`)
 - `models/`: Meshopt-compressed GLB files (`student.glb`, `mentor.glb`, `home.glb`, `chennai.glb`, `reception.glb`, `classroom.glb`, `graduation.glb`).
-- `posters/`: Preserved editorial WebP stills (`home.webp`, `chennai.webp`, `reception.webp`, `classroom.webp`, `graduation.webp`).
+- `fallback/`: 3D-rendered WebP fallback stills (`home.webp`, `chennai.webp`, `reception.webp`, `classroom.webp`, `graduation.webp`) + `story-fallback.json`.
 - `textures/`: Lightweight WebP signage and educational prop textures (`map-academy-crest.webp`, `classroom-screen.webp`, `brow-practice-sheet.webp`, `sketchbook-page.webp`, `chennai-signboard.webp`).
 - `environments/` & `fallback/`: Scene & fallback metadata manifests.
 - `manifest.json`: Central asset registry consumed by R3F loaders, preloading, and upload tests.
@@ -26,7 +26,7 @@
 ## Rebuilding Assets Locally
 
 ```powershell
-# 1. Regenerate 3D signage & prop textures (does not overwrite public/academy-3d/posters/)
+# 1. Regenerate 3D signage & prop textures
 node assets-source/blender/scripts/textures.mjs
 
 # 2. Prepare staging GLBs and 12 skeletal animation clips

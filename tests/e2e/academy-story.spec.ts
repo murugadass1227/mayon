@@ -237,8 +237,8 @@ test.describe("WebGL rendering", () => {
       await expect(story).toHaveAttribute("data-chapter", chapters[index]!);
       await expect(story).toHaveAttribute("data-rendered", "true", { timeout: 12000 });
       await expect(canvas).toHaveAttribute("data-first-canvas", "yes");
-      // Posters are unmounted once live WebGL renders so they never interrupt scrolling.
-      await expect(story.locator("img.poster, img[src*='/posters/']")).toHaveCount(0);
+      // Fallback images are unmounted once live WebGL renders so they never interrupt scrolling.
+      await expect(story.locator("img.poster, img[src*='/fallback/'], img[src*='/posters/']")).toHaveCount(0);
     }
 
     await canvas.evaluate((el) => {

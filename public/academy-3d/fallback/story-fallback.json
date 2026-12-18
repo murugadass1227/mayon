@@ -1,11 +1,11 @@
 {
-  "fallbackOrder": ["posters", "video", "static-noscript"],
+  "fallbackOrder": ["fallback-images", "video", "static-noscript"],
   "posters": {
-    "home": "/academy-3d/posters/home.webp",
-    "chennai": "/academy-3d/posters/chennai.webp",
-    "reception": "/academy-3d/posters/reception.webp",
-    "classroom": "/academy-3d/posters/classroom.webp",
-    "graduation": "/academy-3d/posters/graduation.webp"
+    "home": "/academy-3d/fallback/home.webp",
+    "chennai": "/academy-3d/fallback/chennai.webp",
+    "reception": "/academy-3d/fallback/reception.webp",
+    "classroom": "/academy-3d/fallback/classroom.webp",
+    "graduation": "/academy-3d/fallback/graduation.webp"
   },
   "ctas": {
     "primary": { "label": "Explore Our Programmes", "href": "#academy-programmes" },

@@ -9,7 +9,7 @@
       "title": "The Dream",
       "range": [0.0, 0.2],
       "model": "/academy-3d/models/home/home.glb",
-      "poster": "/academy-3d/posters/home.webp",
+      "poster": "/academy-3d/fallback/home.webp",
       "assetTier": "blender-stylized-v1"
     },
     {
@@ -18,7 +18,7 @@
       "title": "The Journey",
       "range": [0.2, 0.4],
       "model": "/academy-3d/models/chennai/chennai.glb",
-      "poster": "/academy-3d/posters/chennai.webp",
+      "poster": "/academy-3d/fallback/chennai.webp",
       "assetTier": "blender-stylized-v1"
     },
     {
@@ -27,7 +27,7 @@
       "title": "Enter MAP Academy",
       "range": [0.4, 0.6],
       "model": "/academy-3d/models/reception/reception.glb",
-      "poster": "/academy-3d/posters/reception.webp",
+      "poster": "/academy-3d/fallback/reception.webp",
       "assetTier": "blender-stylized-v1"
     },
     {
@@ -36,7 +36,7 @@
       "title": "Learn and Master",
       "range": [0.6, 0.8],
       "model": "/academy-3d/models/classroom/classroom.glb",
-      "poster": "/academy-3d/posters/classroom.webp",
+      "poster": "/academy-3d/fallback/classroom.webp",
       "assetTier": "blender-stylized-v1"
     },
     {
@@ -45,7 +45,7 @@
       "title": "Learn. Master. Transform.",
       "range": [0.8, 1.0],
       "model": "/academy-3d/models/graduation/graduation.glb",
-      "poster": "/academy-3d/posters/graduation.webp",
+      "poster": "/academy-3d/fallback/graduation.webp",
       "assetTier": "blender-stylized-v1"
     }
   ]

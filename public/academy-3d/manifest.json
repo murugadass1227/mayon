@@ -9,11 +9,11 @@
     "reception": "/academy-3d/models/reception/reception.glb"
   },
   "posters": {
-    "chennai": "/academy-3d/posters/chennai.webp",
-    "classroom": "/academy-3d/posters/classroom.webp",
-    "graduation": "/academy-3d/posters/graduation.webp",
-    "home": "/academy-3d/posters/home.webp",
-    "reception": "/academy-3d/posters/reception.webp"
+    "chennai": "/academy-3d/fallback/chennai.webp",
+    "classroom": "/academy-3d/fallback/classroom.webp",
+    "graduation": "/academy-3d/fallback/graduation.webp",
+    "home": "/academy-3d/fallback/home.webp",
+    "reception": "/academy-3d/fallback/reception.webp"
   },
   "textures": {
     "crest": "/academy-3d/textures/map-academy-crest.webp",
