@@ -15,7 +15,7 @@ export function BrandSquareCrest({
   logoUrl?: string;
   alt?: string;
   shape?: "square" | "circle";
-  size?: "xs" | "sm" | "md";
+  size?: "xs" | "sm" | "md" | "lg";
   className?: string;
 }) {
   const ws = BRAND_WORKSPACES[brandKey];
@@ -27,11 +27,13 @@ export function BrandSquareCrest({
 
   const boxSize =
     size === "xs"
-      ? "h-7 w-7"
-      : size === "md"
-        ? "h-11 w-11"
-        : "h-9 w-9";
-  const maskWidth = size === "xs" ? "w-5" : size === "md" ? "w-8" : "w-7";
+      ? "h-8 w-8"
+      : size === "lg"
+        ? "h-14 w-14"
+        : size === "md"
+          ? "h-12 w-12"
+          : "h-10 w-10";
+  const maskWidth = size === "xs" ? "w-6" : size === "lg" ? "w-11" : size === "md" ? "w-9" : "w-8";
   const radiusClass = shape === "circle" ? "rounded-full" : "rounded-xl";
 
   return (
@@ -54,8 +56,8 @@ export function BrandSquareCrest({
           src={resolvedUrl}
           alt={label}
           fill
-          sizes="48px"
-          className={brandKey === "academy" ? "scale-[1.52] object-cover" : "object-contain p-0.5"}
+          sizes="64px"
+          className={brandKey === "academy" ? "scale-[1.55] object-cover" : "object-contain p-0.5"}
         />
       )}
     </span>
@@ -95,26 +97,28 @@ export function MayonLogo({
 
   if (isElara || isAcademy) {
     return (
-      <div className={cn("flex items-center gap-2.5 shrink-0", className)}>
+      <div className={cn("flex shrink-0 items-center gap-2.5 sm:gap-3", className)}>
         <div
           className={cn(
-            "relative h-10 w-10 sm:h-11 sm:w-11 shrink-0 overflow-hidden bg-white shadow-xs",
-            isAcademy ? "rounded-full ring-1 ring-[#0B3C7A]/20" : "rounded-lg ring-1 ring-[#C59B38]/40"
+            "relative h-11 w-11 shrink-0 overflow-hidden bg-white shadow-xs sm:h-[52px] sm:w-[52px]",
+            isAcademy
+              ? "rounded-full ring-2 ring-[#0B3C7A]/25"
+              : "rounded-xl ring-2 ring-[#C59B38]/45"
           )}
         >
           <Image
             src={logoUrl}
             alt={alt}
             fill
-            sizes="48px"
-            className={cn("object-cover", isAcademy ? "scale-[1.6]" : "object-contain p-0.5")}
+            sizes="56px"
+            className={cn("object-cover", isAcademy ? "scale-[1.62]" : "object-contain p-0.5")}
             priority
           />
         </div>
-        <div className="min-w-0 leading-tight">
+        <div className="shrink-0 leading-tight">
           <p
             className={cn(
-              "truncate font-logo text-[15px] font-bold tracking-[0.06em] sm:text-[17px]",
+              "whitespace-nowrap font-logo text-[16px] font-bold tracking-[0.05em] sm:text-[19px]",
               tone === "ivory"
                 ? "text-white"
                 : isAcademy
@@ -126,12 +130,12 @@ export function MayonLogo({
           </p>
           <p
             className={cn(
-              "truncate font-body text-[9px] font-semibold uppercase tracking-[0.18em]",
+              "whitespace-nowrap font-body text-[9.5px] font-semibold uppercase tracking-[0.16em] sm:text-[10px]",
               tone === "ivory"
-                ? "text-white/75"
+                ? "text-white/80"
                 : isAcademy
                   ? "text-[#2563A8]"
-                  : "text-[#C59B38]"
+                  : "text-[#9A7422]"
             )}
           >
             {isElara ? "Nails · Brows · Lashes" : "MasterStroke PMU"}
@@ -147,7 +151,7 @@ export function MayonLogo({
         src={logoUrl}
         alt={alt}
         fill
-        sizes="220px"
+        sizes="260px"
         className="object-contain"
         priority={tone === "forest"}
       />

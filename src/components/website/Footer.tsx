@@ -109,7 +109,7 @@ export function Footer({
                 logoUrl={activeSettings.logo_url}
                 alt={activeSettings.logo_alt || activeSettings.clinic_name}
                 tone="ivory"
-                className={activeBrand === "mayon" ? "w-[178px] sm:w-[205px]" : ""}
+                className={activeBrand === "mayon" ? "w-[216px] sm:w-[252px]" : ""}
               />
             </Link>
             <p className="mt-4 max-w-sm font-body text-[13.5px] leading-[1.75] text-white/85">

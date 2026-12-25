@@ -50,7 +50,7 @@ export type ConciergeTheme = {
 
 export const CHAT_BRAND_THEMES: Record<BrandKey, ConciergeTheme> = {
   mayon: {
-    headerTitle: "Mayon Clinic Concierge",
+    headerTitle: "Mayon Aesthetic Centre Concierge",
     onlineSubtitle: "Online • Skin, Hair, Laser & PMU Desk",
     welcomeLine1: "Welcome to **Mayon Aesthetic Centre.**",
     welcomeLine2: "How can we assist you today? Choose a topic or ask a question below.",

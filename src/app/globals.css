@@ -345,6 +345,78 @@
   transform: scaleX(1);
 }
 
+/* Brand theme scopes across Mayon Aesthetic Centre (green), Mayon Elara (purple), MAP Academy (blue) */
+.theme-mayon {
+  --brand-primary: #234638;
+  --brand-deep: #18382D;
+  --brand-surface: #E1E8DF;
+  --brand-accent: #C2A36B;
+}
+
+.theme-elara {
+  --color-forest: #3A0642;
+  --color-deep-green: #240329;
+  --color-sage: #F4EDF6;
+  --color-sage-text: #5B4F5E;
+  --color-ivory: #FCFBF8;
+  --color-cream: #FCFBF8;
+  --color-gold: #C59B38;
+  --color-gold-deep: #9A7422;
+  --color-border: #E6DCE8;
+  --brand-primary: #3A0642;
+  --brand-deep: #240329;
+  --brand-surface: #F4EDF6;
+  --brand-accent: #C59B38;
+}
+
+.theme-academy {
+  --color-forest: #0B3C7A;
+  --color-deep-green: #062652;
+  --color-sage: #EDF3FA;
+  --color-sage-text: #3B4C66;
+  --color-ivory: #FFFFFF;
+  --color-cream: #F7FAFD;
+  --color-gold: #2563A8;
+  --color-gold-deep: #0B3C7A;
+  --color-border: #D2DFEE;
+  --brand-primary: #0B3C7A;
+  --brand-deep: #062652;
+  --brand-surface: #EDF3FA;
+  --brand-accent: #2563A8;
+}
+
+.theme-elara .btn-luxury-primary {
+  box-shadow: 0 12px 28px rgba(58, 6, 66, 0.24);
+}
+
+.theme-elara .btn-luxury-primary:hover {
+  box-shadow: 0 16px 34px rgba(36, 3, 41, 0.3);
+}
+
+.theme-academy .btn-luxury-primary {
+  box-shadow: 0 12px 28px rgba(11, 60, 122, 0.24);
+}
+
+.theme-academy .btn-luxury-primary:hover {
+  box-shadow: 0 16px 34px rgba(6, 38, 82, 0.3);
+}
+
+.theme-elara .input-luxury:focus-visible {
+  box-shadow: 0 0 0 3px rgba(58, 6, 66, 0.14);
+}
+
+.theme-academy .input-luxury:focus-visible {
+  box-shadow: 0 0 0 3px rgba(11, 60, 122, 0.14);
+}
+
+.theme-elara .gold-dot {
+  box-shadow: 0 0 0 3px rgba(197, 155, 56, 0.18);
+}
+
+.theme-academy .gold-dot {
+  box-shadow: 0 0 0 3px rgba(37, 99, 168, 0.16);
+}
+
 .logo-mask-forest {
   aspect-ratio: 6249 / 4545;
   background-color: var(--color-forest);

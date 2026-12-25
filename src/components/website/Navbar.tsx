@@ -11,6 +11,45 @@ import { getBrandFromPathname } from "@/config/brands";
 import type { BrandKey, NavigationItemRow, SiteSettingsRow } from "@/types/database";
 import { cn } from "@/lib/utils/cn";
 
+type BrandBox = {
+  brandKey: BrandKey;
+  label: string;
+  href: string;
+  baseClass: string;
+  activeRingClass: string;
+  dotClass: string;
+};
+
+const BRAND_SWITCH_BOXES: BrandBox[] = [
+  {
+    brandKey: "mayon",
+    label: "Mayon Aesthetic Centre",
+    href: "/",
+    baseClass:
+      "border-[#234638] bg-[#234638] text-[#F8F5EF] hover:bg-[#18382D] shadow-[0_6px_16px_rgba(24,56,45,0.22)]",
+    activeRingClass: "ring-2 ring-[#C2A36B] ring-offset-2 ring-offset-[#F8F5EF]",
+    dotClass: "bg-[#C2A36B]",
+  },
+  {
+    brandKey: "elara",
+    label: "Mayon Elara",
+    href: "/mayon-elara",
+    baseClass:
+      "border-[#3A0642] bg-[#3A0642] text-[#FCFBF8] hover:bg-[#240329] shadow-[0_6px_16px_rgba(58,6,66,0.24)]",
+    activeRingClass: "ring-2 ring-[#C59B38] ring-offset-2 ring-offset-[#FCFBF8]",
+    dotClass: "bg-[#C59B38]",
+  },
+  {
+    brandKey: "academy",
+    label: "MAP Academy",
+    href: "/map-academy",
+    baseClass:
+      "border-[#0B3C7A] bg-[#0B3C7A] text-white hover:bg-[#062652] shadow-[0_6px_16px_rgba(11,60,122,0.24)]",
+    activeRingClass: "ring-2 ring-[#93C5FD] ring-offset-2 ring-offset-white",
+    dotClass: "bg-[#93C5FD]",
+  },
+];
+
 export function Navbar({
   settings,
   settingsByBrand,
@@ -66,41 +105,33 @@ export function Navbar({
     };
   }, [menuOpen, closeMenu]);
 
-  const effectiveBrandButtons: NavigationItemRow[] =
-    brandItems.length > 0
-      ? brandItems
-      : [
-          {
-            id: "fallback-elara",
-            brand_key: "elara",
-            placement: "header_brand",
-            label: "MAYON ELARA",
-            href: "/mayon-elara",
-            open_in_new_tab: false,
-            display_order: 1,
-            is_published: true,
-            created_at: "",
-            updated_at: "",
-          },
-          {
-            id: "fallback-academy",
-            brand_key: "academy",
-            placement: "header_brand",
-            label: "MAP ACADEMY",
-            href: "/map-academy",
-            open_in_new_tab: false,
-            display_order: 2,
-            is_published: true,
-            created_at: "",
-            updated_at: "",
-          },
-        ];
+  // Filter out "Home" because Mayon Aesthetic Centre is now a dedicated always-dark green box
+  const filteredNavItems = navItems.filter((item) => {
+    const lower = item.label.trim().toLowerCase();
+    return item.href !== "/" && lower !== "home";
+  });
+
+  // Allow CMS overrides for brand button labels while preserving all 3 separate always-dark boxes
+  const cmsElaraLabel = brandItems.find(
+    (b) => b.brand_key === "elara" || b.href === "/mayon-elara"
+  )?.label;
+  const cmsAcademyLabel = brandItems.find(
+    (b) => b.brand_key === "academy" || b.href === "/map-academy"
+  )?.label;
+
+  const resolvedBrandBoxes: BrandBox[] = BRAND_SWITCH_BOXES.map((box) => {
+    if (box.brandKey === "elara" && cmsElaraLabel) return { ...box, label: cmsElaraLabel };
+    if (box.brandKey === "academy" && cmsAcademyLabel) return { ...box, label: cmsAcademyLabel };
+    return box;
+  });
 
   const isActiveHref = (href: string) => {
     if (href === "/") return pathname === "/";
     if (href.startsWith("/#")) return false;
     return pathname === href || pathname.startsWith(`${href}/`);
   };
+
+  const isBrandActive = (brandKey: BrandKey) => activeBrand === brandKey;
 
   const handleNavClick = (href: string) => {
     closeMenu();
@@ -116,66 +147,97 @@ export function Navbar({
   const headerThemeClass =
     activeBrand === "elara"
       ? scrolled
-        ? "border-[#E6DCE8] bg-[#FCFBF8]/95 shadow-[0_8px_30px_rgba(58,6,66,0.08)] backdrop-blur-md"
-        : "border-[#E6DCE8]/75 bg-[#FCFBF8]/92 backdrop-blur-sm"
+        ? "border-[#D8C5DC] bg-[#FCFBF8]/96 shadow-[0_8px_30px_rgba(58,6,66,0.1)] backdrop-blur-md"
+        : "border-[#E6DCE8]/85 bg-[#FCFBF8]/94 backdrop-blur-sm"
       : activeBrand === "academy"
         ? scrolled
-          ? "border-[#D2DFEE] bg-[#FFFFFF]/95 shadow-[0_8px_30px_rgba(11,60,122,0.08)] backdrop-blur-md"
-          : "border-[#D2DFEE]/80 bg-[#FFFFFF]/92 backdrop-blur-sm"
+          ? "border-[#C4D6EC] bg-[#FFFFFF]/96 shadow-[0_8px_30px_rgba(11,60,122,0.1)] backdrop-blur-md"
+          : "border-[#D2DFEE]/85 bg-[#FFFFFF]/94 backdrop-blur-sm"
         : scrolled
-          ? "border-[#DDDCD5] bg-[#F8F5EF]/95 shadow-[0_8px_30px_rgba(24,56,45,0.08)] backdrop-blur-md"
-          : "border-[#DDDCD5]/70 bg-[#F8F5EF]/90 backdrop-blur-sm";
+          ? "border-[#D3D1C8] bg-[#F8F5EF]/96 shadow-[0_8px_30px_rgba(24,56,45,0.1)] backdrop-blur-md"
+          : "border-[#DDDCD5]/80 bg-[#F8F5EF]/94 backdrop-blur-sm";
+
+  const navLinkTone =
+    activeBrand === "elara"
+      ? {
+          idle: "text-[#5B4F5E] hover:text-[#3A0642]",
+          active: "text-[#3A0642] font-semibold",
+          drawerText: "text-[#221A24] hover:text-[#3A0642]",
+          drawerDivider: "divide-[#E6DCE8]",
+          drawerArrow: "text-[#C59B38]",
+        }
+      : activeBrand === "academy"
+        ? {
+            idle: "text-[#3B4C66] hover:text-[#0B3C7A]",
+            active: "text-[#0B3C7A] font-semibold",
+            drawerText: "text-[#101E33] hover:text-[#0B3C7A]",
+            drawerDivider: "divide-[#D2DFEE]",
+            drawerArrow: "text-[#2563A8]",
+          }
+        : {
+            idle: "text-[#6B7069] hover:text-[#234638]",
+            active: "text-[#234638] font-semibold",
+            drawerText: "text-[#262724] hover:text-[#234638]",
+            drawerDivider: "divide-[#DDDCD5]",
+            drawerArrow: "text-[#C2A36B]",
+          };
 
   const logoDestination =
     activeBrand === "elara" ? "/mayon-elara" : activeBrand === "academy" ? "/map-academy" : "/";
 
   return (
     <>
-      <header className={cn("fixed inset-x-0 top-0 z-50 border-b transition-all duration-300", headerThemeClass)}>
+      <header
+        className={cn(
+          "fixed inset-x-0 top-0 z-50 border-b transition-all duration-300",
+          headerThemeClass
+        )}
+      >
         <nav
           aria-label="Primary navigation"
-          className="container-luxury relative flex h-[64px] items-center justify-between gap-2.5 sm:h-[78px] sm:gap-3"
+          className="mx-auto flex h-[70px] w-full max-w-[1440px] items-center justify-between gap-2 px-3 sm:h-[84px] sm:gap-3 sm:px-5 xl:px-7"
         >
-          {/* Mobile / Tablet Hamburger (shown up to 1279px so 768/820/1024 tablets have clean space) */}
-          <button
-            type="button"
-            onClick={() => setOpenForPathname((prev) => (prev === pathname ? null : pathname))}
-            aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
-            aria-expanded={menuOpen}
-            aria-controls="mobile-nav-drawer"
-            className={cn(
-              "focus-luxury inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border bg-white/85 transition-colors hover:bg-white xl:hidden",
-              activeBrand === "elara"
-                ? "border-[#E6DCE8] text-[#3A0642]"
-                : activeBrand === "academy"
-                  ? "border-[#D2DFEE] text-[#0B3C7A]"
-                  : "border-[#DDDCD5] text-[#234638]"
-            )}
-          >
-            <AppIcon name={menuOpen ? "X" : "Menu"} className="h-5 w-5" />
-          </button>
+          {/* Left cluster: Hamburger (mobile/tablet) + Larger Brand Logo */}
+          <div className="flex min-w-0 shrink-0 items-center gap-2 sm:gap-3">
+            <button
+              type="button"
+              onClick={() => setOpenForPathname((prev) => (prev === pathname ? null : pathname))}
+              aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+              aria-expanded={menuOpen}
+              aria-controls="mobile-nav-drawer"
+              className={cn(
+                "focus-luxury inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border bg-white/90 transition-colors hover:bg-white xl:hidden",
+                activeBrand === "elara"
+                  ? "border-[#D8C5DC] text-[#3A0642]"
+                  : activeBrand === "academy"
+                    ? "border-[#C4D6EC] text-[#0B3C7A]"
+                    : "border-[#DDDCD5] text-[#234638]"
+              )}
+            >
+              <AppIcon name={menuOpen ? "X" : "Menu"} className="h-5 w-5" />
+            </button>
 
-          {/* Brand Logo */}
-          <Link
-            href={logoDestination}
-            className="focus-luxury flex min-w-0 shrink-0 items-center rounded-lg py-1"
-            aria-label={`${activeSettings.clinic_name} — Home`}
-          >
-            <MayonLogo
-              logoUrl={activeSettings.logo_url}
-              alt={activeSettings.logo_alt || activeSettings.clinic_name}
-              tone="forest"
-              className={
-                activeBrand === "mayon"
-                  ? "w-[128px] sm:w-[152px] xl:w-[172px]"
-                  : "max-w-[162px] sm:max-w-[196px]"
-              }
-            />
-          </Link>
+            <Link
+              href={logoDestination}
+              className="focus-luxury flex shrink-0 items-center rounded-lg py-1"
+              aria-label={`${activeSettings.clinic_name} — Home`}
+            >
+              <MayonLogo
+                logoUrl={activeSettings.logo_url}
+                alt={activeSettings.logo_alt || activeSettings.clinic_name}
+                tone="forest"
+                className={
+                  activeBrand === "mayon"
+                    ? "w-[138px] sm:w-[168px] xl:w-[192px]"
+                    : "w-auto"
+                }
+              />
+            </Link>
+          </div>
 
-          {/* Desktop Navigation (1280px+) */}
-          <ul className="hidden items-center gap-5 xl:flex">
-            {navItems.map((item) => {
+          {/* Center cluster: Desktop Navigation Links (1280px+) */}
+          <ul className="hidden shrink-0 items-center gap-3.5 2xl:gap-6 xl:flex">
+            {filteredNavItems.map((item) => {
               const active = isActiveHref(item.href);
               const external = item.href.startsWith("http://") || item.href.startsWith("https://");
 
@@ -186,7 +248,10 @@ export function Navbar({
                       href={item.href}
                       target={item.open_in_new_tab ? "_blank" : undefined}
                       rel={item.open_in_new_tab ? "noopener noreferrer" : undefined}
-                      className="underline-luxury focus-luxury inline-flex min-h-[44px] items-center px-1 font-body text-[11.5px] font-medium uppercase tracking-[0.13em] text-[#6B7069] transition-colors hover:text-[#234638]"
+                      className={cn(
+                        "underline-luxury focus-luxury inline-flex min-h-[44px] items-center px-1 font-body text-[11.5px] font-medium uppercase tracking-[0.12em] transition-colors whitespace-nowrap",
+                        navLinkTone.idle
+                      )}
                     >
                       {item.label}
                     </a>
@@ -197,8 +262,8 @@ export function Navbar({
                       onClick={() => handleNavClick(item.href)}
                       aria-current={active ? "page" : undefined}
                       className={cn(
-                        "underline-luxury focus-luxury inline-flex min-h-[44px] items-center px-1 font-body text-[11.5px] font-medium uppercase tracking-[0.13em] transition-colors whitespace-nowrap",
-                        active ? "text-[#234638] font-semibold" : "text-[#6B7069] hover:text-[#234638]"
+                        "underline-luxury focus-luxury inline-flex min-h-[44px] items-center px-1 font-body text-[11.5px] font-medium uppercase tracking-[0.12em] transition-colors whitespace-nowrap",
+                        active ? navLinkTone.active : navLinkTone.idle
                       )}
                     >
                       {item.label}
@@ -209,51 +274,23 @@ export function Navbar({
             })}
           </ul>
 
-          {/* Tablet (768px+) & Desktop Brand Wing Buttons + Call CTA */}
-          <div className="hidden shrink-0 items-center gap-2 md:flex">
-            {effectiveBrandButtons.map((btn) => {
-              const isElaraBtn = btn.href === "/mayon-elara" || btn.brand_key === "elara";
-              const isAcademyBtn = btn.href === "/map-academy" || btn.brand_key === "academy";
-              const active = isActiveHref(btn.href);
-
+          {/* Right cluster: 3 ALWAYS-DARK Colored Brand Boxes + Call CTA */}
+          <div className="hidden shrink-0 items-center gap-1.5 2xl:gap-2 lg:flex">
+            {resolvedBrandBoxes.map((box) => {
+              const active = isBrandActive(box.brandKey);
               return (
                 <Link
-                  key={btn.id}
-                  href={btn.href}
+                  key={box.brandKey}
+                  href={box.href}
                   aria-current={active ? "page" : undefined}
                   className={cn(
-                    "focus-luxury inline-flex min-h-[44px] items-center gap-1.5 rounded-full border px-3 py-1.5 font-body text-[10.5px] font-semibold uppercase tracking-[0.11em] transition-all whitespace-nowrap xl:px-3.5 xl:text-[11px]",
-                    isElaraBtn &&
-                      (active
-                        ? "border-[#3A0642] bg-[#3A0642] text-[#FCFBF8] shadow-[0_6px_18px_rgba(58,6,66,0.28)]"
-                        : "border-[#C59B38]/65 bg-[#3A0642]/5 text-[#3A0642] hover:border-[#3A0642] hover:bg-[#3A0642] hover:text-[#FCFBF8]"),
-                    isAcademyBtn &&
-                      (active
-                        ? "border-[#0B3C7A] bg-[#0B3C7A] text-white shadow-[0_6px_18px_rgba(11,60,122,0.28)]"
-                        : "border-[#0B3C7A]/45 bg-[#0B3C7A]/5 text-[#0B3C7A] hover:border-[#0B3C7A] hover:bg-[#0B3C7A] hover:text-white"),
-                    !isElaraBtn &&
-                      !isAcademyBtn &&
-                      (active
-                        ? "border-[#234638] bg-[#234638] text-white"
-                        : "border-[#DDDCD5] bg-white text-[#234638] hover:border-[#234638]")
+                    "focus-luxury inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-1.5 font-body text-[9.5px] font-semibold uppercase tracking-[0.07em] transition-all whitespace-nowrap xl:px-3 xl:text-[10px] 2xl:px-3.5 2xl:text-[10.5px]",
+                    box.baseClass,
+                    active ? box.activeRingClass : "opacity-95 hover:opacity-100"
                   )}
                 >
-                  <span
-                    className={cn(
-                      "h-1.5 w-1.5 rounded-full",
-                      isElaraBtn
-                        ? active
-                          ? "bg-[#C59B38]"
-                          : "bg-[#C59B38]"
-                        : isAcademyBtn
-                          ? active
-                            ? "bg-white"
-                            : "bg-[#0B3C7A]"
-                          : "bg-[#C2A36B]"
-                    )}
-                    aria-hidden
-                  />
-                  <span>{btn.label}</span>
+                  <span className={cn("h-1.5 w-1.5 shrink-0 rounded-full", box.dotClass)} aria-hidden />
+                  <span>{box.label}</span>
                 </Link>
               );
             })}
@@ -262,12 +299,12 @@ export function Navbar({
               href={callHref}
               aria-label={`Call us at ${callDisplay}`}
               className={cn(
-                "focus-luxury inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-3.5 py-1.5 font-body text-[11px] font-semibold uppercase tracking-[0.12em] text-white shadow-sm transition-all whitespace-nowrap xl:px-4",
+                "focus-luxury inline-flex min-h-[42px] shrink-0 items-center gap-1.5 rounded-full border bg-white px-3.5 py-1.5 font-body text-[10.5px] font-semibold uppercase tracking-[0.11em] shadow-xs transition-all whitespace-nowrap",
                 activeBrand === "elara"
-                  ? "bg-[#3A0642] hover:bg-[#240329]"
+                  ? "border-[#3A0642] text-[#3A0642] hover:bg-[#3A0642] hover:text-white"
                   : activeBrand === "academy"
-                    ? "bg-[#0B3C7A] hover:bg-[#062652]"
-                    : "bg-[#234638] hover:bg-[#18382D]"
+                    ? "border-[#0B3C7A] text-[#0B3C7A] hover:bg-[#0B3C7A] hover:text-white"
+                    : "border-[#234638] text-[#234638] hover:bg-[#234638] hover:text-white"
               )}
             >
               <AppIcon name="Phone" className="h-3.5 w-3.5" />
@@ -275,12 +312,12 @@ export function Navbar({
             </a>
           </div>
 
-          {/* Mobile Call Button (< 768px) */}
+          {/* Mobile / Small-Tablet Call Button (< 1024px) */}
           <a
             href={callHref}
             aria-label={`Call us at ${callDisplay}`}
             className={cn(
-              "focus-luxury inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-white shadow-[0_8px_20px_rgba(24,56,45,0.22)] transition-colors md:hidden",
+              "focus-luxury inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-white shadow-[0_8px_20px_rgba(24,56,45,0.22)] transition-colors lg:hidden",
               activeBrand === "elara"
                 ? "bg-[#3A0642] hover:bg-[#240329]"
                 : activeBrand === "academy"
@@ -305,7 +342,7 @@ export function Navbar({
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: reduceMotion ? 0.01 : 0.25 }}
-              className="fixed inset-x-0 bottom-0 top-[64px] z-[48] bg-[#18382D]/45 backdrop-blur-[2px] sm:top-[78px] xl:hidden"
+              className="fixed inset-x-0 bottom-0 top-[70px] z-[48] bg-black/45 backdrop-blur-[2px] sm:top-[84px] xl:hidden"
             />
             <motion.div
               id="mobile-nav-drawer"
@@ -317,7 +354,7 @@ export function Navbar({
               exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -12 }}
               transition={{ duration: reduceMotion ? 0.01 : 0.3, ease: LUXURY_EASE }}
               className={cn(
-                "fixed inset-x-0 top-[64px] z-[49] max-h-[calc(100dvh-64px)] overflow-y-auto border-b shadow-[0_24px_48px_rgba(24,56,45,0.16)] sm:top-[78px] sm:max-h-[calc(100dvh-78px)] xl:hidden",
+                "fixed inset-x-0 top-[70px] z-[49] max-h-[calc(100dvh-70px)] overflow-y-auto border-b shadow-[0_24px_48px_rgba(0,0,0,0.18)] sm:top-[84px] sm:max-h-[calc(100dvh-84px)] xl:hidden",
                 activeBrand === "elara"
                   ? "border-[#E6DCE8] bg-[#FCFBF8]"
                   : activeBrand === "academy"
@@ -326,40 +363,37 @@ export function Navbar({
               )}
             >
               <div className="container-luxury py-6 safe-bottom">
-                {/* Brand Wing Buttons in Mobile Drawer */}
-                <div className="mb-5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                  {effectiveBrandButtons.map((btn) => {
-                    const isElaraBtn = btn.href === "/mayon-elara" || btn.brand_key === "elara";
-                    const isAcademyBtn = btn.href === "/map-academy" || btn.brand_key === "academy";
-                    const active = isActiveHref(btn.href);
-
+                {/* All 3 Separate ALWAYS-DARK Colored Brand Boxes */}
+                <p className="mb-2.5 font-body text-[10px] font-semibold uppercase tracking-[0.18em] text-[#6B7069]">
+                  Our Three Worlds
+                </p>
+                <div className="mb-6 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+                  {resolvedBrandBoxes.map((box) => {
+                    const active = isBrandActive(box.brandKey);
                     return (
                       <Link
-                        key={btn.id}
-                        href={btn.href}
+                        key={box.brandKey}
+                        href={box.href}
                         onClick={closeMenu}
+                        aria-current={active ? "page" : undefined}
                         className={cn(
-                          "focus-luxury flex min-h-[48px] items-center justify-between rounded-xl border px-4 py-3 font-body text-[12px] font-semibold uppercase tracking-[0.14em] transition-all",
-                          isElaraBtn
-                            ? active
-                              ? "border-[#3A0642] bg-[#3A0642] text-[#FCFBF8]"
-                              : "border-[#C59B38]/60 bg-[#3A0642]/5 text-[#3A0642]"
-                            : isAcademyBtn
-                              ? active
-                                ? "border-[#0B3C7A] bg-[#0B3C7A] text-white"
-                                : "border-[#0B3C7A]/40 bg-[#0B3C7A]/5 text-[#0B3C7A]"
-                              : "border-[#DDDCD5] bg-white text-[#234638]"
+                          "focus-luxury flex min-h-[50px] items-center justify-between gap-2 rounded-xl border px-4 py-3 font-body text-[11.5px] font-semibold uppercase tracking-[0.12em] transition-all",
+                          box.baseClass,
+                          active ? "ring-2 ring-[#C59B38] ring-offset-1" : ""
                         )}
                       >
-                        <span>{btn.label}</span>
-                        <AppIcon name="ArrowRight" className="h-4 w-4" />
+                        <span className="flex items-center gap-2">
+                          <span className={cn("h-2 w-2 shrink-0 rounded-full", box.dotClass)} aria-hidden />
+                          <span>{box.label}</span>
+                        </span>
+                        <AppIcon name="ArrowRight" className="h-4 w-4 shrink-0" />
                       </Link>
                     );
                   })}
                 </div>
 
-                <ul className="divide-y divide-[#DDDCD5]">
-                  {navItems.map((item) => {
+                <ul className={cn("divide-y", navLinkTone.drawerDivider)}>
+                  {filteredNavItems.map((item) => {
                     const active = isActiveHref(item.href);
                     return (
                       <li key={item.id}>
@@ -369,11 +403,11 @@ export function Navbar({
                           aria-current={active ? "page" : undefined}
                           className={cn(
                             "focus-luxury flex min-h-[48px] items-center justify-between py-3 font-body text-[14px] font-medium uppercase tracking-[0.14em] transition-colors",
-                            active ? "text-[#234638] font-semibold" : "text-[#262724] hover:text-[#234638]"
+                            active ? navLinkTone.active : navLinkTone.drawerText
                           )}
                         >
                           <span>{item.label}</span>
-                          <AppIcon name="ArrowRight" className="h-4 w-4 text-[#C2A36B]" />
+                          <AppIcon name="ArrowRight" className={cn("h-4 w-4", navLinkTone.drawerArrow)} />
                         </Link>
                       </li>
                     );
@@ -384,7 +418,14 @@ export function Navbar({
                   <a
                     href={callHref}
                     onClick={closeMenu}
-                    className="btn-luxury btn-luxury-primary focus-luxury w-full"
+                    className={cn(
+                      "focus-luxury inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full px-6 py-3 font-body text-[12px] font-semibold uppercase tracking-[0.14em] text-white shadow-sm",
+                      activeBrand === "elara"
+                        ? "bg-[#3A0642] hover:bg-[#240329]"
+                        : activeBrand === "academy"
+                          ? "bg-[#0B3C7A] hover:bg-[#062652]"
+                          : "bg-[#234638] hover:bg-[#18382D]"
+                    )}
                     aria-label={`Call us at ${callDisplay}`}
                   >
                     <AppIcon name="Phone" className="h-4 w-4" />

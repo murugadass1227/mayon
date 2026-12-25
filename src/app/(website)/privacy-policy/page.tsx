@@ -10,7 +10,7 @@ export default async function PrivacyPolicyPage() {
   const section = await getPrivacySection();
 
   return (
-    <div className="pt-[72px] sm:pt-[78px]">
+    <div className="pt-[70px] sm:pt-[84px]">
       <PrivacyPolicySection section={section} />
     </div>
   );

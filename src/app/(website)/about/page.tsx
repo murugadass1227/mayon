@@ -10,7 +10,7 @@ export default async function AboutPage() {
   const [section, settings] = await Promise.all([getAboutSection(), getSiteSettings()]);
 
   return (
-    <div className="pt-[72px] sm:pt-[78px]">
+    <div className="pt-[70px] sm:pt-[84px]">
       <AboutSection section={section} settings={settings} />
     </div>
   );

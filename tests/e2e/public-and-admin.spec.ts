@@ -117,7 +117,7 @@ test.describe("Interactive Navigation, Accordions & Anchor Scrolling", () => {
     const brandChecks = [
       {
         path: "/",
-        title: "Mayon Clinic Concierge",
+        title: "Mayon Aesthetic Centre Concierge",
         topic: "Skin Rejuvenation",
         waNumber: "917200605707",
         crestSelector: ".logo-mask-forest",
@@ -277,7 +277,7 @@ test.describe("Reduced Motion & Admin Security Boundaries", () => {
     if ((viewport?.width ?? 0) >= 1024) {
       const aside = page.locator("aside");
       await expect(aside).toBeVisible();
-      await expect(aside.getByText("Mayon Clinic", { exact: true })).toBeVisible();
+      await expect(aside.getByText("Mayon Aesthetic Centre", { exact: true })).toBeVisible();
       await expect(aside.getByText("Mayon Elara", { exact: true })).toBeVisible();
       await expect(aside.getByText("MAP Academy", { exact: true })).toBeVisible();
 

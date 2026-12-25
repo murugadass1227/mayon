@@ -17,7 +17,7 @@ export default async function ContactPage() {
   ]);
 
   return (
-    <div className="pt-[72px] sm:pt-[78px]">
+    <div className="pt-[70px] sm:pt-[84px]">
       <BookingSection section={section} settings={settings} sourcePage="/contact" />
     </div>
   );

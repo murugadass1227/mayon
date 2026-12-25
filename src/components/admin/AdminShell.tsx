@@ -256,7 +256,7 @@ export function AdminShell({
           className="focus-luxury flex items-center gap-2.5 overflow-hidden rounded-lg"
         >
           {!sidebarCollapsed || isMobile ? (
-            <MayonLogo logoUrl={logoUrl} alt={clinicName} tone="ivory" className="w-[132px]" />
+            <MayonLogo logoUrl={logoUrl} alt={clinicName} tone="ivory" className="w-[156px]" />
           ) : (
             <span className="font-logo text-lg font-bold text-[#C2A36B]">
               {activeBrand === "elara" ? "E" : activeBrand === "academy" ? "A" : "M"}
@@ -287,8 +287,59 @@ export function AdminShell({
         )}
       </div>
 
-      {/* Sidebar Header Workspace Selector */}
-      <div className="border-b border-white/10 px-3 py-3">
+      {/* Sidebar Header Workspace Selector — always-dark 3-brand color boxes */}
+      <div className="space-y-2 border-b border-white/10 px-3 py-3">
+        {!sidebarCollapsed || isMobile ? (
+          <div className="space-y-1.5" role="group" aria-label="Switch brand workspace">
+            <p className="px-1 font-body text-[9.5px] font-semibold uppercase tracking-[0.18em] text-white/60">
+              Brand Workspaces
+            </p>
+            {(["mayon", "elara", "academy"] as BrandKey[]).map((key) => {
+              const item = BRAND_WORKSPACES[key];
+              const isSelected = key === activeBrand;
+              const solidBg =
+                key === "elara" ? "#3A0642" : key === "academy" ? "#0B3C7A" : "#234638";
+              const accentRing =
+                key === "elara" ? "#C59B38" : key === "academy" ? "#93C5FD" : "#C2A36B";
+              return (
+                <button
+                  key={key}
+                  type="button"
+                  disabled={isSwitchingBrand}
+                  onClick={() => handleSelectBrand(key)}
+                  data-testid={`admin-brand-pill-${key}`}
+                  data-active={isSelected}
+                  style={{
+                    backgroundColor: solidBg,
+                    borderColor: isSelected ? accentRing : "rgba(255,255,255,0.22)",
+                  }}
+                  className={cn(
+                    "focus-luxury flex w-full items-center gap-2.5 rounded-xl border px-2.5 py-2 text-left text-white transition-all hover:brightness-110",
+                    isSelected ? "shadow-md ring-1 ring-white/25" : "opacity-90 hover:opacity-100"
+                  )}
+                >
+                  <BrandSquareCrest
+                    brandKey={key}
+                    logoUrl={item.logoUrl}
+                    alt={item.label}
+                    className="h-8 w-8 rounded-lg border-white/25 bg-[#F8F5EF]"
+                  />
+                  <span className="min-w-0 flex-1">
+                    <span className="block font-body text-[11.5px] font-semibold leading-tight text-white">
+                      {item.label}
+                    </span>
+                    <span className="block truncate font-body text-[9.5px] text-white/75">
+                      {item.subtitle}
+                    </span>
+                  </span>
+                  {isSelected ? (
+                    <AppIcon name="Check" className="h-3.5 w-3.5 shrink-0 text-white" />
+                  ) : null}
+                </button>
+              );
+            })}
+          </div>
+        ) : null}
         <DropdownMenu.Root>
           <DropdownMenu.Trigger asChild>
             <button
@@ -297,8 +348,8 @@ export function AdminShell({
               aria-label="Switch active brand workspace"
               data-testid="admin-brand-switcher"
               className={cn(
-                "focus-luxury flex w-full items-center justify-between gap-2 rounded-xl border border-white/15 bg-white/10 p-2 text-left transition-colors hover:bg-white/15",
-                sidebarCollapsed && !isMobile ? "justify-center" : ""
+                "focus-luxury w-full items-center justify-between gap-2 rounded-xl border border-white/15 bg-white/10 p-2 text-left transition-colors hover:bg-white/15",
+                sidebarCollapsed && !isMobile ? "flex justify-center" : "hidden"
               )}
             >
               <span className="flex min-w-0 items-center gap-2.5">
@@ -308,20 +359,7 @@ export function AdminShell({
                   alt={brandMeta.label}
                   className="h-8 w-8 rounded-lg border-white/25 bg-[#F8F5EF]"
                 />
-                {!sidebarCollapsed || isMobile ? (
-                  <span className="min-w-0">
-                    <span className="block truncate font-body text-[12.5px] font-semibold text-white">
-                      {brandMeta.label}
-                    </span>
-                    <span className="block truncate font-body text-[10px] text-white/70">
-                      {brandMeta.subtitle}
-                    </span>
-                  </span>
-                ) : null}
               </span>
-              {!sidebarCollapsed || isMobile ? (
-                <AppIcon name="ChevronDown" className="h-4 w-4 shrink-0 text-white/75" />
-              ) : null}
             </button>
           </DropdownMenu.Trigger>
 
@@ -329,7 +367,7 @@ export function AdminShell({
             <DropdownMenu.Content
               align="start"
               sideOffset={6}
-              className="z-[90] w-64 rounded-2xl border border-[#DDDCD5] bg-white p-1.5 text-[#262724] shadow-2xl"
+              className="z-[90] w-68 rounded-2xl border border-[#DDDCD5] bg-white p-1.5 text-[#262724] shadow-2xl"
             >
               <div className="px-2.5 py-1.5 font-body text-[10px] font-semibold uppercase tracking-[0.16em] text-[#6B7069]">
                 Select Brand Workspace
@@ -337,31 +375,31 @@ export function AdminShell({
               {(["mayon", "elara", "academy"] as BrandKey[]).map((key) => {
                 const item = BRAND_WORKSPACES[key];
                 const isSelected = key === activeBrand;
+                const solidBg =
+                  key === "elara" ? "#3A0642" : key === "academy" ? "#0B3C7A" : "#234638";
                 return (
                   <DropdownMenu.Item
                     key={key}
                     onSelect={() => handleSelectBrand(key)}
-                    className={cn(
-                      "flex cursor-pointer items-center gap-2.5 rounded-xl px-2.5 py-2 outline-none transition-colors",
-                      isSelected ? "bg-[#F8F5EF] font-semibold" : "hover:bg-[#F8F5EF]/70"
-                    )}
+                    style={{ backgroundColor: solidBg }}
+                    className="mb-1 flex cursor-pointer items-center gap-2.5 rounded-xl px-2.5 py-2 text-white outline-none transition-all hover:brightness-110 last:mb-0"
                   >
                     <BrandSquareCrest
                       brandKey={key}
                       logoUrl={item.logoUrl}
                       alt={item.label}
-                      className="h-8 w-8 rounded-lg border-[#DDDCD5] bg-[#F8F5EF]"
+                      className="h-8 w-8 rounded-lg border-white/25 bg-[#F8F5EF]"
                     />
                     <div className="min-w-0 flex-1">
-                      <p className="truncate font-body text-[13px] font-semibold text-[#262724]">
+                      <p className="font-body text-[12.5px] font-semibold text-white">
                         {item.label}
                       </p>
-                      <p className="truncate font-body text-[10.5px] text-[#6B7069]">
+                      <p className="truncate font-body text-[10px] text-white/75">
                         {item.subtitle}
                       </p>
                     </div>
                     {isSelected ? (
-                      <AppIcon name="Check" className="h-4 w-4 shrink-0 text-[#234638]" />
+                      <AppIcon name="Check" className="h-4 w-4 shrink-0 text-white" />
                     ) : null}
                   </DropdownMenu.Item>
                 );

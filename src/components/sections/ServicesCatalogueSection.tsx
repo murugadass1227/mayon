@@ -183,7 +183,7 @@ export function ServicesCatalogueSection({
   return (
     <>
       {/* Sticky Category Navigation */}
-      <div className="sticky top-[64px] z-40 border-b border-[#DDDCD5] bg-[#F8F5EF]/95 backdrop-blur-md sm:top-[78px]">
+      <div className="sticky top-[70px] z-40 border-b border-[#DDDCD5] bg-[#F8F5EF]/95 backdrop-blur-md sm:top-[84px]">
         <div className="container-luxury">
           <nav
             aria-label="Service categories"

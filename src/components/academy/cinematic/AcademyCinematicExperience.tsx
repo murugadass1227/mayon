@@ -1,29 +1,36 @@
 "use client";
 
-import dynamic from "next/dynamic";
-import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { MotionConfig } from "framer-motion";
-import type { Story } from "@/lib/academy/story";
-import { useAdaptiveQuality } from "./hooks/useAdaptiveQuality";
+import { assetUrl, type Story } from "@/lib/academy/story";
 import { useScrollController } from "./ScrollController";
 import { SkipStoryButton } from "./SkipStoryButton";
-import { LoadingProgress } from "./LoadingProgress";
-import { FallbackExperience } from "./StoryFallback";
-import { SceneBoundary, SceneTransition } from "./SceneTransition";
+import { SceneOverlay } from "./SceneOverlay";
+import { StoryProgress } from "./StoryProgress";
 import styles from "./story.module.css";
 
-const AcademyCanvas = dynamic(() => import("./AcademyCanvas"), { ssr: false });
-
+/**
+ * Photorealistic 5-chapter human cinematic story for MAP Academy.
+ * Replaces the earlier cartoonish 3D doll canvas with high-resolution human
+ * photography (or CMS-uploaded MP4 video clips when present) enhanced with
+ * smooth scroll-driven Ken Burns motion, crossfades, bottom captions, and
+ * clickable 1–5 chapter navigation.
+ */
 export function AcademyCinematicExperience({ story }: { story: Story }) {
   const rootRef = useRef<HTMLElement>(null);
   const screenRef = useRef<HTMLDivElement>(null);
+  const [reduced, setReduced] = useState(false);
 
-  const { mode, low, fallbackToPosters, degradeQuality } = useAdaptiveQuality(story);
-  const live = mode === "webgl";
-  const reduced = mode === "static";
-  const showFallback = mode === "posters" || mode === "static";
+  useEffect(() => {
+    const query = window.matchMedia("(prefers-reduced-motion: reduce), (max-height: 479px)");
+    const sync = () => setReduced(query.matches);
+    sync();
+    query.addEventListener("change", sync);
+    return () => query.removeEventListener("change", sync);
+  }, []);
 
-  const { index, timeRef, animating } = useScrollController(
+  const mode = reduced ? "static" : "photos";
+  const { index, selectChapter } = useScrollController(
     rootRef,
     screenRef,
     reduced,
@@ -31,42 +38,15 @@ export function AcademyCinematicExperience({ story }: { story: Story }) {
   );
   const scene = story.scenes[index]!;
 
-  const [loadedSlug, setLoadedSlug] = useState("");
-  const [hasRendered, setHasRendered] = useState(false);
-  const [active, setActive] = useState(true);
-  const sceneReady = live && loadedSlug === scene.slug;
-  // Once WebGL renders its first frame, keep the 3D stage continuous so posters never flash mid-scroll.
-  const visible = live && hasRendered;
-
-  const ready = useCallback(() => {
-    setLoadedSlug(scene.slug);
-    setHasRendered(true);
-  }, [scene.slug]);
-
-  useEffect(() => {
-    if (!screenRef.current) return;
-    const observer = new IntersectionObserver(([entry]) => {
-      setActive(Boolean(entry?.isIntersecting));
-    });
-    observer.observe(screenRef.current);
-    return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
-    if (!live || sceneReady || !active) return;
-    const timeout = setTimeout(fallbackToPosters, 9000);
-    return () => clearTimeout(timeout);
-  }, [live, sceneReady, active, scene, fallbackToPosters]);
-
   return (
     <MotionConfig reducedMotion="user">
       <section
         ref={rootRef}
-        aria-label="An illustrated student journey at MAP Academy"
+        aria-label="Student journey at MAP Academy"
         className={styles.story}
         data-mode={mode}
         data-chapter={scene.slug}
-        data-rendered={sceneReady}
+        data-rendered="true"
         style={
           {
             "--desktop": `${story.desktopDuration}svh`,
@@ -75,47 +55,66 @@ export function AcademyCinematicExperience({ story }: { story: Story }) {
         }
       >
         <div ref={screenRef} className={styles.screen}>
+          {/* Stacked photorealistic human frames with smooth cross-dissolve + Ken Burns */}
           <div className={styles.media} aria-hidden>
-            {showFallback && (
-              <FallbackExperience
-                key={scene.slug}
-                scene={scene}
-                video={mode === "posters" && story.fallback === "video" && active}
-              />
-            )}
-            <noscript>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                className={styles.poster}
-                alt=""
-                src={story.scenes[0] ? `/academy-3d/fallback/${story.scenes[0].slug}.webp` : "/academy-3d/fallback/home.webp"}
-              />
-            </noscript>
-            {live && (
-              <SceneTransition visible={visible}>
-                <SceneBoundary failed={fallbackToPosters}>
-                  <AcademyCanvas
-                    time={timeRef}
-                    scene={scene}
-                    active={active && animating}
-                    low={low}
-                    failed={fallbackToPosters}
-                    ready={ready}
-                    degrade={degradeQuality}
+            {story.scenes.map((chapter, i) => {
+              const isActive = i === index;
+              const src =
+                chapter.poster
+                  ? assetUrl(chapter, "poster")!
+                  : `/academy-3d/fallback/${chapter.slug}.webp`;
+              const videoSrc = chapter.video ? assetUrl(chapter, "video") : undefined;
+
+              return (
+                <div
+                  key={chapter.slug}
+                  className={styles.slide}
+                  data-active={isActive}
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    className={styles.poster}
+                    src={src}
+                    alt=""
+                    fetchPriority={i === 0 ? "high" : "auto"}
+                    decoding={i === 0 ? "sync" : "async"}
+                    onError={(e) => {
+                      const localFallback = `/academy-3d/fallback/${chapter.slug}.webp`;
+                      if (e.currentTarget.getAttribute("src") !== localFallback) {
+                        e.currentTarget.src = localFallback;
+                      }
+                    }}
                   />
-                </SceneBoundary>
-              </SceneTransition>
-            )}
+                  {videoSrc && isActive && !reduced && (
+                    <video
+                      className={styles.poster}
+                      src={videoSrc}
+                      poster={src}
+                      autoPlay
+                      muted
+                      playsInline
+                      loop
+                    />
+                  )}
+                </div>
+              );
+            })}
           </div>
 
           <div className={styles.top}>
-            <LoadingProgress live={live} visible={sceneReady} />
+            <span className={styles.brandBadge}>
+              MAP Academy · Student Journey
+            </span>
             <SkipStoryButton enabled={story.skip} />
           </div>
 
-          <div className="sr-only" aria-live="polite" aria-atomic="true">
-            <h2>{scene.title}</h2>
-            <p>{scene.description}</p>
+          <div className={styles.footerDock}>
+            <SceneOverlay scene={scene} index={index} story={story} />
+            <StoryProgress
+              scenes={story.scenes}
+              index={index}
+              onSelect={selectChapter}
+            />
           </div>
         </div>
 

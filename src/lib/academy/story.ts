@@ -23,23 +23,30 @@ export const storySchema = z.object({
 export type Story=z.infer<typeof storySchema>;
 export type Chapter=Story["scenes"][number];
 export const captions:Record<Slug,string>={
-  home:"The Dream",chennai:"The Journey",reception:"Enter MAP Academy",
-  classroom:"Learn and Master",graduation:"Transformation",
+  home:"Your Journey Starts Here",
+  chennai:"Heading to MAP Academy",
+  reception:"Arriving at the Academy",
+  classroom:"Learn and Master PMU",
+  graduation:"Graduation & Transformation",
 };
 const descriptions:Record<Slug,string>={
-  home:"In a quiet corner of Chennai, a student fills her notebook with sketches and imagines a future in Permanent Makeup.",
-  chennai:"She carries those sketches across Chennai, ready to learn from practising artists.",
-  reception:"At MAP Academy, she finds a place to study colour, facial aesthetics and the art of Permanent Makeup.",
-  classroom:"She watches her mentor, takes notes and practises. Fellowship programmes and professional masterclasses bring theory to life.",
-  graduation:"Your Professional Journey Starts Here.",
+  home:"Once you arrive at MAP Academy, you will learn more about permanent makeup — starting with your dream and first sketches.",
+  chennai:"Carry your passion across Chennai as you head toward structured mentorship with practising clinical PMU educators.",
+  reception:"Step into MAP Academy's dedicated blue-and-gold studio built for pigment science, safety and precision artistry.",
+  classroom:"Hands-on training in brow mapping, microblading, colour theory and lip neutralisation brings theory to life.",
+  graduation:"Celebrating convocation in cap and gown — stepping out as a certified, confident PMU artist ready for the world.",
 };
 export const defaults:Story={
-  enabled:true,skip:true,desktop:"auto",mobile:"auto",desktopDuration:550,mobileDuration:300,
+  enabled:true,skip:true,desktop:"auto",mobile:"auto",desktopDuration:420,mobileDuration:280,
   fallback:"posters",
   primary:{label:"Explore Our Programmes",href:"#academy-programmes"},
   secondary:{label:"Register Now",href:"#academy-admissions"},
-  scenes:slugs.map((slug,i)=>({slug,title:slug==="graduation"?"Learn. Master. Transform.":captions[slug],
-    description:descriptions[slug],start:i/5,end:(i+1)/5,model:null,poster:null,video:null})),
+  scenes:slugs.map((slug,i)=>({
+    slug,
+    title: i === 4 ? "5. Graduation & Transformation" : `${i + 1}. ${captions[slug]}`,
+    description:descriptions[slug],
+    start:i/5,end:(i+1)/5,model:null,poster:null,video:null,
+  })),
 };
 export function assetUrl(scene:Chapter,kind:AssetKind){
   const id=scene[kind];

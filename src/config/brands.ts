@@ -28,8 +28,8 @@ export type BrandThemeMeta = {
 export const BRAND_WORKSPACES: Record<BrandKey, BrandThemeMeta> = {
   mayon: {
     key: "mayon",
-    label: "Mayon Clinic",
-    shortLabel: "MAYON CLINIC",
+    label: "Mayon Aesthetic Centre",
+    shortLabel: "MAYON AESTHETIC CENTRE",
     subtitle: "Medical Aesthetics · Skin · Hair · Laser · PMU",
     routePath: "/",
     logoUrl: "/images/mayonlogo.PNG",
@@ -261,11 +261,12 @@ export const DEFAULT_ELARA_SITE_SETTINGS: SiteSettingsRow = {
     },
   ],
   booking_categories: [
-    "Eyebrow Enhancement (PMU)",
-    "Lip Enhancement & Neutralisation",
+    "Eyebrows Microblading (PMU)",
+    "Dark Lip Neutralisation / Smokers Lips Correction",
+    "Lip Blush & Lip Vitiligo Camouflage",
     "Permanent Eyeliner",
     "Scalp Micropigmentation (SMP)",
-    "Vitiligo & Skin Camouflage",
+    "Vitiligo, Scar & Stretch Mark Camouflage",
     "Brow Beauty & Enhancement",
     "Lash Services",
     "Nail Studio",
@@ -293,15 +294,20 @@ export const DEFAULT_ELARA_SECTIONS: Record<string, SectionWithItems> = {
     section_key: "elara_hero",
     eyebrow: "NAILS. BROWS. LASHES.",
     title: "You are beauty, beautifully detailed.",
-    subtitle: "Your beauty. Your expression. Our expertise.",
+    subtitle: "Beauty Is in the Details. We Perfect Them.",
     description:
-      "Combining advanced Permanent Makeup expertise with specialised nail, brow, lash and restorative hand and foot-care treatments in Velachery, Chennai.",
+      "Mayon Elara is a premium beauty and aesthetic destination dedicated to enhancing natural beauty through precision, artistry and personalised care.",
+    body_paragraphs: [
+      "Combining advanced Permanent Makeup expertise with specialised nail, brow, lash and restorative hand and foot-care treatments, we offer a comprehensive range of beauty services designed around individual needs.",
+      "Our approach brings together professional expertise, advanced techniques, quality products and meticulous attention to detail — from perfectly defined brows and beautifully enhanced lips to refined nail artistry and intensive heel restoration.",
+      "At Mayon Elara, we believe beauty is not about changing who you are. It is about enhancing what makes you uniquely beautiful.",
+    ],
     primary_cta_label: "Book Your Appointment",
     primary_cta_href: "#elara-booking",
     secondary_cta_label: "Explore Our Services",
     secondary_cta_href: "#elara-services",
-    image_url: "https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/hero-images/elara/elara-hero.jpg",
-    image_alt: "Mayon Elara beauty editorial portrait featuring sculpted feather brows, rose-nude lip blush, and manicured nails",
+    image_url: "https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/hero-images/elara/elara-hero-modern.jpg",
+    image_alt: "Modern luxury Mayon Elara studio editorial portrait featuring sculpted brows, lip blush, and manicured nails",
     badges: ["MAYON ELARA", "Flagship PMU & Beauty Studio", "100 Feet Road, Velachery"],
     display_order: 1,
   }),
@@ -318,19 +324,20 @@ export const DEFAULT_ELARA_SECTIONS: Record<string, SectionWithItems> = {
       "From perfectly defined brows and beautifully enhanced lips to refined nail artistry and intensive heel restoration, every treatment is thoughtfully designed to deliver results that complement your individuality.",
       "At Mayon Elara, we believe beauty is not about changing who you are. It is about enhancing what makes you uniquely beautiful.",
     ],
-    image_url: "https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/elara/elara-brows.jpg",
+    image_url: "https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/hero-images/elara/elara-hero-modern.jpg",
     image_alt: "Natural brow artistry and luminous Indian skin finishing at Mayon Elara",
     display_order: 2,
+    is_enabled: false,
   }),
   elara_signature_pmu: makeBrandSection({
     id: "sec-elara-sig-pmu",
     page_id: "mayon-elara",
     section_key: "elara_signature_pmu",
     eyebrow: "Our Signature Services",
-    title: "Permanent Makeup & Micropigmentation",
+    title: "Permanent Makeup and Paramedical Micro Pigmentation",
     subtitle: "Advanced Artistry. Beautifully Defined. Lasting Confidence.",
     description:
-      "Discover advanced Permanent Makeup procedures designed to enhance facial features, restore definition and create beautifully balanced results. Our services combine artistic precision, pigment expertise and personalised treatment planning.",
+      "Discover advanced Permanent Makeup and paramedical micropigmentation procedures designed to enhance facial features, restore definition and create beautifully balanced results. Our services combine artistic precision, pigment expertise and personalised treatment planning.",
     display_order: 3,
   }),
   elara_why_choose: makeBrandSection(
@@ -384,7 +391,7 @@ export const DEFAULT_ELARA_SECTIONS: Record<string, SectionWithItems> = {
 };
 
 export const DEFAULT_ELARA_CATEGORIES: TreatmentCategoryRow[] = [
-  makeCat({ id: "cat-elara-pmu", brand_key: "elara", slug: "elara-pmu", anchor_id: "elara-pmu", name: "Permanent Makeup & Micropigmentation", nav_label: "PMU", eyebrow: "A. Permanent Makeup & Micropigmentation", title: "Advanced Artistry. Beautifully Defined. Lasting Confidence.", description: "Our services combine artistic precision, pigment expertise and personalised treatment planning.", page_scope: "elara", icon_name: "Award", display_order: 10 }),
+  makeCat({ id: "cat-elara-pmu", brand_key: "elara", slug: "elara-pmu", anchor_id: "elara-pmu", name: "Permanent Makeup and Paramedical Micro Pigmentation", nav_label: "PMU", eyebrow: "Permanent Makeup and Paramedical Micro Pigmentation", title: "Advanced Artistry. Beautifully Defined. Lasting Confidence.", description: "Our services combine artistic precision, pigment expertise and personalised treatment planning.", page_scope: "elara", icon_name: "Award", display_order: 10 }),
   makeCat({ id: "cat-elara-smp", brand_key: "elara", slug: "elara-smp", anchor_id: "elara-smp", name: "Scalp Micropigmentation (SMP)", nav_label: "SMP", eyebrow: "Scalp Micropigmentation", title: "Restoring the Appearance of Hair Density. Rebuilding Confidence.", description: "Scalp Micropigmentation is an advanced cosmetic pigmentation procedure designed to create the appearance of fuller hair density and improve the visual coverage of thinning areas.", page_scope: "elara", icon_name: "HeartPulse", display_order: 11 }),
   makeCat({ id: "cat-elara-camouflage", brand_key: "elara", slug: "elara-camouflage", anchor_id: "elara-camouflage", name: "Vitiligo & Skin Camouflage", nav_label: "Camouflage", eyebrow: "Vitiligo & Skin Camouflage", title: "Restoring Visual Uniformity Through Precision Pigmentation.", description: "All camouflage procedures are subject to skin assessment, condition stability, medical suitability and professional consultation. Results vary between individuals.", page_scope: "elara", icon_name: "ShieldCheck", display_order: 12 }),
   makeCat({ id: "cat-elara-brows", brand_key: "elara", slug: "elara-brow-beauty", anchor_id: "elara-brow-beauty", name: "Brow Beauty & Enhancement", nav_label: "Brow Beauty", eyebrow: "Non-Permanent Brows", title: "Beautifully Defined Brows, Without the Commitment of Permanent Makeup.", description: "For clients who prefer non-permanent brow enhancement, we offer specialised brow treatments designed to improve definition, appearance and overall brow presentation.", page_scope: "elara", icon_name: "Sparkles", display_order: 13 }),
@@ -407,15 +414,16 @@ export const DEFAULT_ELARA_SUBCATEGORIES: TreatmentSubcategoryRow[] = [
 
 export const DEFAULT_ELARA_TREATMENTS: TreatmentRow[] = [
   // Eyebrow Enhancement
-  makeItemTreatment({ id: "tr-elara-feather-brows", brand_key: "elara", slug: "elara-feather-brows", name: "Feather Brows", category_id: "cat-elara-pmu", subcategory_id: "sub-elara-brows", badge: "Our Flagship Procedure", full_description: "Experience beautifully detailed, natural-looking eyebrows created through precision hair-stroke artistry. Designed to replicate the appearance of natural brow hair while enhancing shape, definition and symmetry.", image_url: "https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/elara/services/elara-feather-brows.jpg", is_featured: true, display_order: 1 }),
-  makeItemTreatment({ id: "tr-elara-ombre-shading", brand_key: "elara", slug: "elara-ombre-shading", name: "Ombré Shading", category_id: "cat-elara-pmu", subcategory_id: "sub-elara-brows", full_description: "A soft, gradient brow enhancement technique that creates a beautifully shaded and defined eyebrow appearance.", image_url: "https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/elara/services/elara-ombre-brows.jpg", display_order: 2 }),
-  makeItemTreatment({ id: "tr-elara-combo-brows", brand_key: "elara", slug: "elara-combination-brows", name: "Combination Brows", category_id: "cat-elara-pmu", subcategory_id: "sub-elara-brows", full_description: "A combination of delicate hair strokes and soft shading to achieve dimension, definition and a naturally enhanced finish.", image_url: "https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/elara/services/elara-combination-brows.jpg", display_order: 3 }),
-  makeItemTreatment({ id: "tr-elara-microblading", brand_key: "elara", slug: "elara-microblading", name: "Microblading", category_id: "cat-elara-pmu", subcategory_id: "sub-elara-brows", full_description: "A precision-based manual hair-stroke technique designed to enhance sparse eyebrows and create the appearance of fuller brows.", image_url: "https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/elara/services/elara-microblading.jpg", display_order: 4 }),
+  makeItemTreatment({ id: "tr-elara-feather-brows", brand_key: "elara", slug: "elara-feather-brows", name: "Feather Brows", category_id: "cat-elara-pmu", subcategory_id: "sub-elara-brows", badge: "Our Flagship Procedure", full_description: "Experience beautifully detailed, natural-looking eyebrows created through precision hair-stroke artistry. Designed to replicate the appearance of natural brow hair while enhancing shape, definition and symmetry.", image_url: "https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/elara/services/elara-feather-brows-v2.jpg", is_featured: true, display_order: 1 }),
+  makeItemTreatment({ id: "tr-elara-ombre-shading", brand_key: "elara", slug: "elara-ombre-shading", name: "Ombré Shading", category_id: "cat-elara-pmu", subcategory_id: "sub-elara-brows", full_description: "A soft, gradient brow enhancement technique that creates a beautifully shaded and defined eyebrow appearance.", image_url: "https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/elara/services/elara-ombre-brows-v2.jpg", display_order: 2 }),
+  makeItemTreatment({ id: "tr-elara-combo-brows", brand_key: "elara", slug: "elara-combination-brows", name: "Combination Brows", category_id: "cat-elara-pmu", subcategory_id: "sub-elara-brows", full_description: "A combination of delicate hair strokes and soft shading to achieve dimension, definition and a naturally enhanced finish.", image_url: "https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/services/combination-brows.jpg", display_order: 3 }),
+  makeItemTreatment({ id: "tr-elara-microblading", brand_key: "elara", slug: "elara-microblading", name: "Microblading", category_id: "cat-elara-pmu", subcategory_id: "sub-elara-brows", full_description: "A precision-based manual hair-stroke technique designed to enhance sparse eyebrows and create the appearance of fuller brows.", image_url: "https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/elara/services/elara-microblading-v2.jpg", display_order: 4 }),
 
   // Lip Enhancement & Neutralisation
   makeItemTreatment({ id: "tr-elara-lip-neutralisation", brand_key: "elara", slug: "elara-dark-lip-neutralisation", name: "Dark Lip Neutralisation", category_id: "cat-elara-pmu", subcategory_id: "sub-elara-lips", badge: "Our Flagship Lip Procedure", full_description: "A specialised pigmentation correction approach designed to address darker and uneven lip tones through carefully selected neutralisation techniques.", image_url: "https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/elara/services/elara-dark-lip.jpg", is_featured: true, display_order: 5 }),
-  makeItemTreatment({ id: "tr-elara-lip-blush", brand_key: "elara", slug: "elara-lip-blush", name: "Lip Blush", category_id: "cat-elara-pmu", subcategory_id: "sub-elara-lips", full_description: "A semi-permanent lip enhancement procedure designed to add soft colour, improve definition and create a naturally refreshed lip appearance.", image_url: "https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/elara/services/elara-lip-blush.jpg", display_order: 6 }),
-  makeItemTreatment({ id: "tr-elara-lip-correction", brand_key: "elara", slug: "elara-lip-colour-correction", name: "Lip Colour Correction", category_id: "cat-elara-pmu", subcategory_id: "sub-elara-lips", full_description: "Individualised pigment correction approaches for uneven lip tones and previously pigmented lips.", image_url: "https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/elara/services/elara-lip-correction.jpg", display_order: 7 }),
+  makeItemTreatment({ id: "tr-elara-smokers-lips", brand_key: "elara", slug: "elara-smokers-lips-correction", name: "Smokers Lips Correction", category_id: "cat-elara-pmu", subcategory_id: "sub-elara-lips", full_description: "Targeted corrective neutralisation designed to lighten dark borders and uneven lip discolouration for a naturally even, healthy-looking lip tone.", image_url: "https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/pmu-lips-indian.jpg", display_order: 6 }),
+  makeItemTreatment({ id: "tr-elara-lip-blush", brand_key: "elara", slug: "elara-lip-blush", name: "Lip Blush", category_id: "cat-elara-pmu", subcategory_id: "sub-elara-lips", full_description: "A semi-permanent lip enhancement procedure designed to add soft colour, improve definition and create a naturally refreshed lip appearance.", image_url: "https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/elara/services/elara-lip-blush.jpg", display_order: 7 }),
+  makeItemTreatment({ id: "tr-elara-lip-vitiligo", brand_key: "elara", slug: "elara-lip-vitiligo-camouflage", name: "Lip Vitiligo Camouflage", category_id: "cat-elara-pmu", subcategory_id: "sub-elara-lips", full_description: "Precision restorative pigmentation designed to blend stable depigmented lip patches seamlessly with the surrounding natural lip tone.", image_url: "https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/elara/services/elara-lip-correction.jpg", display_order: 8 }),
 
   // Permanent Eyeliner
   makeItemTreatment({ id: "tr-elara-waterline-liner", brand_key: "elara", slug: "elara-waterline-eyeliner", name: "Waterline Eyeliner", category_id: "cat-elara-pmu", subcategory_id: "sub-elara-eyeliner", badge: "Flagship & Best-Selling", full_description: "A refined eyeliner enhancement designed to define the waterline and create a beautifully enhanced eye appearance.", image_url: "https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/elara/services/elara-waterline.jpg", is_featured: true, display_order: 8 }),
@@ -507,10 +515,10 @@ export const DEFAULT_ELARA_TREATMENTS: TreatmentRow[] = [
   makeItemTreatment({ id: "tr-elara-nail-art", brand_key: "elara", slug: "elara-nail-art", name: "Nail Art and Custom Designs", category_id: "cat-elara-nails", subcategory_id: null, full_description: "Bespoke hand-painted accents, metallic detailing and editorial bridal artistry.", image_url: "https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/elara/services/elara-nail-art.jpg", display_order: 31 }),
   makeItemTreatment({ id: "tr-elara-nail-removal", brand_key: "elara", slug: "elara-nail-removal-care", name: "Nail Removal and Nail Care", category_id: "cat-elara-nails", subcategory_id: null, full_description: "Careful soak-off removal paired with nail plate nourishment.", image_url: "https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/elara/services/elara-nail-removal.jpg", display_order: 32 }),
 
-  // Specialised Foot Care
-  makeItemTreatment({ id: "tr-elara-heel-regenesis", brand_key: "elara", slug: "elara-heel-regenesis-protocol", name: "Heel Regeneresis Protocol™", category_id: "cat-elara-handfoot", subcategory_id: "sub-elara-foot-care", badge: "Specialised Foot Care", full_description: "An intensive heel-repair treatment designed to address rough, dry, thickened and compromised heel skin. This specialised protocol focuses on exfoliation, skin conditioning, intensive hydration and restoration of smoother-looking heels.", image_url: "https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/elara/services/elara-heel.jpg", is_trademarked: true, display_order: 33 }),
-  makeItemTreatment({ id: "tr-elara-nail-matrix", brand_key: "elara", slug: "elara-nail-matrix-restore", name: "Nail Matrix Restore Therapy™", category_id: "cat-elara-handfoot", subcategory_id: "sub-elara-foot-care", badge: "Specialised Foot Care", full_description: "A specialised nail bed and cuticle care treatment designed to support the appearance and maintenance of healthy-looking nails and surrounding tissues. The protocol focuses on nail bed conditioning, cuticle care, surface maintenance and intensive nourishment.", image_url: "https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/elara/services/elara-toenail.jpg", is_trademarked: true, display_order: 34 }),
-  makeItemTreatment({ id: "tr-elara-soul-renewal", brand_key: "elara", slug: "elara-soul-renewal-protocol", name: "Soul Renewal Protocol™", category_id: "cat-elara-handfoot", subcategory_id: "sub-elara-foot-care", badge: "Specialised Foot Care", full_description: "A complete foot maintenance regimen designed to provide comprehensive foot care. This protocol incorporates professional foot cleansing, exfoliation, nail bed care, cuticle maintenance, heel conditioning and hydration for an overall refreshed and well-maintained appearance.", image_url: "https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/elara/services/elara-sole.jpg", is_trademarked: true, display_order: 35 }),
+  // Specialised Foot Care (clinic brochure imagery)
+  makeItemTreatment({ id: "tr-elara-heel-regenesis", brand_key: "elara", slug: "elara-heel-regenesis-protocol", name: "Heel Regeneresis Protocol™", category_id: "cat-elara-handfoot", subcategory_id: "sub-elara-foot-care", badge: "Specialised Foot Care", full_description: "An intensive heel-repair treatment designed to address rough, dry, thickened and compromised heel skin. This specialised protocol focuses on exfoliation, skin conditioning, intensive hydration and restoration of smoother-looking heels.", image_url: "https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/clinic/Heel-Regenesis-Protocol.jpg", is_trademarked: true, display_order: 33 }),
+  makeItemTreatment({ id: "tr-elara-nail-matrix", brand_key: "elara", slug: "elara-nail-matrix-restore", name: "Nail Matrix Restore Therapy™", category_id: "cat-elara-handfoot", subcategory_id: "sub-elara-foot-care", badge: "Specialised Foot Care", full_description: "A specialised nail bed and cuticle care treatment designed to support the appearance and maintenance of healthy-looking nails and surrounding tissues. The protocol focuses on nail bed conditioning, cuticle care, surface maintenance and intensive nourishment.", image_url: "https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/clinic/Nail-Matrix-Restore-Therapy.jpg", is_trademarked: true, display_order: 34 }),
+  makeItemTreatment({ id: "tr-elara-soul-renewal", brand_key: "elara", slug: "elara-soul-renewal-protocol", name: "Soul Renewal Protocol™", category_id: "cat-elara-handfoot", subcategory_id: "sub-elara-foot-care", badge: "Specialised Foot Care", full_description: "A complete foot maintenance regimen designed to provide comprehensive foot care. This protocol incorporates professional foot cleansing, exfoliation, nail bed care, cuticle maintenance, heel conditioning and hydration for an overall refreshed and well-maintained appearance.", image_url: "https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/clinic/Sole-Renewal-Protocol.jpg", is_trademarked: true, display_order: 35 }),
 
   // Specialised Hand Care
   makeItemTreatment({
@@ -640,8 +648,8 @@ export const DEFAULT_ACADEMY_SECTIONS: Record<string, SectionWithItems> = {
         "At MAP Academy, we believe professional education should create opportunities beyond geographical boundaries. Through international training initiatives, professional collaborations, industry networking and exposure to global techniques, we aim to connect our students with the evolving international Permanent Makeup industry. Our professional network and industry connections extend across 25+ countries, creating opportunities for knowledge exchange, international exposure and professional development.",
       primary_cta_label: "Explore International Opportunities",
       primary_cta_href: "#academy-admissions",
-      image_url: "https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/academy/academy-masterclass.jpg",
-      image_alt: "Live colour theory and international PMU masterclass classroom at MAP Academy",
+      image_url: "https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/hero-images/academy/story-reception.jpg",
+      image_alt: "Modern blue and marble reception lobby at MAP Academy India",
       badges: ["25+ Countries Network"],
       display_order: 3,
     },
@@ -795,7 +803,7 @@ export const DEFAULT_ACADEMY_TREATMENTS: TreatmentRow[] = [
       "Client Assessment and Consultation.",
       "Hygiene, Safety and Professional Practice.",
     ],
-    image_url: "https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/academy/academy-fellowship.jpg",
+    image_url: "https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/pmu-paramedical-indian.jpg",
     is_featured: true,
     display_order: 1,
   }),
@@ -833,7 +841,7 @@ export const DEFAULT_ACADEMY_TREATMENTS: TreatmentRow[] = [
       "A professional development pathway focused on advanced Permanent Makeup and micropigmentation knowledge, technical application and practical competency.",
     follow_up_description:
       "Programme eligibility, duration, curriculum and certification details will be communicated during admissions.",
-    image_url: "https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/hero-images/academy/academy-hero.jpg",
+    image_url: "https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/services/vitiligo.jpg",
     display_order: 3,
   }),
   makeItemTreatment({
@@ -855,7 +863,7 @@ export const DEFAULT_ACADEMY_TREATMENTS: TreatmentRow[] = [
       "Advanced Pigmentology and Colour Correction.",
       "Scar Camouflage and Micropigmentation.",
     ],
-    image_url: "https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/academy/academy-masterclass.jpg",
+    image_url: "https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/services/scar-camouflage.jpg",
     display_order: 4,
   }),
   makeItemTreatment({
@@ -873,7 +881,7 @@ export const DEFAULT_ACADEMY_TREATMENTS: TreatmentRow[] = [
       "Professionals interested in learning new techniques.",
       "Artists seeking personalised technical guidance.",
     ],
-    image_url: "https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/academy/academy-fellowship.jpg",
+    image_url: "https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/services/stretch-mark.jpg",
     display_order: 5,
   }),
 ];

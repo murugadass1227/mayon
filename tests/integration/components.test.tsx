@@ -137,7 +137,7 @@ describe("ChatWidget", () => {
     fireEvent.click(screen.getByRole("button", { name: /open whatsapp chat/i }));
 
     // Shows header title, logo role, suggested topics & direct bar
-    expect(screen.getByText("Mayon Clinic Concierge")).toBeInTheDocument();
+    expect(screen.getByText("Mayon Aesthetic Centre Concierge")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /Skin Rejuvenation/i })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Direct Chat/i })).toHaveAttribute(
       "href",

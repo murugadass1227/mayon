@@ -292,8 +292,8 @@ export const DEFAULT_HOME_SECTIONS: Record<string, SectionWithItems> = {
         description:
           "Painless full-body laser hair reduction, Pico for pigmentation and Q-Switch toning — performed on premium platforms.",
         badge_text: "Body",
-        image_url: "https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/treatments-laser-indian.jpg",
-        image_alt: "Laser therapies at Mayon Aesthetic Centre",
+        image_url: "https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/treatments-laser-body-indian.jpg",
+        image_alt: "Body and leg diode laser hair reduction therapy at Mayon Aesthetic Centre",
         link_label: "Explore Body Treatments",
         link_href: "/services#laser",
         bullets: ["Full-body LHR", "Pico pigmentation", "Q-Switch skin toning"],
@@ -324,8 +324,8 @@ export const DEFAULT_HOME_SECTIONS: Record<string, SectionWithItems> = {
         description:
           "Home to India's 1st hyper realistic PMU, with Guinness World Record artistry and dermatologist-led care. Microblading, lip blush, eyeliner and paramedical pigmentation performed by a Guinness World Record PMU specialist with premium pigments and luxury healed results.",
         badge_text: "PMU",
-        image_url: "https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/pmu-brows-indian.jpg",
-        image_alt: "Permanent Makeup artistry at Mayon Aesthetic Centre",
+        image_url: "https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/pmu-showcase-composite.jpg",
+        image_alt: "Permanent Makeup portrait showcasing feathered brows, fine eyeliner and rose-nude lip blush",
         link_label: "Explore PMU Treatments",
         link_href: "/pmu",
         bullets: ["Hyper realistic brows & ombré", "Lip blush & eyeliner PMU", "Paramedical camouflage"],
@@ -366,7 +366,7 @@ export const DEFAULT_HOME_SECTIONS: Record<string, SectionWithItems> = {
       eyebrow: "All Treatments",
       title: "Every signature service, one tap away.",
       description:
-        "Browse our full catalogue of dermatologist-led aesthetic, PMU, skin, scalp, and laser services.",
+        "Browse our full catalogue of dermatologist-led skin, hair & scalp, permanent makeup, laser, and heel & foot care services.",
       display_order: 9,
     }),
     items: [
@@ -384,36 +384,8 @@ export const DEFAULT_HOME_SECTIONS: Record<string, SectionWithItems> = {
           "Derma Polish Renewal",
           "Follicular Smoothening",
           "Back Acne Control Protocol",
-          "Heel Regenesis Protocol",
-          "Nail Matrix Restore",
-          "Sole Renewal Protocol",
         ],
         display_order: 1,
-      }),
-      makeItem({
-        section_id: "all-t",
-        item_key: "pmu",
-        title: "Permanent Makeup",
-        link_href: "/pmu",
-        bullets: [
-          "Microblading",
-          "Ombré Brows",
-          "Powder Brows",
-          "Combination Brows",
-          "Lip Blush",
-          "Dark Lip Neutralisation",
-          "Eyeliner PMU",
-          "SMP — Scalp Micropigmentation",
-          "Hairline Refinement",
-          "Camouflage of Thinning",
-          "Vitiligo Camouflage Correction",
-          "Scar Camouflage",
-          "Stretch Mark Camouflage",
-          "Areola Restoration",
-          "Burn Mark Camouflage",
-          "Custom Corrective Plans",
-        ],
-        display_order: 2,
       }),
       makeItem({
         section_id: "all-t",
@@ -434,6 +406,31 @@ export const DEFAULT_HOME_SECTIONS: Record<string, SectionWithItems> = {
           "Weak Follicles",
           "Scalp Imbalance",
         ],
+        display_order: 2,
+      }),
+      makeItem({
+        section_id: "all-t",
+        item_key: "pmu",
+        title: "Permanent Makeup",
+        link_href: "/pmu",
+        bullets: [
+          "Microblading",
+          "Ombré Brows",
+          "Powder Brows",
+          "Combination Brows",
+          "Lip Blush",
+          "Dark Lip Neutralisation",
+          "Smokers Lips Correction",
+          "Lip Vitiligo Camouflage",
+          "Eyeliner PMU",
+          "SMP — Scalp Micropigmentation",
+          "Hairline Refinement",
+          "Vitiligo Camouflage Correction",
+          "Scar Camouflage",
+          "Stretch Mark Camouflage",
+          "Areola Restoration",
+          "Burn Mark Camouflage",
+        ],
         display_order: 3,
       }),
       makeItem({
@@ -451,6 +448,20 @@ export const DEFAULT_HOME_SECTIONS: Record<string, SectionWithItems> = {
           "Full Body Plans",
         ],
         display_order: 4,
+      }),
+      makeItem({
+        section_id: "all-t",
+        item_key: "foot",
+        title: "Heel & Foot Care",
+        link_href: "/services#foot",
+        bullets: [
+          "Heel Regenesis Protocol™",
+          "Nail Matrix Restore Therapy™",
+          "Sole Renewal Protocol™",
+          "Medical Pedicure & Cracked Heel Restoration",
+          "Foot Exfoliation & Hydration",
+        ],
+        display_order: 5,
       }),
     ],
   },
@@ -825,50 +836,296 @@ export const DEFAULT_TESTIMONIALS: TestimonialRow[] = [
 ];
 
 export const DEFAULT_BLOG_POSTS: BlogPostRow[] = [
+  // Skin (3)
   {
-    id: "blog-1",
-    slug: "how-to-choose-right-pmu-brow-style",
-    title: "How to choose the right PMU brow style",
-    category: "PMU",
-    summary:
-      "Microblading vs ombré vs powder — understand what suits your face, skin type, and lifestyle for natural healed results.",
-    body_html:
-      "<p>Choosing between Microblading, Ombré Brows, Powder Brows, and Combination Brows depends on your skin type, natural brow density, and desired finish. During your consultation at Mayon Aesthetic Centre, facial mapping and custom pigment selection ensure naturally refined healed results.</p>",
-    image_url: "https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/pmu-brows-indian.jpg",
-    image_alt: "How to choose the right PMU brow style",
-    display_order: 1,
-    is_published: true,
-    created_at: NOW,
-    updated_at: NOW,
-  },
-  {
-    id: "blog-2",
-    slug: "laser-hair-reduction-what-to-expect",
-    title: "Laser hair reduction: what to expect",
-    category: "Laser",
-    summary:
-      "Comfort, safety, and timelines — a clear guide to sessions, aftercare, and why device quality matters.",
-    body_html:
-      "<p>Dermatologist-supervised laser hair reduction uses precision platforms calibrated for comfort and safety across sensitive and full-body areas. Structured session intervals target active hair growth phases for smooth, long-lasting reduction with minimal downtime.</p>",
-    image_url: "https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/treatments-laser-indian.jpg",
-    image_alt: "Laser hair reduction: what to expect",
-    display_order: 2,
-    is_published: true,
-    created_at: NOW,
-    updated_at: NOW,
-  },
-  {
-    id: "blog-3",
+    id: "blog-skin-1",
     slug: "glow-protocols-facials-vs-medi-facials",
     title: "Glow protocols: facials vs medi-facials",
     category: "Skin",
     summary:
       "Hydration, pigmentation, texture — learn which facial route works best based on your goal and skin behaviour.",
     body_html:
-      "<p>While salon facials focus on surface relaxation, dermatologist-led medi-facials and Hydrafacial protocols target hydration, uneven tone, congestion, and cellular renewal using medical-grade serums and personalized clinical assessment.</p>",
-    image_url: "https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/treatments-skin-indian.jpg",
-    image_alt: "Glow protocols: facials vs medi-facials",
+      "<p>While salon facials focus on surface relaxation, dermatologist-led medi-facials and Hydrafacial protocols target hydration, uneven tone, congestion, and cellular renewal using medical-grade serums and personalized clinical assessment.</p><p>At Mayon Aesthetic Centre in Velachery, Chennai, Glass Skin Refinement™ and Tone Balance Therapy™ are customised after evaluating barrier health, pigmentation depth, and sensitivity.</p>",
+    image_url: "https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/clinic/Glass-Skin-Refinement.jpg",
+    image_alt: "Hydrating glass skin facial glow guide",
+    display_order: 1,
+    is_published: true,
+    created_at: NOW,
+    updated_at: NOW,
+  },
+  {
+    id: "blog-skin-2",
+    slug: "bridal-skin-prep-timeline-chennai",
+    title: "Bridal skin prep: a 90-day clinical timeline",
+    category: "Skin",
+    summary:
+      "How to pace medi-facials, barrier repair, and radiance sessions before your wedding without last-minute irritation.",
+    body_html:
+      "<p>Lasting bridal luminosity comes from steady skin conditioning rather than aggressive peels the week of the wedding. Starting 8–12 weeks ahead allows gentle pigment balancing, hydration layering, and predictable recovery before makeup trials.</p>",
+    image_url: "https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/clinic/Bridal-Skin-Prep-Program.jpg",
+    image_alt: "Bridal skin preparation program in Chennai",
+    display_order: 2,
+    is_published: true,
+    created_at: NOW,
+    updated_at: NOW,
+  },
+  {
+    id: "blog-skin-3",
+    slug: "radiance-boost-pigmentation-and-tone-guide",
+    title: "Uneven skin tone & pigmentation: choosing gentle correction",
+    category: "Skin",
+    summary:
+      "Understand melasma, tanning, and dullness triggers on Indian skin tones and why sun protection anchors every plan.",
+    body_html:
+      "<p>Indian melanin-rich skin responds best to measured, dermatologist-guided brightening protocols combined with broad-spectrum mineral SPF. Over-exfoliation can trigger rebound pigmentation, which is why Tone Balance Therapy™ pairs gentle resurfacing with calming hydration.</p>",
+    image_url: "https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/services/radiance-boost.jpg",
+    image_alt: "Radiance boost skin brightening treatment",
     display_order: 3,
+    is_published: true,
+    created_at: NOW,
+    updated_at: NOW,
+  },
+  // Hair & Scalp (3)
+  {
+    id: "blog-hair-1",
+    slug: "scalp-detox-and-follicular-health-guide",
+    title: "Scalp detox & trichoscopy: why root clarity comes first",
+    category: "Hair & Scalp",
+    summary:
+      "Buildup, humidity, and excess sebum can suffocate hair follicles. Learn how clinical scalp detox prepares roots for growth care.",
+    body_html:
+      "<p>In Chennai's humid climate, sweat, hard water residue, and styling buildup accumulate around follicular openings. Trico Detox™ deeply cleanses and rebalances the scalp environment before nourishment serums or growth factor infusions are introduced.</p>",
+    image_url: "https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/clinic/Trico-Detox.jpg",
+    image_alt: "Scalp assessment with magnifying glass for trichology care",
+    display_order: 4,
+    is_published: true,
+    created_at: NOW,
+    updated_at: NOW,
+  },
+  {
+    id: "blog-hair-2",
+    slug: "oxygenating-scalp-therapy-for-thinning-hair",
+    title: "Oxygenating scalp therapy for itchy, oily or stressed scalps",
+    category: "Hair & Scalp",
+    summary:
+      "When hair feels flat and roots feel irritated, targeted oxygenation soothes inflammation and restores scalp comfort.",
+    body_html:
+      "<p>Folly Revive™ uses fine oxygenation mist and soothing clinical actives to calm scalp sensitivity, reduce excess oiliness, and support healthier root resilience across seasonal shedding or stress-induced hair fall.</p>",
+    image_url: "https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/services/folly-revive.jpg",
+    image_alt: "Oxygenating scalp therapy session",
+    display_order: 5,
+    is_published: true,
+    created_at: NOW,
+    updated_at: NOW,
+  },
+  {
+    id: "blog-hair-3",
+    slug: "gfc-and-derma-root-hair-fall-recovery",
+    title: "GFC vs Derma Root Infusion for active hair fall",
+    category: "Hair & Scalp",
+    summary:
+      "Compare autologous growth factor concentrate (GFC) with targeted nutrient infusions for early thinning and post-pregnancy shedding.",
+    body_html:
+      "<p>GFC Elite™ delivers concentrated growth factors directly to active follicles under dermatologist supervision, while Derma Root Infusion™ replenishes essential scalp nutrients. Combining both often delivers stronger support for early-stage thinning and receding hairlines.</p>",
+    image_url: "https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/services/derma-root.jpg",
+    image_alt: "Derma Root scalp serum infusion",
+    display_order: 6,
+    is_published: true,
+    created_at: NOW,
+    updated_at: NOW,
+  },
+  // Body Treatments (3)
+  {
+    id: "blog-body-1",
+    slug: "body-polishing-and-back-skin-renewal",
+    title: "Clinical body polishing for smoother, brighter back skin",
+    category: "Body Treatments",
+    summary:
+      "Move beyond gritty scrubs with structured exfoliation and hydration tailored for occasion wear and uneven body tan.",
+    body_html:
+      "<p>Derma Polish Renewal™ refines dull, congested back and shoulder skin without micro-tears. It is especially popular before sleeveless bridal outfits, pairing gentle resurfacing with barrier-replenishing moisturisers.</p>",
+    image_url: "https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/services/derma-polish.jpg",
+    image_alt: "Derma Polish body skin renewal session",
+    display_order: 7,
+    is_published: true,
+    created_at: NOW,
+    updated_at: NOW,
+  },
+  {
+    id: "blog-body-2",
+    slug: "smoothing-rough-arms-strawberry-skin-guide",
+    title: "Managing strawberry skin & bumpy upper arms clinically",
+    category: "Body Treatments",
+    summary:
+      "Why keratosis pilaris and ingrown hair bumps persist — and how follicular smoothening restores soft texture safely.",
+    body_html:
+      "<p>Rough, dotty skin on arms and legs often stems from trapped keratin around hair follicles. Follicular Smoothening Therapy™ combines gentle keratolytic care, calming hydration, and optional laser hair reduction advice to refine skin texture gradually.</p>",
+    image_url: "https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/services/follicular-smoothening.jpg",
+    image_alt: "Follicular smoothening upper arm therapy",
+    display_order: 8,
+    is_published: true,
+    created_at: NOW,
+    updated_at: NOW,
+  },
+  {
+    id: "blog-body-3",
+    slug: "back-acne-and-body-pigmentation-consultation",
+    title: "Clearing back acne and post-breakout marks calmly",
+    category: "Body Treatments",
+    summary:
+      "A practical look at sweat, friction, and follicle congestion — and how dermatologist-led body peels reduce dark spots.",
+    body_html:
+      "<p>Back acne responds best to consistent pore-clearing protocols rather than harsh drying washes. During consultation, our clinicians assess active breakouts alongside post-inflammatory pigmentation to tailor a gentle multi-session clarifying plan.</p>",
+    image_url: "https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/skin-peel-back-indian.jpg",
+    image_alt: "Dermatologist consultation for body and back skin care",
+    display_order: 9,
+    is_published: true,
+    created_at: NOW,
+    updated_at: NOW,
+  },
+  // Laser Treatments (3)
+  {
+    id: "blog-laser-1",
+    slug: "laser-hair-reduction-what-to-expect",
+    title: "Laser hair reduction: what to expect",
+    category: "Laser Treatments",
+    summary:
+      "Comfort, safety, and timelines — a clear guide to body sessions, aftercare, and why device quality matters.",
+    body_html:
+      "<p>Dermatologist-supervised laser hair reduction uses cooled platforms calibrated for comfort and safety across arms, legs, and full-body zones. Structured 4–6 week intervals target active growth phases for smooth, long-lasting reduction with minimal downtime.</p>",
+    image_url: "https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/clinic/legs-and-arms-laser.jpeg",
+    image_alt: "Diode laser hair reduction on lower leg",
+    display_order: 10,
+    is_published: true,
+    created_at: NOW,
+    updated_at: NOW,
+  },
+  {
+    id: "blog-laser-2",
+    slug: "underarm-and-sensitive-zone-laser-safety",
+    title: "Underarm & intimate laser hair reduction: hygiene & comfort",
+    category: "Laser Treatments",
+    summary:
+      "How skin-tone calibration, sterile protocols, and cooling tips make sensitive-area laser fast and comfortable.",
+    body_html:
+      "<p>Sensitive areas require gentler fluences, single-use hygiene prep, and attentive dermatologist oversight. Most clients notice reduced ingrown hairs and smoother skin after just a few scheduled sessions.</p>",
+    image_url: "https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/services/underarm-laser.jpg",
+    image_alt: "Underarm laser hair reduction session",
+    display_order: 11,
+    is_published: true,
+    created_at: NOW,
+    updated_at: NOW,
+  },
+  {
+    id: "blog-laser-3",
+    slug: "pico-vs-q-switch-laser-for-pigmentation",
+    title: "Pico Laser vs Q-Switch Laser for pigmentation & toning",
+    category: "Laser Treatments",
+    summary:
+      "Compare pulse speed, pigment shattering, and downtime when choosing between Q-Switch toning and Pico rejuvenation.",
+    body_html:
+      "<p>Both Q-Switch and Pico lasers break down excess melanin safely without ablating the surface barrier. Pico's ultra-short pulses generate less heat, making it ideal for stubborn spots and deeper pigment, while Q-Switch excels at gentle overall brightening and maintenance toning.</p>",
+    image_url: "https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/services/pico-laser.jpg",
+    image_alt: "Pico laser pigmentation and toning treatment",
+    display_order: 12,
+    is_published: true,
+    created_at: NOW,
+    updated_at: NOW,
+  },
+  // Permanent Makeup (3)
+  {
+    id: "blog-pmu-1",
+    slug: "how-to-choose-right-pmu-brow-style",
+    title: "How to choose the right PMU brow style",
+    category: "Permanent Makeup",
+    summary:
+      "Microblading vs Feather Brows vs Ombré vs Combination — find what suits your face, skin type, and lifestyle.",
+    body_html:
+      "<p>Choosing between Feather Brows, Microblading, Ombré Shading, and Combination Brows depends on oiliness, natural brow density, and desired softness. Detailed facial mapping and custom undertone matching ensure naturally healed results that age gracefully.</p>",
+    image_url: "https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/services/combination-brows.jpg",
+    image_alt: "Close-up of natural combination PMU brows",
+    display_order: 13,
+    is_published: true,
+    created_at: NOW,
+    updated_at: NOW,
+  },
+  {
+    id: "blog-pmu-2",
+    slug: "lip-blush-vs-dark-lip-neutralisation-guide",
+    title: "Lip Blush vs Dark Lip Neutralisation & Smokers Lips Correction",
+    category: "Permanent Makeup",
+    summary:
+      "Why melanin-rich or uneven lips need neutralisation first before adding soft rose-nude lip blush colour.",
+    body_html:
+      "<p>Darker or two-toned lips require warm corrective pigments first to cancel cool purple or brown undertones evenly. Once healed, optional soft lip blush can brighten the overall finish for naturally balanced lips with zero lipstick smudge.</p>",
+    image_url: "https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/elara/services/elara-dark-lip.jpg",
+    image_alt: "Dark lip neutralisation healed side profile",
+    display_order: 14,
+    is_published: true,
+    created_at: NOW,
+    updated_at: NOW,
+  },
+  {
+    id: "blog-pmu-3",
+    slug: "waterline-eyeliner-and-smp-aftercare-essentials",
+    title: "Permanent eyeliner & aftercare: keeping lines crisp and soft",
+    category: "Permanent Makeup",
+    summary:
+      "From subtle waterline lash enhancement to classic wing styles — what healing looks like week by week.",
+    body_html:
+      "<p>Permanent eyeliner enhances lash density effortlessly every morning. Keeping the eye area dry and oil-free for 7–10 days, avoiding mascara during initial flaking, and scheduling your 6-week perfecting touch-up lock in refined definition.</p>",
+    image_url: "https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/pmu-eyeliner-indian.jpg",
+    image_alt: "Subtle permanent waterline eyeliner enhancement",
+    display_order: 15,
+    is_published: true,
+    created_at: NOW,
+    updated_at: NOW,
+  },
+  // Heel & Foot Care (3)
+  {
+    id: "blog-foot-1",
+    slug: "repairing-cracked-heels-with-clinical-care",
+    title: "Repairing cracked heels with Heel Regenesis Protocol™",
+    category: "Heel & Foot Care",
+    summary:
+      "Why filing alone makes fissures worse — and how clinical softening, gentle exfoliation, and lipid sealing rebuild smooth heels.",
+    body_html:
+      "<p>Deep heel cracks form when thickened, dry skin splits under daily pressure. Heel Regenesis Protocol™ softens hyperkeratotic buildup safely before sealing moisture into renewed skin layers for lasting walking comfort.</p>",
+    image_url: "https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/services/heel-regenesis.jpg",
+    image_alt: "Clinical heel restoration session",
+    display_order: 16,
+    is_published: true,
+    created_at: NOW,
+    updated_at: NOW,
+  },
+  {
+    id: "blog-foot-2",
+    slug: "nail-matrix-health-and-cuticle-restoration",
+    title: "Nail Matrix Restore Therapy™: caring for brittle toenails",
+    category: "Heel & Foot Care",
+    summary:
+      "Sterile instruments, cuticle preservation, and targeted nourishment for stronger, healthier-looking nail plates.",
+    body_html:
+      "<p>Aggressive cutting weakens the nail matrix and invites ridges or discoloration. Nail Matrix Restore Therapy™ relies on medical-grade sterilisation, gentle cuticle conditioning, and restorative oils to support healthy nail growth.</p>",
+    image_url: "https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/services/nail-matrix.jpg",
+    image_alt: "Sterile nail matrix restore care",
+    display_order: 17,
+    is_published: true,
+    created_at: NOW,
+    updated_at: NOW,
+  },
+  {
+    id: "blog-foot-3",
+    slug: "medical-pedicure-vs-salon-pedicure-sole-renewal",
+    title: "Medical pedicure vs salon pedicure: why hygiene matters",
+    category: "Heel & Foot Care",
+    summary:
+      "How Sole Renewal Protocol™ prioritises clinical sterilisation, dry callus smoothing, and deep hydration over soaking alone.",
+    body_html:
+      "<p>Unlike routine salon pedicures that rely on communal soaking tubs and razor blades, medical-grade Sole Renewal Protocol™ uses sterilised clinical tools and evidence-based hydration balms for safer, smoother feet.</p>",
+    image_url: "https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/services/sole-renewal.jpg",
+    image_alt: "Sole Renewal medical foot care session",
+    display_order: 18,
     is_published: true,
     created_at: NOW,
     updated_at: NOW,
@@ -876,12 +1133,13 @@ export const DEFAULT_BLOG_POSTS: BlogPostRow[] = [
 ];
 
 export const DEFAULT_FAQS: FaqRow[] = [
+  // PMU (7)
   {
     id: "faq-1",
     brand_key: "mayon",
     question: "Why is Mayon known for hyper realistic PMU in India?",
     answer:
-      "Mayon Aesthetic Centre is recognised for India's 1st hyper realistic PMU, with Guinness World Record artistry, dermatologist-led protocols, and naturally refined healed results.",
+      "Mayon Aesthetic Centre is recognised for India's 1st hyper realistic PMU, with Guinness World Record artistry, dermatologist-led protocols, custom pigment matching for Indian undertones, and naturally refined healed results.",
     category: "PMU",
     display_order: 1,
     is_published: true,
@@ -891,9 +1149,9 @@ export const DEFAULT_FAQS: FaqRow[] = [
   {
     id: "faq-2",
     brand_key: "mayon",
-    question: "Is PMU permanent?",
+    question: "What is the difference between Microblading, Feather Brows, Ombré Shading and Combination Brows?",
     answer:
-      "PMU is semi-permanent and gradually fades over time depending on skin type, lifestyle, and aftercare.",
+      "Microblading creates crisp manual hair strokes best for dry-to-normal skin. Feather Brows™ replicate ultra-fine natural hair growth with softer density. Ombré Shading delivers an airy powder gradient suitable for oily or combination skin, while Combination Brows blend front hair strokes with soft shaded tails.",
     category: "PMU",
     display_order: 2,
     is_published: true,
@@ -903,9 +1161,9 @@ export const DEFAULT_FAQS: FaqRow[] = [
   {
     id: "faq-3",
     brand_key: "mayon",
-    question: "Are PMU procedures dermatologist-led?",
+    question: "Is PMU permanent and how long do results last?",
     answer:
-      "Yes, PMU procedures at Mayon Aesthetic Centre are performed under professional expertise with precision-based planning and customization.",
+      "PMU is semi-permanent and fades softly over 1–3 years depending on skin type, sun exposure, skincare actives, and aftercare. A perfecting touch-up at 6–8 weeks locks in even colour retention.",
     category: "PMU",
     display_order: 3,
     is_published: true,
@@ -915,10 +1173,10 @@ export const DEFAULT_FAQS: FaqRow[] = [
   {
     id: "faq-4",
     brand_key: "mayon",
-    question: "Is GFC suitable for hair fall?",
+    question: "Are PMU procedures dermatologist-led and safe?",
     answer:
-      "GFC treatments are designed for active hair fall and early thinning concerns to support healthier scalp and hair growth.",
-    category: "Hair & Scalp",
+      "Yes. All cosmetic and paramedical PMU procedures at Mayon Aesthetic Centre and Mayon Elara follow dermatologist-guided assessment, medical-grade sterilisation, single-use cartridges, and high-grade pigments.",
+    category: "PMU",
     display_order: 4,
     is_published: true,
     created_at: NOW,
@@ -927,11 +1185,244 @@ export const DEFAULT_FAQS: FaqRow[] = [
   {
     id: "faq-5",
     brand_key: "mayon",
+    question: "How does Dark Lip Neutralisation differ from Lip Blush and Smokers Lips Correction?",
+    answer:
+      "Dark Lip Neutralisation uses warm corrective pigments to balance deeper or purple-brown lip tones. Smokers Lips Correction targets darkened borders and uneven discolouration for a healthier even shade. Lip Blush adds a sheer wash of rosy-nude colour once undertones are balanced.",
+    category: "PMU",
+    display_order: 5,
+    is_published: true,
+    created_at: NOW,
+    updated_at: NOW,
+  },
+  {
+    id: "faq-6",
+    brand_key: "mayon",
+    question: "Can Lip Vitiligo Camouflage and skin camouflage blend depigmented patches naturally?",
+    answer:
+      "Yes, for stable and professionally assessed vitiligo patches, scars, or stretch marks, custom pigment matching blends the area toward surrounding skin tone. Suitability and session count are confirmed after an in-clinic evaluation.",
+    category: "PMU",
+    display_order: 6,
+    is_published: true,
+    created_at: NOW,
+    updated_at: NOW,
+  },
+  {
+    id: "faq-7",
+    brand_key: "mayon",
+    question: "What Permanent Eyeliner and Scalp Micropigmentation (SMP) styles are offered?",
+    answer:
+      "We offer Waterline Eyeliner, Classic Eyeliner, Short Wing, Long Wing, and Powder Eyeliner, plus customised Male and Female Scalp Micropigmentation (SMP) for hairline refinement, parting-line density, crown coverage, and buzz-cut illusions.",
+    category: "PMU",
+    display_order: 7,
+    is_published: true,
+    created_at: NOW,
+    updated_at: NOW,
+  },
+  // Skin & Body (5)
+  {
+    id: "faq-8",
+    brand_key: "mayon",
+    question: "What is the difference between a Hydrafacial / medi-facial and a regular salon facial?",
+    answer:
+      "Clinical medi-facials such as Glass Skin Refinement™, Tone Balance Therapy™, and Radiance Boost Protocol™ use medical-grade serums, controlled exfoliation, and dermatologist diagnosis to target pigmentation, hydration, and barrier health — beyond temporary surface pampering.",
+    category: "Skin & Body",
+    display_order: 8,
+    is_published: true,
+    created_at: NOW,
+    updated_at: NOW,
+  },
+  {
+    id: "faq-9",
+    brand_key: "mayon",
+    question: "How far in advance should I book the Bridal Skin Prep Program™ or Groom Skin Reset™?",
+    answer:
+      "We recommend starting 8–12 weeks before the wedding for calm, progressive glow, oil balance, and pigmentation refinement without rushing treatments close to event days.",
+    category: "Skin & Body",
+    display_order: 9,
+    is_published: true,
+    created_at: NOW,
+    updated_at: NOW,
+  },
+  {
+    id: "faq-10",
+    brand_key: "mayon",
+    question: "Do you treat back acne, bumpy arms, and strawberry skin?",
+    answer:
+      "Yes. Clarifying Back Acne Control™, Derma Polish Renewal™, and Follicular Smoothening Therapy™ target back breakouts, body tan, keratosis pilaris bumps, and rough texture safely.",
+    category: "Skin & Body",
+    display_order: 10,
+    is_published: true,
+    created_at: NOW,
+    updated_at: NOW,
+  },
+  {
+    id: "faq-11",
+    brand_key: "mayon",
+    question: "Are vitiligo, scar, burn mark, and stretch mark camouflage permanent?",
+    answer:
+      "Paramedical camouflage is semi-permanent corrective pigmentation that softens colour contrast over multiple subtle layers. Longevity depends on sun protection, skin area, and healing stability.",
+    category: "Skin & Body",
+    display_order: 11,
+    is_published: true,
+    created_at: NOW,
+    updated_at: NOW,
+  },
+  {
+    id: "faq-12",
+    brand_key: "mayon",
+    question: "Are skin treatments safe for sensitive and melanin-rich Indian skin tones?",
+    answer:
+      "Every protocol is customised to Fitzpatrick skin types III–VI with calm, non-aggressive actives, patch testing when needed, and clear home-care guidance to protect the skin barrier.",
+    category: "Skin & Body",
+    display_order: 12,
+    is_published: true,
+    created_at: NOW,
+    updated_at: NOW,
+  },
+  // Hair & Scalp (4)
+  {
+    id: "faq-13",
+    brand_key: "mayon",
+    question: "Is GFC suitable for hair fall and early hair thinning?",
+    answer:
+      "Yes. GFC Elite™ and GFC + Derma Root Protocol™ are designed for active hair fall, post-pregnancy shedding, and early-stage thinning to nourish follicles and support visibly denser growth.",
+    category: "Hair & Scalp",
+    display_order: 13,
+    is_published: true,
+    created_at: NOW,
+    updated_at: NOW,
+  },
+  {
+    id: "faq-14",
+    brand_key: "mayon",
+    question: "How do Trico Detox™, Folly Revive™, and Derma Root Infusion™ work together?",
+    answer:
+      "Trico Detox™ clears buildup and excess sebum, Folly Revive™ oxygenates and soothes irritated scalps, and Derma Root Infusion™ delivers targeted nutrition directly to support stronger hair roots.",
+    category: "Hair & Scalp",
+    display_order: 14,
+    is_published: true,
+    created_at: NOW,
+    updated_at: NOW,
+  },
+  {
+    id: "faq-15",
+    brand_key: "mayon",
+    question: "How many scalp or GFC sessions are usually recommended?",
+    answer:
+      "Most clients start with 4–6 sessions spaced 3–4 weeks apart, followed by maintenance visits determined after dermatologist scalp review.",
+    category: "Hair & Scalp",
+    display_order: 15,
+    is_published: true,
+    created_at: NOW,
+    updated_at: NOW,
+  },
+  {
+    id: "faq-16",
+    brand_key: "mayon",
+    question: "When should I consider SMP vs GFC hair restoration?",
+    answer:
+      "GFC targets active follicles to support natural hair density where hair is still present. Scalp Micropigmentation (SMP) offers immediate visual density camouflage for wider thinning areas, scars, or receding hairlines.",
+    category: "Hair & Scalp",
+    display_order: 16,
+    is_published: true,
+    created_at: NOW,
+    updated_at: NOW,
+  },
+  // Laser (4)
+  {
+    id: "faq-17",
+    brand_key: "mayon",
     question: "Do laser treatments require downtime?",
     answer:
-      "Most laser procedures involve minimal downtime depending on the treatment protocol and skin condition.",
+      "Most laser procedures — including diode laser hair reduction, Q-Switch toning, and Pico laser — involve minimal to no downtime. Mild warmth or redness settles quickly with cooling care and sunscreen.",
     category: "Laser",
-    display_order: 5,
+    display_order: 17,
+    is_published: true,
+    created_at: NOW,
+    updated_at: NOW,
+  },
+  {
+    id: "faq-18",
+    brand_key: "mayon",
+    question: "Is full-body laser hair reduction painless and safe for Indian skin?",
+    answer:
+      "Yes. Our medical-grade cooled laser platforms are calibrated specifically for Indian skin tones across face, upper lip, underarms, bikini, arms, legs, and full-body plans for comfortable, progressive reduction.",
+    category: "Laser",
+    display_order: 18,
+    is_published: true,
+    created_at: NOW,
+    updated_at: NOW,
+  },
+  {
+    id: "faq-19",
+    brand_key: "mayon",
+    question: "What is the difference between Q-Switch Laser and Pico Laser?",
+    answer:
+      "Q-Switch Laser provides reliable skin toning and mild pigmentation lightening, while Pico Laser delivers ultra-short pulses with minimal heat — ideal for stubborn melasma support, acne marks, and targeted tattoo lightening.",
+    category: "Laser",
+    display_order: 19,
+    is_published: true,
+    created_at: NOW,
+    updated_at: NOW,
+  },
+  {
+    id: "faq-20",
+    brand_key: "mayon",
+    question: "Can unwanted old eyebrow microblading or tattoos be lightened with laser?",
+    answer:
+      "Yes. Targeted laser tattoo lightening sessions gradually fade unwanted body tattoos or old pigments over a structured, skin-safe schedule before optional re-work.",
+    category: "Laser",
+    display_order: 20,
+    is_published: true,
+    created_at: NOW,
+    updated_at: NOW,
+  },
+  // Heel & Foot Care (2)
+  {
+    id: "faq-21",
+    brand_key: "mayon",
+    question: "What makes Heel Regenesis Protocol™ different from a salon pedicure?",
+    answer:
+      "Heel Regenesis Protocol™, Nail Matrix Restore Therapy™, and Sole Renewal Protocol™ use medical-grade sterilised tools, gentle clinical exfoliation, and deep restorative hydration specifically designed for cracked heels, dry soles, and brittle nails.",
+    category: "Heel & Foot Care",
+    display_order: 21,
+    is_published: true,
+    created_at: NOW,
+    updated_at: NOW,
+  },
+  {
+    id: "faq-22",
+    brand_key: "mayon",
+    question: "How often should I book medical heel and foot care?",
+    answer:
+      "For severely cracked heels, an initial intensive visit followed by a 3–4 week maintenance session keeps soles smooth, supple, and fissure-free.",
+    category: "Heel & Foot Care",
+    display_order: 22,
+    is_published: true,
+    created_at: NOW,
+    updated_at: NOW,
+  },
+  // Booking & Clinic (2)
+  {
+    id: "faq-23",
+    brand_key: "mayon",
+    question: "Where is Mayon Aesthetic Centre located and what are the clinic hours?",
+    answer:
+      "We are located at 1st Floor, Lingavel Towers, Velachery Bypass Rd, Velachery, Chennai 600042 (Mayon Elara Studio at 100 Feet Road, Velachery). Open 10:30 AM to 7:30 PM, Mondays off. Prior appointment is mandatory.",
+    category: "Booking & Clinic",
+    display_order: 23,
+    is_published: true,
+    created_at: NOW,
+    updated_at: NOW,
+  },
+  {
+    id: "faq-24",
+    brand_key: "mayon",
+    question: "How do I book an appointment or explore MAP Academy courses?",
+    answer:
+      "Use the WhatsApp booking form on any page, call us directly, or explore Mayon Elara (Nails, Brows, Lashes & PMU Studio) and MAP Academy (Fellowships, Masterclasses & Workshops) from the top brand switcher.",
+    category: "Booking & Clinic",
+    display_order: 24,
     is_published: true,
     created_at: NOW,
     updated_at: NOW,

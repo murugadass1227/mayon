@@ -18,8 +18,18 @@ export function BlogPreviewSection({
   posts: BlogPostRow[];
 }) {
   const [selectedPost, setSelectedPost] = useState<BlogPostRow | null>(null);
+  const [activeCategory, setActiveCategory] = useState<string>("All");
 
   if (posts.length === 0) return null;
+
+  const categories = [
+    "All",
+    ...Array.from(new Set(posts.map((p) => p.category).filter(Boolean))),
+  ];
+  const visiblePosts =
+    activeCategory === "All"
+      ? posts
+      : posts.filter((p) => p.category === activeCategory);
 
   return (
     <section id="blog" className="relative overflow-hidden bg-[#E1E8DF]/30 section-space">
@@ -32,8 +42,52 @@ export function BlogPreviewSection({
           />
         </FadeIn>
 
-        <StaggerContainer className="mt-5 grid grid-cols-1 gap-4 sm:mt-8 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 lg:gap-6">
-          {posts.map((post) => (
+        {categories.length > 2 ? (
+          <div
+            className="no-scrollbar mt-5 flex touch-pan-x items-center gap-2 overflow-x-auto pb-1 sm:mt-7 sm:flex-wrap"
+            role="tablist"
+            aria-label="Filter clinical guides by category"
+          >
+            {categories.map((cat) => {
+              const selected = activeCategory === cat;
+              const count =
+                cat === "All"
+                  ? posts.length
+                  : posts.filter((p) => p.category === cat).length;
+              return (
+                <button
+                  key={cat}
+                  type="button"
+                  role="tab"
+                  aria-selected={selected}
+                  onClick={() => setActiveCategory(cat)}
+                  className={
+                    selected
+                      ? "focus-luxury inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-full border border-[#234638] bg-[#234638] px-4 py-1.5 font-body text-[11.5px] font-semibold uppercase tracking-[0.12em] text-[#F8F5EF] shadow-xs transition-all"
+                      : "focus-luxury inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-full border border-[#DDDCD5] bg-white px-4 py-1.5 font-body text-[11.5px] font-medium uppercase tracking-[0.12em] text-[#234638] transition-all hover:border-[#C2A36B] hover:bg-[#F8F5EF]"
+                  }
+                >
+                  <span>{cat}</span>
+                  <span
+                    className={
+                      selected
+                        ? "rounded-full bg-white/15 px-1.5 py-0.5 text-[10px] text-[#F8F5EF]"
+                        : "rounded-full bg-[#E1E8DF]/75 px-1.5 py-0.5 text-[10px] text-[#234638]"
+                    }
+                  >
+                    {count}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        ) : null}
+
+        <StaggerContainer
+          key={activeCategory}
+          className="mt-5 grid grid-cols-1 gap-4 sm:mt-7 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 lg:gap-6"
+        >
+          {visiblePosts.map((post) => (
             <StaggerItem key={post.id}>
               <article className="card-luxury card-luxury-hover group flex h-full flex-col overflow-hidden">
                 <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#E1E8DF] sm:aspect-[16/10]">

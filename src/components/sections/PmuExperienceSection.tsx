@@ -182,7 +182,7 @@ export function PmuExperienceSection({
       ) : null}
 
       {/* Sticky PMU Subnav */}
-      <div className="sticky top-[64px] z-40 border-y border-[#DDDCD5] bg-[#F8F5EF]/95 backdrop-blur-md sm:top-[78px]">
+      <div className="sticky top-[70px] z-40 border-y border-[#DDDCD5] bg-[#F8F5EF]/95 backdrop-blur-md sm:top-[84px]">
         <div className="container-luxury">
           <nav aria-label="PMU sections" className="no-scrollbar flex touch-pan-x gap-2 overflow-x-auto overscroll-x-contain py-2.5 sm:py-3">
             {PMU_TABS.map((tab) => {

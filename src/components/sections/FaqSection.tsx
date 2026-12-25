@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import * as Accordion from "@radix-ui/react-accordion";
 import { FadeIn } from "@/components/animations";
 import { AppIcon } from "@/components/icons/IconRegistry";
@@ -14,7 +15,18 @@ export function FaqSection({
   section: SectionWithItems;
   faqs: FaqRow[];
 }) {
+  const [activeCategory, setActiveCategory] = useState<string>("All");
+
   if (faqs.length === 0) return null;
+
+  const categories = [
+    "All",
+    ...Array.from(new Set(faqs.map((f) => f.category).filter(Boolean))),
+  ];
+  const visibleFaqs =
+    activeCategory === "All"
+      ? faqs
+      : faqs.filter((f) => f.category === activeCategory);
 
   return (
     <section id="faq" className="relative overflow-hidden bg-[#F8F5EF] section-space">
@@ -26,9 +38,37 @@ export function FaqSection({
           />
         </FadeIn>
 
-        <div className="mt-5 sm:mt-8">
+        {categories.length > 2 ? (
+          <div
+            className="no-scrollbar mt-5 flex touch-pan-x items-center gap-2 overflow-x-auto pb-1 sm:mt-7 sm:flex-wrap"
+            role="tablist"
+            aria-label="Filter frequently asked questions"
+          >
+            {categories.map((cat) => {
+              const selected = activeCategory === cat;
+              return (
+                <button
+                  key={cat}
+                  type="button"
+                  role="tab"
+                  aria-selected={selected}
+                  onClick={() => setActiveCategory(cat)}
+                  className={
+                    selected
+                      ? "focus-luxury inline-flex min-h-[38px] shrink-0 items-center rounded-full border border-[#234638] bg-[#234638] px-4 py-1.5 font-body text-[11px] font-semibold uppercase tracking-[0.12em] text-[#F8F5EF] transition-all"
+                      : "focus-luxury inline-flex min-h-[38px] shrink-0 items-center rounded-full border border-[#DDDCD5] bg-white px-4 py-1.5 font-body text-[11px] font-medium uppercase tracking-[0.12em] text-[#234638] transition-all hover:border-[#C2A36B] hover:bg-[#E1E8DF]/35"
+                  }
+                >
+                  {cat}
+                </button>
+              );
+            })}
+          </div>
+        ) : null}
+
+        <div className="mt-5 sm:mt-7">
           <Accordion.Root type="single" collapsible className="space-y-2.5 sm:space-y-3">
-            {faqs.map((faq) => (
+            {visibleFaqs.map((faq) => (
               <Accordion.Item
                 key={faq.id}
                 value={faq.id}

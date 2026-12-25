@@ -33,9 +33,9 @@ export function StoryProgress({
   return (
     <div className={styles.bottom}>
       <span className={styles.hint}>
-        <Mouse size={21} strokeWidth={1.45} aria-hidden /> Scroll to explore
+        <Mouse size={16} strokeWidth={1.6} aria-hidden /> Scroll or choose a chapter
       </span>
-      <nav aria-label="Story chapters">
+      <nav aria-label="Story chapters" className={styles.chapters}>
         {scenes.map(({ slug }, i) => (
           <button
             key={slug}
@@ -44,13 +44,14 @@ export function StoryProgress({
             }}
             type="button"
             aria-current={index === i ? "step" : undefined}
-            aria-label={`Chapter ${i + 1}, ${captions[slug]}`}
+            aria-label={`Page ${i + 1}: ${captions[slug]}`}
             onClick={() => onSelect(i)}
             onKeyDown={(e) => handleKeyDown(e, i)}
             data-complete={index > i}
+            className={styles.chapterBtn}
           >
-            <span>0{i + 1}</span>
-            <span>{captions[slug]}</span>
+            <span className={styles.chapterNum}>{i + 1}</span>
+            <span className={styles.chapterLabel}>{captions[slug]}</span>
           </button>
         ))}
       </nav>

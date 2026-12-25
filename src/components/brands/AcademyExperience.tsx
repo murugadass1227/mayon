@@ -2,7 +2,9 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useState } from "react";
 import { AcademyCinematicExperience } from "@/components/academy/cinematic/AcademyCinematicExperience";
+import { BrochureRequestModal } from "@/components/brands/BrochureRequestModal";
 import { defaults, type Story } from "@/lib/academy/story";
 import {
   FadeIn,
@@ -73,7 +75,7 @@ export function AcademyExperience({
     : ["iaasnacademy@gmail.com", "admissions.iaasn@gmail.com"];
 
   const brochureUrl = sanitizeUrl(String(settings.metadata?.brochure_url ?? ""));
-  const hasBrochurePdf = Boolean(brochureUrl);
+  const [brochureOpen, setBrochureOpen] = useState(false);
 
   const waHref = (programme: string) =>
     `${settings.whatsapp_url || `https://wa.me/${settings.whatsapp_number}`}?text=${buildWhatsAppQuickBookMessage(
@@ -83,12 +85,12 @@ export function AcademyExperience({
     )}`;
 
   return (
-    <div data-brand="academy" className="academy-page bg-[#FFFFFF] pt-[64px] text-[#101E33] sm:pt-[78px]">
+    <div data-brand="academy" className="academy-page bg-[#FFFFFF] pt-[70px] text-[#101E33] sm:pt-[84px]">
       {story.enabled && <AcademyCinematicExperience story={story} />}
       {/* ===================================================================== */}
       {/* HERO                                                                  */}
       {/* ===================================================================== */}
-      <section id="academy-intro" tabIndex={-1} className="relative scroll-mt-[64px] overflow-hidden border-b border-[#D2DFEE] bg-gradient-to-br from-[#FFFFFF] via-[#EEF4FB]/80 to-[#FFFFFF] py-7 sm:scroll-mt-[78px] sm:py-16 lg:py-20">
+      <section id="academy-intro" tabIndex={-1} className="relative scroll-mt-[70px] overflow-hidden border-b border-[#D2DFEE] bg-gradient-to-br from-[#FFFFFF] via-[#EEF4FB]/80 to-[#FFFFFF] py-7 sm:scroll-mt-[84px] sm:py-16 lg:py-20">
         <div
           className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-[radial-gradient(circle,rgba(11,60,122,0.12),transparent_68%)]"
           aria-hidden
@@ -198,7 +200,7 @@ export function AcademyExperience({
       {/* ===================================================================== */}
       <nav
         aria-label="MAP Academy sections"
-        className="sticky top-[64px] z-30 border-b border-[#D2DFEE] bg-white/95 backdrop-blur-md sm:top-[78px]"
+        className="sticky top-[70px] z-30 border-b border-[#D2DFEE] bg-white/95 backdrop-blur-md sm:top-[84px]"
       >
         <div className="container-luxury no-scrollbar flex touch-pan-x items-center gap-2 overflow-x-auto overscroll-x-contain py-2.5 sm:py-3">
           {ACADEMY_NAV.map((item) => (
@@ -216,7 +218,7 @@ export function AcademyExperience({
       {/* ===================================================================== */}
       {/* 1. ABOUT MAP ACADEMY                                                  */}
       {/* ===================================================================== */}
-      <section id="academy-about" className="scroll-mt-[140px] py-10 sm:scroll-mt-[152px] sm:py-16 lg:py-20">
+      <section id="academy-about" className="scroll-mt-[146px] py-10 sm:scroll-mt-[158px] sm:py-16 lg:py-20">
         <div className="container-luxury grid grid-cols-1 items-center gap-6 sm:gap-10 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <RevealImage className="relative aspect-[16/11] overflow-hidden rounded-2xl border border-[#D2DFEE] shadow-[0_16px_40px_rgba(6,38,82,0.12)] sm:aspect-[4/4.2] sm:rounded-3xl">
@@ -253,7 +255,7 @@ export function AcademyExperience({
       {fellowshipCat ? (
         <section
           id="academy-programmes"
-          className="scroll-mt-[140px] border-y border-[#D2DFEE] bg-[#EEF4FB]/60 py-10 sm:scroll-mt-[152px] sm:py-16 lg:py-20"
+          className="scroll-mt-[146px] border-y border-[#D2DFEE] bg-[#EEF4FB]/60 py-10 sm:scroll-mt-[158px] sm:py-16 lg:py-20"
         >
           <div className="container-luxury">
             <FadeIn className="flex flex-col gap-3.5 sm:gap-4 lg:flex-row lg:items-end lg:justify-between">
@@ -358,10 +360,22 @@ export function AcademyExperience({
       {/* ===================================================================== */}
       {/* 3. MASTERCLASSES & 4. INDIVIDUAL WORKSHOPS                            */}
       {/* ===================================================================== */}
-      <section id="academy-masterclasses" className="scroll-mt-[140px] py-16 sm:scroll-mt-[152px] sm:py-20">
+      <section id="academy-masterclasses" className="scroll-mt-[146px] py-16 sm:scroll-mt-[158px] sm:py-20">
         <div className="container-luxury grid grid-cols-1 gap-8 lg:grid-cols-12">
           {masterclassCat ? (
-            <div className="rounded-3xl border border-[#D2DFEE] bg-[#F7FAFD] p-6 sm:p-8 lg:col-span-7">
+            <div className="flex flex-col overflow-hidden rounded-3xl border border-[#D2DFEE] bg-[#F7FAFD] lg:col-span-7">
+              {masterclasses[0]?.image_url ? (
+                <div className="relative aspect-[16/7.5] w-full overflow-hidden bg-[#EEF4FB]">
+                  <Image
+                    src={masterclasses[0].image_url}
+                    alt={masterclasses[0].image_alt || masterclassCat.name}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 58vw"
+                    className="object-cover"
+                  />
+                </div>
+              ) : null}
+              <div className="p-6 sm:p-8">
               <p className="font-body text-[11px] font-semibold uppercase tracking-[0.2em] text-[#2563A8]">
                 3. {masterclassCat.name}
               </p>
@@ -393,15 +407,28 @@ export function AcademyExperience({
                   <AppIcon name="ArrowRight" className="h-4 w-4" />
                 </a>
               </div>
+              </div>
             </div>
           ) : null}
 
           {workshopCat ? (
             <div
               id="academy-workshops"
-              className="flex scroll-mt-[140px] flex-col justify-between rounded-3xl border border-[#0B3C7A]/20 bg-[#062652] p-6 text-white sm:scroll-mt-[152px] sm:p-8 lg:col-span-5"
+              className="flex scroll-mt-[146px] flex-col justify-between overflow-hidden rounded-3xl border border-[#0B3C7A]/20 bg-[#062652] text-white sm:scroll-mt-[158px] lg:col-span-5"
             >
               <div>
+                {workshops[0]?.image_url ? (
+                  <div className="relative aspect-[16/8.5] w-full overflow-hidden bg-[#0B3C7A]">
+                    <Image
+                      src={workshops[0].image_url}
+                      alt={workshops[0].image_alt || workshopCat.name}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 42vw"
+                      className="object-cover"
+                    />
+                  </div>
+                ) : null}
+                <div className="p-6 sm:p-8">
                 <p className="font-body text-[11px] font-semibold uppercase tracking-[0.2em] text-[#93C5FD]">
                   4. {workshopCat.name}
                 </p>
@@ -423,9 +450,10 @@ export function AcademyExperience({
                     </li>
                   ))}
                 </ul>
+                </div>
               </div>
 
-              <div className="mt-6">
+              <div className="px-6 pb-6 sm:px-8 sm:pb-8">
                 <p className="mb-4 font-body text-[13px] text-white/75">
                   {workshopCat.description}
                 </p>
@@ -446,7 +474,7 @@ export function AcademyExperience({
       {/* 5. INTERNATIONAL TRAINING OPPORTUNITIES                               */}
       {/* ===================================================================== */}
       {international ? (
-        <section id="academy-international" className="scroll-mt-[140px] bg-[#0B3C7A] py-16 text-white sm:scroll-mt-[152px] sm:py-20">
+        <section id="academy-international" className="scroll-mt-[146px] bg-[#0B3C7A] py-16 text-white sm:scroll-mt-[158px] sm:py-20">
           <div className="container-luxury grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
             <div className="lg:col-span-7">
               <FadeIn>
@@ -488,8 +516,8 @@ export function AcademyExperience({
             <div className="lg:col-span-5">
               <RevealImage className="relative aspect-[4/3.6] overflow-hidden rounded-3xl border border-white/25 shadow-2xl">
                 <Image
-                  src={international.image_url || "https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/academy/academy-masterclass.jpg"}
-                  alt={international.image_alt || "International masterclass at MAP Academy"}
+                  src={international.image_url || "https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/hero-images/academy/story-reception.jpg"}
+                  alt={international.image_alt || "Modern blue and marble reception lobby at MAP Academy"}
                   fill
                   sizes="(max-width: 1024px) 100vw, 40vw"
                   className="object-cover"
@@ -504,7 +532,7 @@ export function AcademyExperience({
       {/* 6. STUDENT ACHIEVEMENTS & SUCCESS STORIES                             */}
       {/* ===================================================================== */}
       {stories ? (
-        <section id="academy-stories" className="scroll-mt-[140px] py-16 sm:scroll-mt-[152px] sm:py-20">
+        <section id="academy-stories" className="scroll-mt-[146px] py-16 sm:scroll-mt-[158px] sm:py-20">
           <div className="container-luxury grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
             <div className="lg:col-span-5">
               <RevealImage className="relative aspect-[4/3.5] overflow-hidden rounded-3xl border border-[#D2DFEE] shadow-[0_20px_50px_rgba(6,38,82,0.12)]">
@@ -625,7 +653,7 @@ export function AcademyExperience({
       {/* ===================================================================== */}
       {/* 8 & 9. ADMISSIONS, BROCHURE & CONTACT MAP ACADEMY                     */}
       {/* ===================================================================== */}
-      <section id="academy-admissions" className="scroll-mt-[140px] py-16 sm:scroll-mt-[152px] sm:py-20">
+      <section id="academy-admissions" className="scroll-mt-[146px] py-16 sm:scroll-mt-[158px] sm:py-20">
         <div className="container-luxury grid grid-cols-1 gap-10 lg:grid-cols-12">
           <div className="space-y-6 lg:col-span-5">
             <div>
@@ -663,27 +691,14 @@ export function AcademyExperience({
               >
                 <span>Apply for Admission</span>
               </a>
-              {hasBrochurePdf ? (
-                <a
-                  href={brochureUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[#0B3C7A] bg-white px-5 py-2 font-body text-[11.5px] font-semibold uppercase tracking-[0.12em] text-[#0B3C7A] hover:bg-[#EEF4FB]"
-                >
-                  <AppIcon name="Download" className="h-3.5 w-3.5" />
-                  <span>Download Course Brochure</span>
-                </a>
-              ) : (
-                <a
-                  href={waHref("MAP Academy Course Brochure")}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[#0B3C7A] bg-white px-5 py-2 font-body text-[11.5px] font-semibold uppercase tracking-[0.12em] text-[#0B3C7A] hover:bg-[#EEF4FB]"
-                >
-                  <AppIcon name="Download" className="h-3.5 w-3.5" />
-                  <span>Download Course Brochure</span>
-                </a>
-              )}
+              <button
+                type="button"
+                onClick={() => setBrochureOpen(true)}
+                className="focus-luxury inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[#0B3C7A] bg-white px-5 py-2 font-body text-[11.5px] font-semibold uppercase tracking-[0.12em] text-[#0B3C7A] transition-colors hover:bg-[#EEF4FB]"
+              >
+                <AppIcon name="Download" className="h-3.5 w-3.5" />
+                <span>Download Course Brochure</span>
+              </button>
             </div>
 
             {/* Contact MAP Academy */}
@@ -771,6 +786,13 @@ export function AcademyExperience({
           </div>
         </div>
       </section>
+
+      <BrochureRequestModal
+        open={brochureOpen}
+        onOpenChange={setBrochureOpen}
+        settings={settings}
+        brochureUrl={brochureUrl}
+      />
     </div>
   );
 }

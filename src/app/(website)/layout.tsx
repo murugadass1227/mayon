@@ -1,4 +1,6 @@
+import { BrandMain } from "@/components/website/BrandMain";
 import { ChatWidget } from "@/components/website/ChatWidget";
+import { EnquiryPopupModal } from "@/components/website/EnquiryPopupModal";
 import { Footer } from "@/components/website/Footer";
 import { Navbar } from "@/components/website/Navbar";
 import {
@@ -33,10 +35,10 @@ export default async function WebsiteLayout({
     brandKey: BrandKey,
     faqs: typeof mayonFaqs
   ): ConciergeContextPayload => ({
-    faqs: faqs.slice(0, 6).map((f) => ({ question: f.question, answer: f.answer })),
+    faqs: faqs.slice(0, 8).map((f) => ({ question: f.question, answer: f.answer })),
     treatments: catalogue.treatments
       .filter((t) => t.brand_key === brandKey)
-      .slice(0, 24)
+      .slice(0, 32)
       .map((t) => ({
         name: t.name,
         short_description: t.short_description,
@@ -78,9 +80,7 @@ export default async function WebsiteLayout({
         brandItems={brandButtons}
       />
 
-      <main id="main-content" className="min-h-screen bg-[#F8F5EF]">
-        {children}
-      </main>
+      <BrandMain>{children}</BrandMain>
 
       <Footer
         settings={settingsByBrand.mayon}
@@ -94,6 +94,11 @@ export default async function WebsiteLayout({
         settings={settingsByBrand.mayon}
         settingsByBrand={settingsByBrand}
         conciergeByBrand={conciergeByBrand}
+      />
+
+      <EnquiryPopupModal
+        fallbackSettings={settingsByBrand.mayon}
+        settingsByBrand={settingsByBrand}
       />
     </>
   );
