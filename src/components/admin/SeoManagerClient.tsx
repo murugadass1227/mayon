@@ -126,6 +126,7 @@ function SeoRouteCard({ seo }: { seo: SeoSettingsRow }) {
         <div className="md:col-span-2">
           <MediaPickerField
             label="Open Graph Preview Image"
+            brandKey={seo.brand_key}
             value={ogImageUrl}
             onChange={setOgImageUrl}
             bucket="branding"

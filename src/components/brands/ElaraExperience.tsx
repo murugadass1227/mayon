@@ -822,7 +822,11 @@ export function ElaraExperience({
               <div className="lg:col-span-5">
                 <div className="relative aspect-[16/9] overflow-hidden rounded-2xl border border-[#C59B38]/35 shadow-md sm:aspect-[4/3] sm:rounded-3xl">
                   <Image
-                    src="https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/elara/elara-hand-foot.jpg"
+                    src={
+                      (typeof settings.metadata?.hand_foot_banner_url === "string" &&
+                        settings.metadata.hand_foot_banner_url.trim()) ||
+                      "https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/elara/elara-hand-foot.jpg"
+                    }
                     alt="Heel Regeneresis Protocol and specialised hand & foot restoration ritual suite"
                     fill
                     sizes="(max-width: 1024px) 100vw, 40vw"

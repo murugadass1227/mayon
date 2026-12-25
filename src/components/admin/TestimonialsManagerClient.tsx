@@ -241,6 +241,7 @@ export function TestimonialsManagerClient({
               </div>
               <MediaPickerField
                 label="Optional Approved Reviewer Photo"
+                brandKey={editing?.brand_key ?? brandKey}
                 value={editing?.photo_url ?? ""}
                 onChange={(url) => setEditing((p) => ({ ...p, photo_url: url }))}
                 altValue={editing?.photo_alt ?? ""}

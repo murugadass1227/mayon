@@ -517,7 +517,13 @@ function BrandChatWidgetInstance({
               <div className="relative shrink-0">
                 <BrandSquareCrest
                   brandKey={activeBrand}
-                  logoUrl={settings.logo_url}
+                  logoUrl={
+                    settings.chat_avatar_url ||
+                    (typeof settings.metadata?.crest_logo_url === "string"
+                      ? settings.metadata.crest_logo_url
+                      : "") ||
+                    settings.logo_url
+                  }
                   alt={settings.logo_alt || settings.clinic_name}
                   shape="circle"
                   size="md"
@@ -573,7 +579,13 @@ function BrandChatWidgetInstance({
                   <div key={msg.id} className="flex items-start gap-2.5">
                     <BrandSquareCrest
                       brandKey={activeBrand}
-                      logoUrl={settings.logo_url}
+                      logoUrl={
+                        settings.chat_avatar_url ||
+                        (typeof settings.metadata?.crest_logo_url === "string"
+                          ? settings.metadata.crest_logo_url
+                          : "") ||
+                        settings.logo_url
+                      }
                       alt={settings.clinic_name}
                       shape="circle"
                       size="xs"
@@ -755,7 +767,13 @@ function BrandChatWidgetInstance({
                 <div className="flex items-center gap-2.5">
                   <BrandSquareCrest
                     brandKey={activeBrand}
-                    logoUrl={settings.logo_url}
+                    logoUrl={
+                      settings.chat_avatar_url ||
+                      (typeof settings.metadata?.crest_logo_url === "string"
+                        ? settings.metadata.crest_logo_url
+                        : "") ||
+                      settings.logo_url
+                    }
                     alt={settings.clinic_name}
                     shape="circle"
                     size="xs"

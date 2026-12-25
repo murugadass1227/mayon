@@ -19,10 +19,12 @@ export function BrandSquareCrest({
   className?: string;
 }) {
   const ws = BRAND_WORKSPACES[brandKey];
-  const resolvedUrl =
-    brandKey === "academy" && (!logoUrl || logoUrl.endsWith("map-academy-logo.jpg"))
-      ? "/images/branding/map-academy-crest-4k.png"
-      : logoUrl || ws.logoUrl;
+  const isDefaultAcademyCrest =
+    brandKey === "academy" &&
+    (!logoUrl || logoUrl.endsWith("/map-academy-logo.jpg") || logoUrl === "map-academy-logo.jpg");
+  const resolvedUrl = isDefaultAcademyCrest
+    ? "/images/branding/map-academy-crest-4k.png"
+    : logoUrl || ws.logoUrl;
   const label = alt || ws.label;
   const isDefaultMayon =
     brandKey === "mayon" &&
@@ -69,15 +71,32 @@ export function BrandSquareCrest({
 
 export function MayonLogo({
   logoUrl = "/images/mayonlogo.PNG",
+  ivoryLogoUrl,
   alt = "Mayon Aesthetic Centre",
   tone = "forest",
   className,
 }: {
   logoUrl?: string;
+  ivoryLogoUrl?: string;
   alt?: string;
   tone?: "forest" | "ivory";
   className?: string;
 }) {
+  // If an explicit ivory/dark-background logo override is configured in Admin, always prefer it on ivory tone.
+  if (tone === "ivory" && ivoryLogoUrl && ivoryLogoUrl.trim()) {
+    return (
+      <div className={cn("relative aspect-[9/2] shrink-0", className)}>
+        <Image
+          src={ivoryLogoUrl}
+          alt={alt}
+          fill
+          sizes="(max-width: 640px) 190px, (max-width: 1280px) 225px, 260px"
+          className="object-contain object-center"
+        />
+      </div>
+    );
+  }
+
   const usesDefaultMask =
     !logoUrl || logoUrl === "/images/mayonlogo.PNG" || logoUrl.endsWith("/mayonlogo.PNG");
 
@@ -95,11 +114,19 @@ export function MayonLogo({
     );
   }
 
-  const isElara = logoUrl.includes("mayon-elara");
-  const isAcademy = logoUrl.includes("map-academy");
+  // Map ONLY the legacy default seed JPEGs / built-in horizontal paths to the crisp 4K transparent horizontal logos.
+  // Any custom logo uploaded from Admin bypasses this and renders directly!
+  const isDefaultElara =
+    logoUrl.endsWith("/mayon-elara-logo.jpg") ||
+    logoUrl.endsWith("/mayonelara-logo-horizontal.png") ||
+    logoUrl.endsWith("/mayonelara-logo-horizontal-ivory.png");
+  const isDefaultAcademy =
+    logoUrl.endsWith("/map-academy-logo.jpg") ||
+    logoUrl.endsWith("/map-academy-logo-horizontal.png") ||
+    logoUrl.endsWith("/map-academy-logo-horizontal-ivory.png");
 
-  if (isElara || isAcademy) {
-    const horizontalSrc = isElara
+  if (isDefaultElara || isDefaultAcademy) {
+    const horizontalSrc = isDefaultElara
       ? tone === "ivory"
         ? "/images/branding/mayonelara-logo-horizontal-ivory.png"
         : "/images/branding/mayonelara-logo-horizontal.png"

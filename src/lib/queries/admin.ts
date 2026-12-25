@@ -1,4 +1,6 @@
 import { createAdminSupabaseClient } from "@/lib/supabase/server";
+import { getStory } from "@/lib/academy/queries";
+import { assetUrl, defaults as DEFAULT_ACADEMY_STORY } from "@/lib/academy/story";
 import type {
   AppointmentEnquiryRow,
   AppointmentStatusHistoryRow,
@@ -9,6 +11,7 @@ import type {
   ClinicVideoRow,
   FaqRow,
   MediaAssetRow,
+  MediaBucket,
   NavigationItemRow,
   PageRow,
   PageSectionItemRow,
@@ -311,4 +314,360 @@ export async function getAdminSeoSettings(brandKey?: BrandKey): Promise<SeoSetti
   if (brandKey) q = q.eq("brand_key", brandKey);
   const { data } = await q;
   return data ?? [];
+}
+
+export type ImageSlotGroup =
+  | "branding"
+  | "sections"
+  | "treatments"
+  | "blogs"
+  | "videos"
+  | "testimonials"
+  | "seo"
+  | "academy_story";
+
+export type ImageSlotItem = {
+  id: string;
+  slotKind:
+    | "site_settings_logo"
+    | "site_settings_about_logo"
+    | "site_settings_chat_avatar"
+    | "site_settings_meta"
+    | "page_section"
+    | "page_section_item"
+    | "treatment"
+    | "blog_post"
+    | "seo_settings"
+    | "testimonial"
+    | "clinic_video_poster"
+    | "academy_story_frame";
+  entityId: string;
+  brandKey: BrandKey;
+  group: ImageSlotGroup;
+  label: string;
+  context: string;
+  imageUrl: string;
+  altText: string;
+  bucket: MediaBucket;
+  supportsAlt: boolean;
+  allowClear: boolean;
+  metaKey?: string;
+  pageSlug?: string;
+  helperNote?: string;
+};
+
+const VISUAL_SECTION_KEYS = new Set([
+  "hero",
+  "final_cta",
+  "about_main",
+  "pmu_hero",
+  "elara_hero",
+  "elara_about",
+  "academy_hero",
+  "academy_about",
+  "academy_international",
+  "academy_stories",
+]);
+
+export async function getAdminAllImageSlots(): Promise<ImageSlotItem[]> {
+  const admin = createAdminSupabaseClient();
+  if (!admin) return [];
+
+  const [
+    siteRes,
+    pagesRes,
+    sectionsRes,
+    itemsRes,
+    catsRes,
+    subsRes,
+    treatsRes,
+    blogsRes,
+    seoRes,
+    testsRes,
+    videosRes,
+    academyStoryRes,
+  ] = await Promise.all([
+    admin.from("site_settings").select("*").order("brand_key", { ascending: true }),
+    admin.from("pages").select("id, slug, title, brand_key, route_path"),
+    admin.from("page_sections").select("*").order("display_order", { ascending: true }),
+    admin.from("page_section_items").select("*").order("display_order", { ascending: true }),
+    admin.from("treatment_categories").select("id, name, brand_key"),
+    admin.from("treatment_subcategories").select("id, name"),
+    admin.from("treatments").select("*").order("brand_key", { ascending: true }).order("display_order", { ascending: true }),
+    admin.from("blog_posts").select("*").order("display_order", { ascending: true }),
+    admin.from("seo_settings").select("*").order("route_path", { ascending: true }),
+    admin.from("testimonials").select("*").order("brand_key", { ascending: true }).order("display_order", { ascending: true }),
+    admin.from("clinic_videos").select("*").order("display_order", { ascending: true }),
+    getStory("published").catch(() => null),
+  ]);
+
+  const slots: ImageSlotItem[] = [];
+
+  // 1. Site Branding & Global Assets
+  for (const s of siteRes.data ?? []) {
+    const bk: BrandKey = s.brand_key === "elara" || s.brand_key === "academy" ? s.brand_key : "mayon";
+    const brandName = bk === "elara" ? "MayonElara" : bk === "academy" ? "MAP Academy" : "Mayon Aesthetic Centre";
+    const meta = (s.metadata ?? {}) as Record<string, unknown>;
+
+    slots.push({
+      id: `site-logo-${bk}`,
+      slotKind: "site_settings_logo",
+      entityId: s.id,
+      brandKey: bk,
+      group: "branding",
+      label: `${brandName} Header Logo`,
+      context: "Branding · Header & Navigation",
+      imageUrl: s.logo_url,
+      altText: s.logo_alt,
+      bucket: "branding",
+      supportsAlt: true,
+      allowClear: false,
+      helperNote: "Upload a transparent horizontal PNG/WebP for best results in the sticky header.",
+    });
+
+    slots.push({
+      id: `site-logo-ivory-${bk}`,
+      slotKind: "site_settings_meta",
+      metaKey: "logo_ivory_url",
+      entityId: s.id,
+      brandKey: bk,
+      group: "branding",
+      label: `${brandName} Footer Logo (Light/Ivory)`,
+      context: "Branding · Footer Dark Background",
+      imageUrl: typeof meta.logo_ivory_url === "string" ? meta.logo_ivory_url : "",
+      altText: s.logo_alt,
+      bucket: "branding",
+      supportsAlt: false,
+      allowClear: true,
+      helperNote: "Optional light/white logo shown on dark footer backgrounds. Leave blank to use the built-in ivory logo.",
+    });
+
+    slots.push({
+      id: `site-about-logo-${bk}`,
+      slotKind: "site_settings_about_logo",
+      entityId: s.id,
+      brandKey: bk,
+      group: "branding",
+      label: bk === "academy" ? "MAP Academy Hero Crest Emblem" : `${brandName} About Emblem`,
+      context: "Branding · Emblem / Card Logo",
+      imageUrl: s.about_logo_url,
+      altText: s.clinic_name,
+      bucket: "branding",
+      supportsAlt: false,
+      allowClear: true,
+    });
+
+    slots.push({
+      id: `site-chat-avatar-${bk}`,
+      slotKind: "site_settings_chat_avatar",
+      entityId: s.id,
+      brandKey: bk,
+      group: "branding",
+      label: `${brandName} Chat Widget Avatar`,
+      context: "Branding · Floating WhatsApp Concierge",
+      imageUrl: s.chat_avatar_url,
+      altText: s.clinic_name,
+      bucket: "branding",
+      supportsAlt: false,
+      allowClear: true,
+    });
+
+    if (bk === "elara") {
+      slots.push({
+        id: "elara-hand-foot-banner",
+        slotKind: "site_settings_meta",
+        metaKey: "hand_foot_banner_url",
+        entityId: s.id,
+        brandKey: "elara",
+        group: "sections",
+        label: "Hand & Foot Care Suite Banner",
+        context: "MayonElara · Specialised Hand & Foot Care",
+        imageUrl:
+          typeof meta.hand_foot_banner_url === "string" && meta.hand_foot_banner_url
+            ? meta.hand_foot_banner_url
+            : "https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/elara/elara-hand-foot.jpg",
+        altText: "Heel Regeneresis Protocol and specialised hand & foot restoration ritual suite",
+        bucket: "treatment-images",
+        supportsAlt: false,
+        allowClear: true,
+        helperNote: "Displayed beside the Specialised Hand & Foot Care heading on /mayon-elara.",
+      });
+    }
+  }
+
+  // 2. Page Sections (Heroes, About, Banners)
+  const pageById = new Map((pagesRes.data ?? []).map((p) => [p.id, p]));
+  const sectionById = new Map((sectionsRes.data ?? []).map((s) => [s.id, s]));
+
+  for (const sec of sectionsRes.data ?? []) {
+    if (!sec.image_url && !VISUAL_SECTION_KEYS.has(sec.section_key)) continue;
+    const page = pageById.get(sec.page_id);
+    const bk: BrandKey =
+      page?.brand_key === "elara" || page?.brand_key === "academy" ? page.brand_key : "mayon";
+    const sectionLabel = sec.section_key.replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+
+    slots.push({
+      id: `section-${sec.id}`,
+      slotKind: "page_section",
+      entityId: sec.id,
+      brandKey: bk,
+      group: "sections",
+      label: sec.title || sectionLabel,
+      context: `${page?.title ?? "Page"} · ${sectionLabel}`,
+      imageUrl: sec.image_url,
+      altText: sec.image_alt,
+      bucket: sec.section_key.includes("hero") ? "hero-images" : "general-media",
+      supportsAlt: true,
+      allowClear: true,
+      pageSlug: page?.slug,
+    });
+  }
+
+  // 3. Visual Page Section Items (e.g., Signature Services carousel on Home)
+  for (const item of itemsRes.data ?? []) {
+    const sec = sectionById.get(item.section_id);
+    if (!sec) continue;
+    if (!item.image_url && sec.section_key !== "treatments_overview") continue;
+    const page = pageById.get(sec.page_id);
+    const bk: BrandKey =
+      page?.brand_key === "elara" || page?.brand_key === "academy" ? page.brand_key : "mayon";
+
+    slots.push({
+      id: `item-${item.id}`,
+      slotKind: "page_section_item",
+      entityId: item.id,
+      brandKey: bk,
+      group: "sections",
+      label: item.title,
+      context: `${page?.title ?? "Page"} · ${sec.section_key.replace(/_/g, " ")}`,
+      imageUrl: item.image_url,
+      altText: item.image_alt,
+      bucket: "treatment-images",
+      supportsAlt: true,
+      allowClear: true,
+      pageSlug: page?.slug,
+    });
+  }
+
+  // 4. Treatments across Mayon, MayonElara, MAP Academy
+  const catMap = new Map((catsRes.data ?? []).map((c) => [c.id, c]));
+  const subMap = new Map((subsRes.data ?? []).map((s) => [s.id, s]));
+
+  for (const t of treatsRes.data ?? []) {
+    const bk: BrandKey = t.brand_key === "elara" || t.brand_key === "academy" ? t.brand_key : "mayon";
+    const catName = catMap.get(t.category_id)?.name ?? "Service";
+    const subName = t.subcategory_id ? subMap.get(t.subcategory_id)?.name : "";
+
+    slots.push({
+      id: `treatment-${t.id}`,
+      slotKind: "treatment",
+      entityId: t.id,
+      brandKey: bk,
+      group: "treatments",
+      label: t.name,
+      context: subName ? `${catName} · ${subName}` : catName,
+      imageUrl: t.image_url,
+      altText: t.image_alt,
+      bucket: "treatment-images",
+      supportsAlt: true,
+      allowClear: true,
+    });
+  }
+
+  // 5. Blog Preview Covers
+  for (const b of blogsRes.data ?? []) {
+    slots.push({
+      id: `blog-${b.id}`,
+      slotKind: "blog_post",
+      entityId: b.id,
+      brandKey: "mayon",
+      group: "blogs",
+      label: b.title,
+      context: `Blog · ${b.category}`,
+      imageUrl: b.image_url,
+      altText: b.image_alt,
+      bucket: "blog-images",
+      supportsAlt: true,
+      allowClear: true,
+    });
+  }
+
+  // 6. Video Posters
+  for (const v of videosRes.data ?? []) {
+    const bk: BrandKey = v.brand_key === "elara" || v.brand_key === "academy" ? v.brand_key : "mayon";
+    slots.push({
+      id: `video-poster-${v.id}`,
+      slotKind: "clinic_video_poster",
+      entityId: v.id,
+      brandKey: bk,
+      group: "videos",
+      label: `${v.title} (Poster)`,
+      context: "Inside Mayon · Video Thumbnail",
+      imageUrl: v.poster_url,
+      altText: v.title,
+      bucket: "clinic-videos",
+      supportsAlt: false,
+      allowClear: true,
+    });
+  }
+
+  // 7. Testimonials Photos
+  for (const tm of testsRes.data ?? []) {
+    const bk: BrandKey = tm.brand_key === "elara" || tm.brand_key === "academy" ? tm.brand_key : "mayon";
+    slots.push({
+      id: `testimonial-${tm.id}`,
+      slotKind: "testimonial",
+      entityId: tm.id,
+      brandKey: bk,
+      group: "testimonials",
+      label: tm.reviewer_name,
+      context: `Testimonial · ${tm.treatment_tag || "Client Review"}`,
+      imageUrl: tm.photo_url,
+      altText: tm.photo_alt,
+      bucket: "general-media",
+      supportsAlt: true,
+      allowClear: true,
+    });
+  }
+
+  // 8. SEO / Open Graph Social Previews
+  for (const seo of seoRes.data ?? []) {
+    const bk: BrandKey = seo.brand_key === "elara" || seo.brand_key === "academy" ? seo.brand_key : "mayon";
+    slots.push({
+      id: `seo-${seo.id}`,
+      slotKind: "seo_settings",
+      entityId: seo.id,
+      brandKey: bk,
+      group: "seo",
+      label: `${seo.route_path} Share Image`,
+      context: `SEO / Open Graph · ${seo.route_path}`,
+      imageUrl: seo.og_image_url,
+      altText: seo.meta_title,
+      bucket: "branding",
+      supportsAlt: false,
+      allowClear: true,
+      helperNote: "Recommended size: 1200×630 px for WhatsApp, Facebook, and LinkedIn previews.",
+    });
+  }
+
+  // 9. MAP Academy Story 5 Chapter Frames (managed via Story Editor)
+  const storyToShow = academyStoryRes ?? DEFAULT_ACADEMY_STORY;
+  storyToShow.scenes.forEach((scene, idx) => {
+    slots.push({
+      id: `academy-story-${scene.slug}`,
+      slotKind: "academy_story_frame",
+      entityId: scene.slug,
+      brandKey: "academy",
+      group: "academy_story",
+      label: `Chapter ${idx + 1}: ${scene.title}`,
+      context: "MAP Academy · Interactive Story Frame",
+      imageUrl: assetUrl(scene, "poster") || "",
+      altText: scene.title,
+      bucket: "hero-images",
+      supportsAlt: false,
+      allowClear: false,
+    });
+  });
+
+  return slots;
 }

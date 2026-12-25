@@ -186,6 +186,9 @@ function SectionCard({
     });
   };
 
+  const derivedBrandKey =
+    pageSlug === "mayon-elara" ? "elara" : pageSlug === "map-academy" ? "academy" : "mayon";
+
   return (
     <div className="rounded-2xl border border-[#DDDCD5] bg-white p-5 shadow-xs sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#DDDCD5] pb-4">
@@ -324,6 +327,7 @@ function SectionCard({
         <div className="md:col-span-2">
           <MediaPickerField
             label="Section Image"
+            brandKey={derivedBrandKey}
             value={imageUrl}
             onChange={setImageUrl}
             altValue={imageAlt}
@@ -551,6 +555,7 @@ function SectionCard({
 
               <MediaPickerField
                 label="Item Image (optional)"
+                brandKey={derivedBrandKey}
                 value={editingItem?.image_url ?? ""}
                 onChange={(url) => setEditingItem((p) => ({ ...p, image_url: url }))}
                 altValue={editingItem?.image_alt ?? ""}

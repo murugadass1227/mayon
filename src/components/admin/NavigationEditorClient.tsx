@@ -152,11 +152,13 @@ export function NavigationEditorClient({
           <div className="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-2">
             <MediaPickerField
               label="Brand Logo"
+              brandKey={brandKey}
               value={logoUrl}
               onChange={setLogoUrl}
               altValue={logoAlt}
               onAltChange={setLogoAlt}
               bucket="branding"
+              allowClear={false}
             />
             <div className="space-y-4">
               <div>

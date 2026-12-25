@@ -564,6 +564,7 @@ export function TreatmentsManagerClient({
 
               <MediaPickerField
                 label="Treatment Image or Video"
+                brandKey={editingTreatment?.brand_key ?? brandKey}
                 value={editingTreatment?.image_url ?? ""}
                 onChange={(url) => setEditingTreatment((p) => ({ ...p, image_url: url }))}
                 altValue={editingTreatment?.image_alt ?? ""}

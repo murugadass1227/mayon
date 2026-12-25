@@ -36,11 +36,20 @@ export function SiteSettingsClient({
     clinic_hours: settings.clinic_hours,
     maps_url: settings.maps_url,
     maps_embed_url: settings.maps_embed_url,
+    logo_url: settings.logo_url,
+    logo_alt: settings.logo_alt,
     chat_avatar_url: settings.chat_avatar_url,
     about_logo_url: settings.about_logo_url,
     chat_widget_enabled: settings.chat_widget_enabled,
     enquiry_retention_days: settings.enquiry_retention_days,
   });
+
+  const [logoIvoryUrl, setLogoIvoryUrl] = useState(
+    String(settings.metadata?.logo_ivory_url ?? "")
+  );
+  const [handFootBannerUrl, setHandFootBannerUrl] = useState(
+    String(settings.metadata?.hand_foot_banner_url ?? "")
+  );
 
   const [bookingCategoriesText, setBookingCategoriesText] = useState(
     (settings.booking_categories ?? []).join("\n")
@@ -67,6 +76,10 @@ export function SiteSettingsClient({
     e.preventDefault();
     startTransition(async () => {
       const nextMetadata = { ...(settings.metadata ?? {}) };
+      nextMetadata.logo_ivory_url = logoIvoryUrl.trim();
+      if (settings.brand_key === "elara") {
+        nextMetadata.hand_foot_banner_url = handFootBannerUrl.trim();
+      }
       if (settings.brand_key === "academy") {
         nextMetadata.brochure_url = brochureUrl.trim();
         nextMetadata.secondary_emails = secondaryEmailsText
@@ -360,23 +373,59 @@ export function SiteSettingsClient({
           </div>
 
           <MediaPickerField
+            label="Primary Header Logo"
+            brandKey={settings.brand_key}
+            value={form.logo_url}
+            onChange={(url) => setForm((f) => ({ ...f, logo_url: url }))}
+            altValue={form.logo_alt}
+            onAltChange={(alt) => setForm((f) => ({ ...f, logo_alt: alt }))}
+            bucket="branding"
+            allowClear={false}
+          />
+
+          <MediaPickerField
+            label="Footer Logo (Light/Ivory Override)"
+            brandKey={settings.brand_key}
+            value={logoIvoryUrl}
+            onChange={setLogoIvoryUrl}
+            bucket="branding"
+          />
+
+          <MediaPickerField
             label="Chat Widget Avatar"
+            brandKey={settings.brand_key}
             value={form.chat_avatar_url}
             onChange={(url) => setForm((f) => ({ ...f, chat_avatar_url: url }))}
             bucket="branding"
           />
 
           <MediaPickerField
-            label="About Page Brand Emblem"
+            label={
+              settings.brand_key === "academy"
+                ? "MAP Academy Hero Crest Emblem"
+                : "About Page Brand Emblem"
+            }
+            brandKey={settings.brand_key}
             value={form.about_logo_url}
             onChange={(url) => setForm((f) => ({ ...f, about_logo_url: url }))}
             bucket="branding"
           />
 
+          {settings.brand_key === "elara" ? (
+            <MediaPickerField
+              label="MayonElara Hand & Foot Care Suite Banner"
+              brandKey="elara"
+              value={handFootBannerUrl}
+              onChange={setHandFootBannerUrl}
+              bucket="treatment-images"
+            />
+          ) : null}
+
           {settings.brand_key === "academy" ? (
             <>
               <MediaPickerField
                 label="MAP Academy Course Brochure PDF URL"
+                brandKey="academy"
                 value={brochureUrl}
                 onChange={setBrochureUrl}
                 bucket="general-media"

@@ -289,8 +289,15 @@ export function AcademyExperience({
                 <div className="flex items-center gap-2.5 sm:gap-3">
                   <div className="relative h-9 w-9 shrink-0 overflow-hidden rounded-full ring-2 ring-[#EEF4FB] sm:h-11 sm:w-11">
                     <Image
-                      src="/images/branding/map-academy-crest-4k.png"
-                      alt="MAP Academy logo"
+                      src={
+                        (typeof settings.metadata?.crest_logo_url === "string" &&
+                          settings.metadata.crest_logo_url.trim()) ||
+                        (settings.about_logo_url &&
+                        !settings.about_logo_url.endsWith("/map-academy-logo.jpg")
+                          ? settings.about_logo_url
+                          : "/images/branding/map-academy-crest-4k.png")
+                      }
+                      alt={`${settings.clinic_name} logo`}
                       fill
                       sizes="44px"
                       className="object-contain"

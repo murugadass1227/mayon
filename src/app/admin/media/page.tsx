@@ -4,6 +4,7 @@ import { MediaLibraryClient } from "@/components/admin/MediaLibraryClient";
 
 export default async function AdminMediaPage() {
   const activeBrand = await getActiveAdminBrand();
-  const assets = await getAdminMediaAssets(activeBrand);
+  // Load across all 3 brands so admins can easily reuse assets across Mayon, MayonElara & MAP Academy
+  const assets = await getAdminMediaAssets();
   return <MediaLibraryClient key={activeBrand} brandKey={activeBrand} assets={assets} />;
 }

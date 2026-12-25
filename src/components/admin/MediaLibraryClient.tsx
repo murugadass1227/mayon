@@ -1,18 +1,18 @@
 "use client";
 
+import Link from "next/link";
 import Image from "next/image";
 import { useMemo, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
-import {
-  deleteMediaAssetAction,
-  updateMediaAltAction,
-  uploadMediaAssetAction,
-} from "@/actions/media";
+import { deleteMediaAssetAction, updateMediaAltAction } from "@/actions/media";
+import { uploadMediaFileDirect } from "@/lib/media/upload-client";
 import { AppIcon } from "@/components/icons/IconRegistry";
 import { AdminStatusBadge } from "@/components/badges/ClinicBadge";
 import { ConfirmDialog } from "@/components/admin/ConfirmDialog";
+import { BRAND_WORKSPACES } from "@/config/brands";
 import type { BrandKey, MediaAssetRow, MediaBucket } from "@/types/database";
+import { cn } from "@/lib/utils/cn";
 
 const BUCKETS: MediaBucket[] = [
   "branding",
@@ -38,6 +38,7 @@ export function MediaLibraryClient({
   assets: MediaAssetRow[];
 }) {
   const router = useRouter();
+  const [brandFilter, setBrandFilter] = useState<BrandKey | "all">("all");
   const [bucketFilter, setBucketFilter] = useState<string>("all");
   const [search, setSearch] = useState("");
   const [uploadBucket, setUploadBucket] = useState<MediaBucket>("general-media");
@@ -49,6 +50,7 @@ export function MediaLibraryClient({
 
   const filtered = useMemo(() => {
     return assets.filter((a) => {
+      if (brandFilter !== "all" && a.brand_key !== brandFilter) return false;
       if (bucketFilter !== "all" && a.bucket !== bucketFilter) return false;
       if (
         search &&
@@ -59,19 +61,20 @@ export function MediaLibraryClient({
       }
       return true;
     });
-  }, [assets, bucketFilter, search]);
+  }, [assets, brandFilter, bucketFilter, search]);
 
   const handleUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
+    e.target.value = "";
     if (!file) return;
-    const fd = new FormData();
-    fd.set("file", file);
-    fd.set("bucket", uploadBucket);
-    fd.set("brandKey", brandKey);
-    fd.set("altText", altInput || file.name);
 
     startTransition(async () => {
-      const res = await uploadMediaAssetAction(fd);
+      const res = await uploadMediaFileDirect({
+        file,
+        bucket: uploadBucket,
+        brandKey,
+        altText: altInput || file.name,
+      });
       if (res.error) toast.error(res.error);
       else {
         toast.success(`Uploaded "${file.name}" to ${uploadBucket}.`);
@@ -90,9 +93,17 @@ export function MediaLibraryClient({
               Supabase Media Library
             </h2>
             <p className="mt-1 font-body text-[13px] text-[#6B7069]">
-              Upload validated clinic images and videos across dedicated Storage buckets.
+              Upload validated images, videos, and PDF brochures across Mayon Aesthetic Centre,
+              MayonElara, and MAP Academy.
             </p>
           </div>
+          <Link
+            href="/admin/images"
+            className="btn-luxury btn-luxury-outline px-4 text-[12px]"
+          >
+            <AppIcon name="Image" className="h-4 w-4 text-[#234638]" />
+            <span>Open Image Manager</span>
+          </Link>
         </div>
 
         <div className="mt-5 grid grid-cols-1 gap-3 rounded-xl border border-[#DDDCD5] bg-[#F8F5EF]/60 p-4 sm:grid-cols-12 sm:items-end">
@@ -129,7 +140,7 @@ export function MediaLibraryClient({
               <span>{isPending ? "Uploading…" : "Upload File"}</span>
               <input
                 type="file"
-                accept="image/png,image/jpeg,image/webp,image/avif,video/mp4,video/webm"
+                accept="image/png,image/jpeg,image/webp,image/avif,video/mp4,video/webm,application/pdf"
                 disabled={isPending}
                 onChange={handleUpload}
                 className="sr-only"
@@ -140,34 +151,54 @@ export function MediaLibraryClient({
       </div>
 
       {/* Filters */}
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="relative w-full sm:max-w-xs">
-          <AppIcon
-            name="Search"
-            className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6B7069]"
-          />
-          <input
-            type="search"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search media by filename or alt text…"
-            className="input-luxury pl-10 text-[13px]"
-          />
+      <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex flex-wrap items-center gap-1.5">
+          {(["all", "mayon", "elara", "academy"] as const).map((bk) => (
+            <button
+              key={bk}
+              type="button"
+              onClick={() => setBrandFilter(bk)}
+              className={cn(
+                "rounded-full border px-3 py-1.5 font-body text-[11px] font-semibold uppercase tracking-[0.08em] transition-colors",
+                brandFilter === bk
+                  ? "border-[#234638] bg-[#234638] text-white"
+                  : "border-[#DDDCD5] bg-white text-[#6B7069] hover:text-[#234638]"
+              )}
+            >
+              {bk === "all" ? `All Brands (${assets.length})` : BRAND_WORKSPACES[bk].label}
+            </button>
+          ))}
         </div>
 
-        <select
-          value={bucketFilter}
-          onChange={(e) => setBucketFilter(e.target.value)}
-          aria-label="Filter by storage bucket"
-          className="input-luxury w-auto text-[13px]"
-        >
-          <option value="all">All Buckets ({assets.length})</option>
-          {BUCKETS.map((b) => (
-            <option key={b} value={b}>
-              {b}
-            </option>
-          ))}
-        </select>
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+          <div className="relative w-full sm:w-64">
+            <AppIcon
+              name="Search"
+              className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6B7069]"
+            />
+            <input
+              type="search"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Search filename or alt text…"
+              className="input-luxury pl-10 text-[13px]"
+            />
+          </div>
+
+          <select
+            value={bucketFilter}
+            onChange={(e) => setBucketFilter(e.target.value)}
+            aria-label="Filter by storage bucket"
+            className="input-luxury w-auto text-[13px]"
+          >
+            <option value="all">All Buckets ({assets.length})</option>
+            {BUCKETS.map((b) => (
+              <option key={b} value={b}>
+                {b}
+              </option>
+            ))}
+          </select>
+        </div>
       </div>
 
       {filtered.length === 0 ? (
@@ -203,6 +234,7 @@ export function MediaLibraryClient({
                     src={asset.public_url}
                     alt={asset.alt_text || asset.file_name}
                     fill
+                    unoptimized
                     sizes="(max-width: 640px) 92vw, 280px"
                     className="object-cover"
                   />
@@ -215,10 +247,22 @@ export function MediaLibraryClient({
 
               <div className="flex flex-1 flex-col justify-between p-4">
                 <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="rounded-full bg-[#E1E8DF] px-2 py-0.5 text-[10px] font-semibold text-[#18382D]">
-                      {asset.bucket}
-                    </span>
+                  <div className="flex flex-wrap items-center justify-between gap-1.5">
+                    <div className="flex items-center gap-1.5">
+                      <span
+                        className="rounded-full px-2 py-0.5 text-[9.5px] font-semibold uppercase tracking-wider text-white"
+                        style={{ backgroundColor: BRAND_WORKSPACES[asset.brand_key].badgeColor }}
+                      >
+                        {asset.brand_key === "mayon"
+                          ? "Mayon"
+                          : asset.brand_key === "elara"
+                            ? "Elara"
+                            : "Academy"}
+                      </span>
+                      <span className="rounded-full bg-[#E1E8DF] px-2 py-0.5 text-[10px] font-semibold text-[#18382D]">
+                        {asset.bucket}
+                      </span>
+                    </div>
                     <AdminStatusBadge status={asset.is_public ? "published" : "draft"} />
                   </div>
                   <p className="mt-2 truncate font-body text-[13px] font-semibold text-[#262724]">

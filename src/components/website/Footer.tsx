@@ -110,6 +110,11 @@ export function Footer({
             >
               <MayonLogo
                 logoUrl={activeSettings.logo_url}
+                ivoryLogoUrl={
+                  typeof activeSettings.metadata?.logo_ivory_url === "string"
+                    ? activeSettings.metadata.logo_ivory_url
+                    : undefined
+                }
                 alt={activeSettings.logo_alt || activeSettings.clinic_name}
                 tone="ivory"
                 className={
