@@ -71,7 +71,11 @@ export function DataTable<TData>({
             className="input-luxury pl-10 text-[13.5px]"
           />
         </div>
-        {filterSlot ? <div className="flex flex-wrap items-center gap-2">{filterSlot}</div> : null}
+        {filterSlot ? (
+          <div className="grid grid-cols-1 gap-2 sm:flex sm:flex-wrap sm:items-center">
+            {filterSlot}
+          </div>
+        ) : null}
       </div>
 
       {rows.length === 0 ? (

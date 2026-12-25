@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { AcademyCinematicExperience } from "@/components/academy/cinematic/AcademyCinematicExperience";
 import { BrochureRequestModal } from "@/components/brands/BrochureRequestModal";
+import { TreatmentDetailModal } from "@/components/website/TreatmentDetailModal";
 import { defaults, type Story } from "@/lib/academy/story";
 import {
   FadeIn,
@@ -150,6 +151,7 @@ export function AcademyExperience({
 
   const brochureUrl = sanitizeUrl(String(settings.metadata?.brochure_url ?? ""));
   const [brochureOpen, setBrochureOpen] = useState(false);
+  const [selectedProg, setSelectedProg] = useState<TreatmentRow | null>(null);
   const [activeNav, setActiveNav] = useState("academy-about");
 
   useEffect(() => {
@@ -446,7 +448,16 @@ export function AcademyExperience({
                 {fellowshipPrograms.map((prog) => (
                   <article
                     key={prog.id}
-                    className="group flex min-w-0 shrink-0 grow-0 snap-start basis-[80%] flex-col overflow-hidden rounded-2xl border border-[#D2DFEE] bg-white shadow-xs transition-all hover:border-[#0B3C7A] hover:shadow-[0_14px_32px_rgba(6,38,82,0.1)] sm:basis-[48%] sm:rounded-3xl lg:shrink lg:grow lg:basis-0"
+                    role="button"
+                    tabIndex={0}
+                    onClick={() => setSelectedProg(prog)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        setSelectedProg(prog);
+                      }
+                    }}
+                    className="focus-luxury group flex min-w-0 shrink-0 grow-0 cursor-pointer snap-start basis-[80%] flex-col overflow-hidden rounded-2xl border border-[#D2DFEE] bg-white text-left shadow-xs transition-all hover:border-[#0B3C7A] hover:shadow-[0_14px_32px_rgba(6,38,82,0.1)] sm:basis-[48%] sm:rounded-3xl lg:shrink lg:grow lg:basis-0"
                   >
                     {prog.image_url ? (
                       <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#EEF4FB] sm:aspect-[16/9.5]">
@@ -503,6 +514,7 @@ export function AcademyExperience({
                         href={waHref(prog.name)}
                         target="_blank"
                         rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
                         className="focus-luxury mt-4 inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-full border border-[#0B3C7A]/35 bg-[#EEF4FB] px-4 py-1.5 font-body text-[10px] font-semibold uppercase tracking-[0.1em] text-[#0B3C7A] transition-colors hover:bg-[#0B3C7A] hover:text-white sm:mt-6 sm:min-h-[42px] sm:gap-2 sm:py-2 sm:text-[11.5px] sm:tracking-[0.12em]"
                       >
                         <SiWhatsapp className="h-3.5 w-3.5" aria-hidden />
@@ -1001,6 +1013,18 @@ export function AcademyExperience({
         onOpenChange={setBrochureOpen}
         settings={settings}
         brochureUrl={brochureUrl}
+      />
+
+      <TreatmentDetailModal
+        treatment={selectedProg}
+        open={Boolean(selectedProg)}
+        onOpenChange={(open) => {
+          if (!open) setSelectedProg(null);
+        }}
+        brandKey="academy"
+        settings={settings}
+        categoryLabel={fellowshipCat?.name || "Fellowship Programme"}
+        customWhatsAppHref={selectedProg ? waHref(selectedProg.name) : undefined}
       />
     </div>
   );

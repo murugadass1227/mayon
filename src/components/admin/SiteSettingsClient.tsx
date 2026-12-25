@@ -6,6 +6,7 @@ import { toast } from "sonner";
 import { updateSiteSettingsAction } from "@/actions/cms";
 import { createBrowserSupabaseClient } from "@/lib/supabase/client";
 import { AppIcon } from "@/components/icons/IconRegistry";
+import { ConfirmDialog } from "@/components/admin/ConfirmDialog";
 import { MediaPickerField } from "@/components/admin/MediaPickerField";
 import type { SiteSettingsRow } from "@/types/database";
 
@@ -71,9 +72,14 @@ export function SiteSettingsClient({
   const [mfaQr, setMfaQr] = useState<string | null>(null);
   const [mfaFactorId, setMfaFactorId] = useState<string | null>(null);
   const [mfaVerifyCode, setMfaVerifyCode] = useState("");
+  const [confirmSaveOpen, setConfirmSaveOpen] = useState(false);
 
   const handleSave = (e: React.FormEvent) => {
     e.preventDefault();
+    setConfirmSaveOpen(true);
+  };
+
+  const executeSave = () => {
     startTransition(async () => {
       const nextMetadata = { ...(settings.metadata ?? {}) };
       nextMetadata.logo_ivory_url = logoIvoryUrl.trim();
@@ -105,6 +111,7 @@ export function SiteSettingsClient({
       if (res.error) toast.error(res.error);
       else {
         toast.success("Website settings saved and revalidated.");
+        setConfirmSaveOpen(false);
         router.refresh();
       }
     });
@@ -468,6 +475,17 @@ export function SiteSettingsClient({
           </button>
         </div>
       </form>
+
+      <ConfirmDialog
+        open={confirmSaveOpen}
+        onOpenChange={setConfirmSaveOpen}
+        title="Save Website Settings?"
+        description={`Publish updated contact info, logos, hours, and settings for ${settings.clinic_name}? Changes apply immediately across the live website.`}
+        confirmLabel="Save & Publish"
+        destructive={false}
+        loading={isPending}
+        onConfirm={executeSave}
+      />
 
       {/* Administrator Security & Optional MFA */}
       <div className="rounded-2xl border border-[#DDDCD5] bg-white p-5 shadow-xs sm:p-6">

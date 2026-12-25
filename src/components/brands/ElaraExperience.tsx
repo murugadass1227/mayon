@@ -10,6 +10,7 @@ import {
   StaggerItem,
 } from "@/components/animations";
 import { AppointmentForm } from "@/components/forms/AppointmentForm";
+import { TreatmentDetailModal } from "@/components/website/TreatmentDetailModal";
 import { AppIcon, SiInstagram, SiWhatsapp } from "@/components/icons/IconRegistry";
 import { useCarouselRail } from "@/hooks/useCarouselRail";
 import { sanitizeUrl } from "@/lib/security/sanitize";
@@ -167,6 +168,7 @@ export function ElaraExperience({
   const whyChoose = sections.elara_why_choose;
   const bookingSec = sections.elara_booking;
   const heroRef = useRef<HTMLElement>(null);
+  const [selected, setSelected] = useState<{ treatment: TreatmentRow; category: string } | null>(null);
 
   const { scrollYProgress } = useScroll({
     target: heroRef,
@@ -429,7 +431,16 @@ export function ElaraExperience({
                       {items.map((item) => (
                         <article
                           key={item.id}
-                          className="group flex min-w-0 shrink-0 grow-0 snap-start basis-[74%] flex-col overflow-hidden rounded-xl border border-[#E6DCE8] bg-[#FCFBF8] transition-all hover:border-[#C59B38] sm:basis-[46%] sm:rounded-2xl lg:basis-[31.5%]"
+                          role="button"
+                          tabIndex={0}
+                          onClick={() => setSelected({ treatment: item, category: sub.name })}
+                          onKeyDown={(e) => {
+                            if (e.key === "Enter" || e.key === " ") {
+                              e.preventDefault();
+                              setSelected({ treatment: item, category: sub.name });
+                            }
+                          }}
+                          className="focus-luxury group flex min-w-0 shrink-0 grow-0 cursor-pointer snap-start basis-[74%] flex-col overflow-hidden rounded-xl border border-[#E6DCE8] bg-[#FCFBF8] text-left transition-all hover:border-[#C59B38] sm:basis-[46%] sm:rounded-2xl lg:basis-[31.5%]"
                         >
                           {item.image_url ? (
                             <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#F4EDF6]">
@@ -458,6 +469,7 @@ export function ElaraExperience({
                               href={waHref(item.name)}
                               target="_blank"
                               rel="noopener noreferrer"
+                              onClick={(e) => e.stopPropagation()}
                               className="focus-luxury mt-2.5 inline-flex min-h-[30px] items-center gap-1.5 font-body text-[10px] font-semibold uppercase tracking-[0.1em] text-[#3A0642] hover:text-[#9A7422] sm:mt-4 sm:min-h-[36px] sm:text-[11.5px] sm:tracking-[0.13em]"
                             >
                               <SiWhatsapp className="h-3 w-3 shrink-0 sm:h-3.5 sm:w-3.5" aria-hidden />
@@ -509,7 +521,21 @@ export function ElaraExperience({
                 {byCat(smpCat.id).map((smpItem) => (
                   <article
                     key={smpItem.id}
-                    className="flex min-w-0 shrink-0 grow-0 snap-start basis-[84%] flex-col overflow-hidden rounded-2xl border border-[#C59B38]/30 bg-[#3A0642]/65 sm:basis-[48%] sm:rounded-3xl lg:basis-[48.5%]"
+                    role="button"
+                    tabIndex={0}
+                    onClick={() =>
+                      setSelected({ treatment: smpItem, category: "Scalp Micropigmentation (SMP)" })
+                    }
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        setSelected({
+                          treatment: smpItem,
+                          category: "Scalp Micropigmentation (SMP)",
+                        });
+                      }
+                    }}
+                    className="focus-luxury flex min-w-0 shrink-0 grow-0 cursor-pointer snap-start basis-[84%] flex-col overflow-hidden rounded-2xl border border-[#C59B38]/30 bg-[#3A0642]/65 text-left transition-all hover:border-[#C59B38] sm:basis-[48%] sm:rounded-3xl lg:basis-[48.5%]"
                   >
                     {smpItem.image_url ? (
                       <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#18021C] sm:aspect-[16/10]">
@@ -541,6 +567,7 @@ export function ElaraExperience({
                         href={waHref(smpItem.name)}
                         target="_blank"
                         rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
                         className="focus-luxury mt-4 inline-flex min-h-[36px] w-fit items-center gap-1.5 rounded-full border border-[#C59B38]/60 bg-[#C59B38] px-4 py-1.5 font-body text-[10px] font-semibold uppercase tracking-[0.1em] text-[#240329] transition-colors hover:bg-[#D6B463] sm:mt-6 sm:min-h-[42px] sm:gap-2 sm:px-5 sm:py-2 sm:text-[11.5px] sm:tracking-[0.12em]"
                       >
                         <SiWhatsapp className="h-3 w-3 sm:h-3.5 sm:w-3.5" aria-hidden />
@@ -578,7 +605,18 @@ export function ElaraExperience({
                 {byCat(camouCat.id).map((cam) => (
                   <article
                     key={cam.id}
-                    className="group flex min-w-0 shrink-0 grow-0 snap-start basis-[74%] flex-col overflow-hidden rounded-xl border border-[#E6DCE8] bg-white shadow-xs transition-all hover:border-[#C59B38] sm:basis-[46%] sm:rounded-2xl lg:basis-[31.8%]"
+                    role="button"
+                    tabIndex={0}
+                    onClick={() =>
+                      setSelected({ treatment: cam, category: "Vitiligo & Skin Camouflage" })
+                    }
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        setSelected({ treatment: cam, category: "Vitiligo & Skin Camouflage" });
+                      }
+                    }}
+                    className="focus-luxury group flex min-w-0 shrink-0 grow-0 cursor-pointer snap-start basis-[74%] flex-col overflow-hidden rounded-xl border border-[#E6DCE8] bg-white text-left shadow-xs transition-all hover:border-[#C59B38] sm:basis-[46%] sm:rounded-2xl lg:basis-[31.8%]"
                   >
                     {cam.image_url ? (
                       <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#F4EDF6]">
@@ -612,6 +650,7 @@ export function ElaraExperience({
                         href={waHref(cam.name)}
                         target="_blank"
                         rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
                         className="focus-luxury mt-2.5 inline-flex min-h-[30px] items-center gap-1.5 font-body text-[10px] font-semibold uppercase tracking-[0.1em] text-[#3A0642] hover:text-[#9A7422] sm:mt-4 sm:min-h-[38px] sm:text-[11.5px] sm:tracking-[0.13em]"
                       >
                         <SiWhatsapp className="h-3 w-3 shrink-0 sm:h-3.5 sm:w-3.5" aria-hidden />
@@ -652,12 +691,26 @@ export function ElaraExperience({
             <div className="mt-4 sm:mt-6">
               <ElaraServiceRail itemCount={byCat(browCat?.id).length} railName="elara-brow-beauty">
                 {byCat(browCat?.id).map((item) => (
-                  <a
+                  <article
                     key={item.id}
-                    href={waHref(item.name)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="focus-luxury group flex min-w-0 shrink-0 grow-0 snap-start basis-[78%] flex-col overflow-hidden rounded-xl border border-[#E6DCE8] bg-white shadow-xs transition-all hover:border-[#C59B38] sm:basis-[48.5%] sm:flex-row sm:rounded-2xl"
+                    role="button"
+                    tabIndex={0}
+                    onClick={() =>
+                      setSelected({
+                        treatment: item,
+                        category: browCat?.name || "Brow Beauty & Enhancement",
+                      })
+                    }
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        setSelected({
+                          treatment: item,
+                          category: browCat?.name || "Brow Beauty & Enhancement",
+                        });
+                      }
+                    }}
+                    className="focus-luxury group flex min-w-0 shrink-0 grow-0 cursor-pointer snap-start basis-[78%] flex-col overflow-hidden rounded-xl border border-[#E6DCE8] bg-white text-left shadow-xs transition-all hover:border-[#C59B38] sm:basis-[48.5%] sm:flex-row sm:rounded-2xl"
                   >
                     {item.image_url ? (
                       <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden bg-[#F4EDF6] sm:aspect-auto sm:w-44 md:w-48">
@@ -677,12 +730,18 @@ export function ElaraExperience({
                           {item.full_description}
                         </p>
                       </div>
-                      <span className="mt-2.5 inline-flex items-center gap-1.5 font-body text-[10px] font-semibold uppercase tracking-[0.1em] text-[#3A0642] group-hover:text-[#9A7422] sm:mt-4 sm:text-[11.5px] sm:tracking-[0.13em]">
+                      <a
+                        href={waHref(item.name)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        className="focus-luxury mt-2.5 inline-flex w-fit items-center gap-1.5 font-body text-[10px] font-semibold uppercase tracking-[0.1em] text-[#3A0642] hover:text-[#9A7422] sm:mt-4 sm:text-[11.5px] sm:tracking-[0.13em]"
+                      >
                         <SiWhatsapp className="h-3 w-3 shrink-0 sm:h-3.5 sm:w-3.5" aria-hidden />
                         <span>Enquire on WhatsApp</span>
-                      </span>
+                      </a>
                     </div>
-                  </a>
+                  </article>
                 ))}
               </ElaraServiceRail>
             </div>
@@ -703,12 +762,20 @@ export function ElaraExperience({
             <div className="mt-4 sm:mt-6">
               <ElaraServiceRail itemCount={byCat(lashCat?.id).length} railName="elara-lashes">
                 {byCat(lashCat?.id).map((lash) => (
-                  <a
+                  <article
                     key={lash.id}
-                    href={waHref(lash.name)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="focus-luxury group flex min-w-0 shrink-0 grow-0 snap-start basis-[72%] flex-col overflow-hidden rounded-xl border border-[#E6DCE8] bg-white shadow-xs transition-all hover:border-[#C59B38] sm:basis-[45%] sm:rounded-2xl lg:basis-[31.5%]"
+                    role="button"
+                    tabIndex={0}
+                    onClick={() =>
+                      setSelected({ treatment: lash, category: lashCat?.name || "Lash Services" })
+                    }
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        setSelected({ treatment: lash, category: lashCat?.name || "Lash Services" });
+                      }
+                    }}
+                    className="focus-luxury group flex min-w-0 shrink-0 grow-0 cursor-pointer snap-start basis-[72%] flex-col overflow-hidden rounded-xl border border-[#E6DCE8] bg-white text-left shadow-xs transition-all hover:border-[#C59B38] sm:basis-[45%] sm:rounded-2xl lg:basis-[31.5%]"
                   >
                     {lash.image_url ? (
                       <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#F4EDF6]">
@@ -728,12 +795,18 @@ export function ElaraExperience({
                       <p className="mt-1 line-clamp-2 flex-1 font-body text-[11.5px] leading-snug text-[#5B4F5E] sm:line-clamp-none sm:text-[13px] sm:leading-relaxed">
                         {lash.full_description}
                       </p>
-                      <span className="mt-2.5 inline-flex items-center gap-1.5 font-body text-[10px] font-semibold uppercase tracking-[0.1em] text-[#3A0642] group-hover:text-[#9A7422] sm:mt-3 sm:text-[11px] sm:tracking-[0.13em]">
+                      <a
+                        href={waHref(lash.name)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        className="focus-luxury mt-2.5 inline-flex w-fit items-center gap-1.5 font-body text-[10px] font-semibold uppercase tracking-[0.1em] text-[#3A0642] hover:text-[#9A7422] sm:mt-3 sm:text-[11px] sm:tracking-[0.13em]"
+                      >
                         <SiWhatsapp className="h-3 w-3 shrink-0 sm:h-3.5 sm:w-3.5" aria-hidden />
                         <span>Enquire on WhatsApp</span>
-                      </span>
+                      </a>
                     </div>
-                  </a>
+                  </article>
                 ))}
               </ElaraServiceRail>
             </div>
@@ -762,12 +835,18 @@ export function ElaraExperience({
             <div className="mt-4 sm:mt-8">
               <ElaraServiceRail itemCount={byCat(nailCat.id).length} railName="elara-nails">
                 {byCat(nailCat.id).map((nail) => (
-                  <a
+                  <article
                     key={nail.id}
-                    href={waHref(nail.name)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="focus-luxury group flex min-w-0 shrink-0 grow-0 snap-start basis-[70%] flex-col overflow-hidden rounded-xl border border-[#E6DCE8] bg-white shadow-xs transition-all hover:border-[#C59B38] sm:basis-[44%] sm:rounded-2xl lg:basis-[31%] xl:basis-[24%]"
+                    role="button"
+                    tabIndex={0}
+                    onClick={() => setSelected({ treatment: nail, category: nailCat.name })}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        setSelected({ treatment: nail, category: nailCat.name });
+                      }
+                    }}
+                    className="focus-luxury group flex min-w-0 shrink-0 grow-0 cursor-pointer snap-start basis-[70%] flex-col overflow-hidden rounded-xl border border-[#E6DCE8] bg-white text-left shadow-xs transition-all hover:border-[#C59B38] sm:basis-[44%] sm:rounded-2xl lg:basis-[31%] xl:basis-[24%]"
                   >
                     {nail.image_url ? (
                       <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#F4EDF6]">
@@ -785,12 +864,18 @@ export function ElaraExperience({
                       <p className="mt-1 line-clamp-2 flex-1 font-body text-[11.5px] leading-snug text-[#5B4F5E] sm:line-clamp-none sm:text-[12.5px] sm:leading-relaxed">
                         {nail.full_description}
                       </p>
-                      <span className="mt-2.5 inline-flex items-center gap-1.5 font-body text-[10px] font-semibold uppercase tracking-[0.1em] text-[#3A0642] group-hover:text-[#9A7422] sm:mt-3 sm:text-[11px] sm:tracking-[0.13em]">
+                      <a
+                        href={waHref(nail.name)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        className="focus-luxury mt-2.5 inline-flex w-fit items-center gap-1.5 font-body text-[10px] font-semibold uppercase tracking-[0.1em] text-[#3A0642] hover:text-[#9A7422] sm:mt-3 sm:text-[11px] sm:tracking-[0.13em]"
+                      >
                         <SiWhatsapp className="h-3 w-3 shrink-0 sm:h-3.5 sm:w-3.5" aria-hidden />
                         <span>Enquire on WhatsApp</span>
-                      </span>
+                      </a>
                     </div>
-                  </a>
+                  </article>
                 ))}
               </ElaraServiceRail>
             </div>
@@ -851,7 +936,16 @@ export function ElaraExperience({
                         {railCards.map((item) => (
                           <article
                             key={item.id}
-                            className="group flex min-w-0 shrink-0 grow-0 snap-start basis-[74%] flex-col overflow-hidden rounded-xl border border-[#E6DCE8] bg-white shadow-xs transition-all hover:border-[#C59B38] sm:basis-[46%] sm:rounded-2xl lg:basis-[31.8%]"
+                            role="button"
+                            tabIndex={0}
+                            onClick={() => setSelected({ treatment: item, category: sub.name })}
+                            onKeyDown={(e) => {
+                              if (e.key === "Enter" || e.key === " ") {
+                                e.preventDefault();
+                                setSelected({ treatment: item, category: sub.name });
+                              }
+                            }}
+                            className="focus-luxury group flex min-w-0 shrink-0 grow-0 cursor-pointer snap-start basis-[74%] flex-col overflow-hidden rounded-xl border border-[#E6DCE8] bg-white text-left shadow-xs transition-all hover:border-[#C59B38] sm:basis-[46%] sm:rounded-2xl lg:basis-[31.8%]"
                           >
                             {item.image_url ? (
                               <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#F4EDF6]">
@@ -880,6 +974,7 @@ export function ElaraExperience({
                                 href={waHref(item.name)}
                                 target="_blank"
                                 rel="noopener noreferrer"
+                                onClick={(e) => e.stopPropagation()}
                                 className="focus-luxury mt-2.5 inline-flex min-h-[30px] items-center gap-1.5 font-body text-[10px] font-semibold uppercase tracking-[0.1em] text-[#3A0642] hover:text-[#9A7422] sm:mt-4 sm:min-h-[38px] sm:text-[11.5px] sm:tracking-[0.13em]"
                               >
                                 <SiWhatsapp className="h-3 w-3 shrink-0 sm:h-3.5 sm:w-3.5" aria-hidden />
@@ -895,9 +990,18 @@ export function ElaraExperience({
                   {wideCards.length > 0 ? (
                     <div className="mt-3 space-y-3 sm:mt-4 sm:space-y-4">
                       {wideCards.map((item) => (
-                        <div
+                        <article
                           key={item.id}
-                          className="flex flex-col overflow-hidden rounded-xl border border-[#E6DCE8] bg-white p-3.5 shadow-xs sm:rounded-2xl sm:p-6"
+                          role="button"
+                          tabIndex={0}
+                          onClick={() => setSelected({ treatment: item, category: sub.name })}
+                          onKeyDown={(e) => {
+                            if (e.key === "Enter" || e.key === " ") {
+                              e.preventDefault();
+                              setSelected({ treatment: item, category: sub.name });
+                            }
+                          }}
+                          className="focus-luxury flex cursor-pointer flex-col overflow-hidden rounded-xl border border-[#E6DCE8] bg-white p-3.5 text-left shadow-xs transition-all hover:border-[#C59B38] sm:rounded-2xl sm:p-6"
                         >
                           {item.badge ? (
                             <span className="inline-block w-fit rounded-full bg-[#3A0642]/10 px-2.5 py-0.5 font-body text-[8.5px] font-semibold uppercase tracking-[0.1em] text-[#3A0642] sm:px-3 sm:py-1 sm:text-[10px] sm:tracking-[0.14em]">
@@ -925,12 +1029,13 @@ export function ElaraExperience({
                             href={waHref(item.name)}
                             target="_blank"
                             rel="noopener noreferrer"
+                            onClick={(e) => e.stopPropagation()}
                             className="focus-luxury mt-3 inline-flex min-h-[30px] w-fit items-center gap-1.5 font-body text-[10px] font-semibold uppercase tracking-[0.1em] text-[#3A0642] hover:text-[#9A7422] sm:mt-4 sm:min-h-[38px] sm:text-[11.5px] sm:tracking-[0.13em]"
                           >
                             <SiWhatsapp className="h-3 w-3 shrink-0 sm:h-3.5 sm:w-3.5" aria-hidden />
                             <span>Enquire on WhatsApp</span>
                           </a>
-                        </div>
+                        </article>
                       ))}
                     </div>
                   ) : null}
@@ -1139,6 +1244,18 @@ export function ElaraExperience({
           </div>
         </div>
       </section>
+
+      <TreatmentDetailModal
+        treatment={selected?.treatment ?? null}
+        open={Boolean(selected)}
+        onOpenChange={(open) => {
+          if (!open) setSelected(null);
+        }}
+        brandKey="elara"
+        settings={settings}
+        categoryLabel={selected?.category}
+        customWhatsAppHref={selected ? waHref(selected.treatment.name) : undefined}
+      />
     </div>
   );
 }

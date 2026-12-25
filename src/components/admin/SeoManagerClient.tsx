@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { updateSeoSettingsAction } from "@/actions/cms";
 import { AdminStatusBadge } from "@/components/badges/ClinicBadge";
+import { ConfirmDialog } from "@/components/admin/ConfirmDialog";
 import { MediaPickerField } from "@/components/admin/MediaPickerField";
 import type { SeoSettingsRow } from "@/types/database";
 
@@ -20,9 +21,14 @@ function SeoRouteCard({ seo }: { seo: SeoSettingsRow }) {
   const [ogDescription, setOgDescription] = useState(seo.og_description);
   const [ogImageUrl, setOgImageUrl] = useState(seo.og_image_url);
   const [allowIndexing, setAllowIndexing] = useState(seo.allow_indexing);
+  const [confirmSaveOpen, setConfirmSaveOpen] = useState(false);
 
   const handleSave = (e: React.FormEvent) => {
     e.preventDefault();
+    setConfirmSaveOpen(true);
+  };
+
+  const executeSave = () => {
     startTransition(async () => {
       const res = await updateSeoSettingsAction({
         id: seo.id,
@@ -39,6 +45,7 @@ function SeoRouteCard({ seo }: { seo: SeoSettingsRow }) {
       if (res.error) toast.error(res.error);
       else {
         toast.success(`SEO metadata updated for ${seo.route_path}.`);
+        setConfirmSaveOpen(false);
         router.refresh();
       }
     });
@@ -165,6 +172,17 @@ function SeoRouteCard({ seo }: { seo: SeoSettingsRow }) {
           {isPending ? "Saving…" : "Save SEO Settings"}
         </button>
       </div>
+
+      <ConfirmDialog
+        open={confirmSaveOpen}
+        onOpenChange={setConfirmSaveOpen}
+        title="Save SEO Settings?"
+        description={`Publish updated meta tags and Open Graph image for "${seo.route_path}"?`}
+        confirmLabel="Save & Publish"
+        destructive={false}
+        loading={isPending}
+        onConfirm={executeSave}
+      />
     </form>
   );
 }

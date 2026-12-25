@@ -3,6 +3,7 @@
 import { useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { AppIcon, SiWhatsapp } from "@/components/icons/IconRegistry";
+import { MayonLogo } from "@/components/website/MayonLogo";
 import { sanitizePlainText } from "@/lib/security/sanitize";
 import { validateIndianPhoneNumber } from "@/lib/utils/whatsapp";
 import type { SiteSettingsRow } from "@/types/database";
@@ -115,13 +116,28 @@ export function BrochureRequestModal({
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-[80] bg-[#062652]/60 backdrop-blur-[2px]" />
         <Dialog.Content className="fixed left-1/2 top-1/2 z-[81] max-h-[92dvh] w-[min(94vw,490px)] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-2xl border border-[#0B3C7A]/30 bg-[#F7FAFE] shadow-2xl focus:outline-none">
-          <div className="relative bg-[#0B3C7A] px-4 py-3 text-white sm:px-6 sm:py-4">
+          <div className="relative bg-[#0B3C7A] px-4 py-3.5 text-white sm:px-6 sm:py-4.5">
             <Dialog.Close
               aria-label="Close brochure form"
               className="focus-luxury absolute right-3 top-3 inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/15 text-white hover:bg-white/25 sm:right-3.5 sm:top-3.5 sm:h-9 sm:w-9"
             >
               <AppIcon name="X" className="h-4 w-4" />
             </Dialog.Close>
+
+            <div className="mb-2 flex items-center pr-10">
+              <MayonLogo
+                logoUrl={settings.logo_url}
+                ivoryLogoUrl={
+                  typeof settings.metadata?.logo_ivory_url === "string"
+                    ? settings.metadata.logo_ivory_url
+                    : undefined
+                }
+                alt={settings.logo_alt || settings.clinic_name}
+                tone="ivory"
+                className="w-[156px] sm:w-[180px]"
+              />
+            </div>
+
             <p className="font-body text-[9.5px] font-semibold uppercase tracking-[0.18em] text-[#BAE6FD] sm:text-[10px] sm:tracking-[0.2em]">
               MAP Academy · Course Brochure
             </p>

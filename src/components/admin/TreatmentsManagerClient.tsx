@@ -14,6 +14,7 @@ import {
 } from "@/actions/treatments";
 import { AppIcon } from "@/components/icons/IconRegistry";
 import { AdminStatusBadge } from "@/components/badges/ClinicBadge";
+import { AdminRowThumb } from "@/components/admin/AdminRowThumb";
 import { ConfirmDialog } from "@/components/admin/ConfirmDialog";
 import { DataTable } from "@/components/admin/DataTable";
 import { MediaPickerField } from "@/components/admin/MediaPickerField";
@@ -53,6 +54,10 @@ export function TreatmentsManagerClient({
 
   const [editingCategory, setEditingCategory] = useState<Partial<TreatmentCategoryRow> | null>(null);
   const [editingSub, setEditingSub] = useState<Partial<TreatmentSubcategoryRow> | null>(null);
+  const [confirmTreatmentSaveOpen, setConfirmTreatmentSaveOpen] = useState(false);
+  const [confirmCatSaveOpen, setConfirmCatSaveOpen] = useState(false);
+  const [confirmSubSaveOpen, setConfirmSubSaveOpen] = useState(false);
+  const [publishToggleTarget, setPublishToggleTarget] = useState<TreatmentRow | null>(null);
 
   const catMap = useMemo(() => new Map(categories.map((c) => [c.id, c])), [categories]);
   const subMap = useMemo(() => new Map(subcategories.map((s) => [s.id, s])), [subcategories]);
@@ -100,6 +105,11 @@ export function TreatmentsManagerClient({
   const handleSaveTreatment = (e: React.FormEvent) => {
     e.preventDefault();
     if (!editingTreatment) return;
+    setConfirmTreatmentSaveOpen(true);
+  };
+
+  const executeSaveTreatment = () => {
+    if (!editingTreatment) return;
     startTransition(async () => {
       const slug =
         editingTreatment.slug?.trim() ||
@@ -130,6 +140,7 @@ export function TreatmentsManagerClient({
       }
 
       toast.success("Treatment saved.");
+      setConfirmTreatmentSaveOpen(false);
       setEditingTreatment(null);
       router.refresh();
     });
@@ -138,11 +149,17 @@ export function TreatmentsManagerClient({
   const handleSaveCategory = (e: React.FormEvent) => {
     e.preventDefault();
     if (!editingCategory) return;
+    setConfirmCatSaveOpen(true);
+  };
+
+  const executeSaveCategory = () => {
+    if (!editingCategory) return;
     startTransition(async () => {
       const res = await upsertTreatmentCategoryAction(editingCategory);
       if (res.error) toast.error(res.error);
       else {
         toast.success("Category updated.");
+        setConfirmCatSaveOpen(false);
         setEditingCategory(null);
         router.refresh();
       }
@@ -152,11 +169,17 @@ export function TreatmentsManagerClient({
   const handleSaveSubcategory = (e: React.FormEvent) => {
     e.preventDefault();
     if (!editingSub) return;
+    setConfirmSubSaveOpen(true);
+  };
+
+  const executeSaveSubcategory = () => {
+    if (!editingSub) return;
     startTransition(async () => {
       const res = await upsertTreatmentSubcategoryAction(editingSub);
       if (res.error) toast.error(res.error);
       else {
         toast.success("Subcategory updated.");
+        setConfirmSubSaveOpen(false);
         setEditingSub(null);
         router.refresh();
       }
@@ -170,12 +193,15 @@ export function TreatmentsManagerClient({
       cell: ({ row }) => {
         const t = row.original;
         return (
-          <div>
-            <p className="font-semibold text-[#262724]">{t.name}</p>
-            <p className="text-[12px] text-[#6B7069]">
-              {catMap.get(t.category_id)?.name ?? "—"}
-              {t.subcategory_id ? ` · ${subMap.get(t.subcategory_id)?.name ?? ""}` : ""}
-            </p>
+          <div className="flex items-center gap-3">
+            <AdminRowThumb src={t.image_url} alt={t.image_alt || t.name} />
+            <div className="min-w-0">
+              <p className="font-semibold text-[#262724]">{t.name}</p>
+              <p className="text-[12px] text-[#6B7069]">
+                {catMap.get(t.category_id)?.name ?? "—"}
+                {t.subcategory_id ? ` · ${subMap.get(t.subcategory_id)?.name ?? ""}` : ""}
+              </p>
+            </div>
           </div>
         );
       },
@@ -213,16 +239,7 @@ export function TreatmentsManagerClient({
             <button
               type="button"
               disabled={isPending}
-              onClick={() =>
-                startTransition(async () => {
-                  const res = await toggleTreatmentPublishAction(t.id, !t.is_published);
-                  if (res.error) toast.error(res.error);
-                  else {
-                    toast.success(t.is_published ? "Moved to draft." : "Published live.");
-                    router.refresh();
-                  }
-                })
-              }
+              onClick={() => setPublishToggleTarget(t)}
               className="rounded-lg border border-[#DDDCD5] px-2.5 py-1 text-[11.5px] font-medium hover:bg-[#F8F5EF]"
             >
               {t.is_published ? "Unpublish" : "Publish"}
@@ -305,7 +322,7 @@ export function TreatmentsManagerClient({
                 value={categoryFilter}
                 onChange={(e) => setCategoryFilter(e.target.value)}
                 aria-label="Filter by category"
-                className="input-luxury w-auto text-[13px]"
+                className="input-luxury w-full text-[13px] sm:w-auto"
               >
                 <option value="all">All Categories</option>
                 {categories.map((c) => (
@@ -318,7 +335,7 @@ export function TreatmentsManagerClient({
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value)}
                 aria-label="Filter by status"
-                className="input-luxury w-auto text-[13px]"
+                className="input-luxury w-full text-[13px] sm:w-auto"
               >
                 <option value="all">All Statuses</option>
                 <option value="published">Published</option>
@@ -328,10 +345,17 @@ export function TreatmentsManagerClient({
           }
           renderMobileCard={(t) => (
             <div className="rounded-2xl border border-[#DDDCD5] bg-white p-4 space-y-2.5">
-              <div className="flex items-start justify-between gap-2">
-                <div>
-                  <p className="font-heading text-[17px] font-semibold text-[#262724]">{t.name}</p>
-                  <p className="text-[12px] text-[#6B7069]">{catMap.get(t.category_id)?.name}</p>
+              <div className="flex items-start justify-between gap-2.5">
+                <div className="flex min-w-0 items-center gap-3">
+                  <AdminRowThumb src={t.image_url} alt={t.image_alt || t.name} />
+                  <div className="min-w-0">
+                    <p className="truncate font-heading text-[16px] font-semibold text-[#262724]">
+                      {t.name}
+                    </p>
+                    <p className="truncate text-[12px] text-[#6B7069]">
+                      {catMap.get(t.category_id)?.name}
+                    </p>
+                  </div>
                 </div>
                 <AdminStatusBadge status={t.is_published ? "published" : "draft"} />
               </div>
@@ -422,7 +446,7 @@ export function TreatmentsManagerClient({
       >
         <Dialog.Portal>
           <Dialog.Overlay className="fixed inset-0 z-[70] bg-[#18382D]/45 backdrop-blur-xs" />
-          <Dialog.Content className="fixed left-1/2 top-1/2 z-[71] max-h-[90vh] w-[min(94vw,680px)] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-2xl border border-[#DDDCD5] bg-white p-6 shadow-2xl">
+          <Dialog.Content className="fixed left-1/2 top-1/2 z-[71] max-h-[90dvh] w-[min(94vw,680px)] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-2xl border border-[#DDDCD5] bg-white p-4 shadow-2xl sm:p-6">
             <Dialog.Title className="font-heading text-[22px] font-semibold text-[#262724]">
               {editingTreatment?.id ? `Edit ${editingTreatment.name}` : "Add Treatment"}
             </Dialog.Title>
@@ -660,7 +684,7 @@ export function TreatmentsManagerClient({
       >
         <Dialog.Portal>
           <Dialog.Overlay className="fixed inset-0 z-[70] bg-[#18382D]/45 backdrop-blur-xs" />
-          <Dialog.Content className="fixed left-1/2 top-1/2 z-[71] w-[min(94vw,520px)] -translate-x-1/2 -translate-y-1/2 rounded-2xl border border-[#DDDCD5] bg-white p-6 shadow-2xl">
+          <Dialog.Content className="fixed left-1/2 top-1/2 z-[71] max-h-[90dvh] w-[min(94vw,520px)] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-2xl border border-[#DDDCD5] bg-white p-4 shadow-2xl sm:p-6">
             <Dialog.Title className="font-heading text-[20px] font-semibold">
               Edit Category
             </Dialog.Title>
@@ -728,7 +752,7 @@ export function TreatmentsManagerClient({
       <Dialog.Root open={Boolean(editingSub)} onOpenChange={(o) => !o && setEditingSub(null)}>
         <Dialog.Portal>
           <Dialog.Overlay className="fixed inset-0 z-[70] bg-[#18382D]/45 backdrop-blur-xs" />
-          <Dialog.Content className="fixed left-1/2 top-1/2 z-[71] w-[min(94vw,460px)] -translate-x-1/2 -translate-y-1/2 rounded-2xl border border-[#DDDCD5] bg-white p-6 shadow-2xl">
+          <Dialog.Content className="fixed left-1/2 top-1/2 z-[71] max-h-[90dvh] w-[min(94vw,460px)] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-2xl border border-[#DDDCD5] bg-white p-4 shadow-2xl sm:p-6">
             <Dialog.Title className="font-heading text-[20px] font-semibold">
               Edit Subcategory
             </Dialog.Title>
@@ -768,6 +792,74 @@ export function TreatmentsManagerClient({
           </Dialog.Content>
         </Dialog.Portal>
       </Dialog.Root>
+
+      <ConfirmDialog
+        open={confirmTreatmentSaveOpen}
+        onOpenChange={setConfirmTreatmentSaveOpen}
+        title={editingTreatment?.id ? "Save Treatment Changes?" : "Create New Treatment?"}
+        description={
+          editingTreatment?.id
+            ? `Save updates to "${editingTreatment.name ?? "this treatment"}" and publish to the live site?`
+            : `Add "${editingTreatment?.name ?? "this treatment"}" to the catalogue?`
+        }
+        confirmLabel={editingTreatment?.id ? "Save Changes" : "Create Treatment"}
+        destructive={false}
+        loading={isPending}
+        onConfirm={executeSaveTreatment}
+      />
+
+      <ConfirmDialog
+        open={confirmCatSaveOpen}
+        onOpenChange={setConfirmCatSaveOpen}
+        title="Save Category Changes?"
+        description={`Save updates to category "${editingCategory?.name ?? ""}"?`}
+        confirmLabel="Save Category"
+        destructive={false}
+        loading={isPending}
+        onConfirm={executeSaveCategory}
+      />
+
+      <ConfirmDialog
+        open={confirmSubSaveOpen}
+        onOpenChange={setConfirmSubSaveOpen}
+        title="Save Subcategory Changes?"
+        description={`Save updates to subcategory "${editingSub?.name ?? ""}"?`}
+        confirmLabel="Save Subcategory"
+        destructive={false}
+        loading={isPending}
+        onConfirm={executeSaveSubcategory}
+      />
+
+      <ConfirmDialog
+        open={Boolean(publishToggleTarget)}
+        onOpenChange={(o) => !o && setPublishToggleTarget(null)}
+        title={publishToggleTarget?.is_published ? "Unpublish Treatment?" : "Publish Treatment?"}
+        description={
+          publishToggleTarget?.is_published
+            ? `Move "${publishToggleTarget.name}" to draft and hide it from the public website?`
+            : `Publish "${publishToggleTarget?.name ?? ""}" so it is visible on the live website?`
+        }
+        confirmLabel={publishToggleTarget?.is_published ? "Unpublish" : "Publish Live"}
+        destructive={Boolean(publishToggleTarget?.is_published)}
+        loading={isPending}
+        onConfirm={() => {
+          if (!publishToggleTarget) return;
+          startTransition(async () => {
+            const res = await toggleTreatmentPublishAction(
+              publishToggleTarget.id,
+              !publishToggleTarget.is_published
+            );
+            if (res.error) toast.error(res.error);
+            else {
+              toast.success(
+                publishToggleTarget.is_published ? "Moved to draft." : "Published live."
+              );
+              setPublishToggleTarget(null);
+              router.refresh();
+            }
+          });
+        }}
+      />
 
       <ConfirmDialog
         open={Boolean(deleteTarget)}

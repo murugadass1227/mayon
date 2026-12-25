@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import * as Dialog from "@radix-ui/react-dialog";
 import { AppIcon, SiWhatsapp } from "@/components/icons/IconRegistry";
+import { MayonLogo } from "@/components/website/MayonLogo";
 import { getBrandFromPathname } from "@/config/brands";
 import {
   buildWhatsAppBookingMessage,
@@ -171,13 +172,37 @@ export function EnquiryPopupModal({
             theme.surface
           )}
         >
-          <div className={cn("relative px-4 py-3 text-white sm:px-6 sm:py-4", theme.headerBg)}>
+          <div className={cn("relative px-4 py-3.5 text-white sm:px-6 sm:py-4.5", theme.headerBg)}>
             <Dialog.Close
               aria-label="Close enquiry popup"
               className="focus-luxury absolute right-3 top-3 inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/15 text-white transition-colors hover:bg-white/25 sm:right-3.5 sm:top-3.5 sm:h-9 sm:w-9"
             >
               <AppIcon name="X" className="h-4 w-4" />
             </Dialog.Close>
+
+            <div
+              className={cn(
+                "mb-2 flex items-center pr-10",
+                activeBrand === "mayon" ? "h-[40px] overflow-hidden sm:h-[46px]" : ""
+              )}
+            >
+              <MayonLogo
+                logoUrl={settings.logo_url}
+                ivoryLogoUrl={
+                  typeof settings.metadata?.logo_ivory_url === "string"
+                    ? settings.metadata.logo_ivory_url
+                    : undefined
+                }
+                alt={settings.logo_alt || settings.clinic_name}
+                tone="ivory"
+                className={
+                  activeBrand === "mayon"
+                    ? "w-[150px] translate-y-[2px] sm:w-[172px]"
+                    : "w-[156px] sm:w-[180px]"
+                }
+              />
+            </div>
+
             <p className={cn("font-body text-[9.5px] font-semibold uppercase tracking-[0.18em] sm:text-[10px] sm:tracking-[0.2em]", theme.badge)}>
               Quick WhatsApp Enquiry
             </p>

@@ -67,6 +67,7 @@ export function AppointmentsManagerClient({
   const [adminNotes, setAdminNotes] = useState("");
   const [historyNote, setHistoryNote] = useState("");
   const [confirmPurgeOpen, setConfirmPurgeOpen] = useState(false);
+  const [confirmStatusOpen, setConfirmStatusOpen] = useState(false);
   const [isPending, startTransition] = useTransition();
 
   const treatmentOptions = useMemo(
@@ -93,6 +94,11 @@ export function AppointmentsManagerClient({
   const handleSaveStatus = (e: React.FormEvent) => {
     e.preventDefault();
     if (!selected) return;
+    setConfirmStatusOpen(true);
+  };
+
+  const executeSaveStatus = () => {
+    if (!selected) return;
     startTransition(async () => {
       const res = await updateAppointmentStatusAction({
         enquiryId: selected.id,
@@ -105,6 +111,7 @@ export function AppointmentsManagerClient({
         return;
       }
       toast.success(`Enquiry ${selected.reference_code} updated to ${nextStatus}.`);
+      setConfirmStatusOpen(false);
       setSelected(null);
       router.refresh();
     });
@@ -308,7 +315,7 @@ export function AppointmentsManagerClient({
       <Dialog.Root open={Boolean(selected)} onOpenChange={(o) => !o && setSelected(null)}>
         <Dialog.Portal>
           <Dialog.Overlay className="fixed inset-0 z-[70] bg-[#18382D]/45 backdrop-blur-xs" />
-          <Dialog.Content className="fixed left-1/2 top-1/2 z-[71] max-h-[90vh] w-[min(94vw,640px)] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-2xl border border-[#DDDCD5] bg-white p-6 shadow-2xl">
+          <Dialog.Content className="fixed left-1/2 top-1/2 z-[71] max-h-[90dvh] w-[min(94vw,640px)] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-2xl border border-[#DDDCD5] bg-white p-4 shadow-2xl sm:p-6">
             {selected ? (
               <>
                 <div className="flex items-start justify-between gap-3">
@@ -461,6 +468,17 @@ export function AppointmentsManagerClient({
           </Dialog.Content>
         </Dialog.Portal>
       </Dialog.Root>
+
+      <ConfirmDialog
+        open={confirmStatusOpen}
+        onOpenChange={setConfirmStatusOpen}
+        title="Update Enquiry Status?"
+        description={`Save status as "${nextStatus}" and update clinic notes for ${selected?.reference_code ?? "this enquiry"}?`}
+        confirmLabel="Update Status"
+        destructive={false}
+        loading={isPending}
+        onConfirm={executeSaveStatus}
+      />
 
       <ConfirmDialog
         open={confirmPurgeOpen}

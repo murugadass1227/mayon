@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useState } from "react";
 import { FadeIn } from "@/components/animations";
 import { ClinicBadge } from "@/components/badges/ClinicBadge";
 import {
@@ -10,9 +11,10 @@ import {
   CarouselNav,
   SectionHeader,
 } from "@/components/website/SectionPrimitives";
+import { TreatmentDetailModal } from "@/components/website/TreatmentDetailModal";
 import { useCarouselRail } from "@/hooks/useCarouselRail";
 import type { SectionWithItems } from "@/config/defaults";
-import type { SiteSettingsRow } from "@/types/database";
+import type { SiteSettingsRow, TreatmentRow } from "@/types/database";
 
 export function TreatmentsOverviewSection({
   section,
@@ -22,6 +24,10 @@ export function TreatmentsOverviewSection({
   settings: SiteSettingsRow;
 }) {
   const items = section.items ?? [];
+  const [selectedTreatment, setSelectedTreatment] = useState<{
+    treatment: TreatmentRow;
+    category: string;
+  } | null>(null);
   const { railRef, activeIndex, onPrev, onNext, scrollToIndex, pauseAutoplay, resumeAutoplay, railProps } =
     useCarouselRail(items.length, { autoplayMs: 5500 });
 
@@ -59,11 +65,47 @@ export function TreatmentsOverviewSection({
             {items.map((item) => {
               const meta = (item.metadata ?? {}) as Record<string, string | undefined>;
               const categoryName = meta.category || item.title;
+              const openItemModal = () =>
+                setSelectedTreatment({
+                  category: item.badge_text || "Signature Service",
+                  treatment: {
+                    id: item.id,
+                    brand_key: "mayon",
+                    slug: item.item_key || item.id,
+                    name: item.title,
+                    category_id: "",
+                    subcategory_id: null,
+                    short_description: item.subtitle || "",
+                    full_description: item.description || item.subtitle || "",
+                    follow_up_description: "",
+                    image_url: item.image_url,
+                    image_alt: item.image_alt || item.title,
+                    gallery_images: [],
+                    benefits: item.bullets ?? [],
+                    badge: item.badge_text || "",
+                    is_featured: false,
+                    is_trademarked: false,
+                    whatsapp_message: "",
+                    display_order: item.display_order,
+                    is_published: true,
+                    created_at: "",
+                    updated_at: "",
+                  },
+                });
 
               return (
                 <article
                   key={item.id}
-                  className="min-w-0 shrink-0 grow-0 snap-start basis-[78%] sm:basis-[72%] lg:basis-[54%] xl:basis-[48%]"
+                  role="button"
+                  tabIndex={0}
+                  onClick={openItemModal}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      openItemModal();
+                    }
+                  }}
+                  className="focus-luxury min-w-0 shrink-0 grow-0 cursor-pointer snap-start basis-[78%] text-left sm:basis-[72%] lg:basis-[54%] xl:basis-[48%]"
                 >
                   <div className="card-luxury card-luxury-hover group flex h-full flex-col overflow-hidden lg:grid lg:grid-cols-12">
                     <div className="relative aspect-[16/9] max-h-[145px] w-full overflow-hidden sm:aspect-[16/10] sm:max-h-none lg:col-span-5 lg:aspect-auto lg:min-h-[300px]">
@@ -117,7 +159,10 @@ export function TreatmentsOverviewSection({
                         </ul>
                       ) : null}
 
-                      <div className="mt-3 flex flex-col gap-1.5 sm:mt-5 sm:flex-row sm:flex-wrap sm:gap-2.5">
+                      <div
+                        className="mt-3 flex flex-col gap-1.5 sm:mt-5 sm:flex-row sm:flex-wrap sm:gap-2.5"
+                        onClick={(e) => e.stopPropagation()}
+                      >
                         <BookTreatmentButton
                           treatment={categoryName}
                           whatsappUrl={settings.whatsapp_url}
@@ -147,6 +192,17 @@ export function TreatmentsOverviewSection({
           label="Treatments carousel pagination"
         />
       </div>
+
+      <TreatmentDetailModal
+        treatment={selectedTreatment?.treatment ?? null}
+        open={Boolean(selectedTreatment)}
+        onOpenChange={(open) => {
+          if (!open) setSelectedTreatment(null);
+        }}
+        brandKey="mayon"
+        settings={settings}
+        categoryLabel={selectedTreatment?.category}
+      />
     </section>
   );
 }

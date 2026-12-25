@@ -46,6 +46,8 @@ export function MediaLibraryClient({
   const [editingAltId, setEditingAltId] = useState<string | null>(null);
   const [editingAltValue, setEditingAltValue] = useState("");
   const [deleteTarget, setDeleteTarget] = useState<MediaAssetRow | null>(null);
+  const [altSaveTarget, setAltSaveTarget] = useState<{ id: string; alt: string; fileName: string } | null>(null);
+  const [pendingUploadFile, setPendingUploadFile] = useState<File | null>(null);
   const [isPending, startTransition] = useTransition();
 
   const filtered = useMemo(() => {
@@ -67,7 +69,12 @@ export function MediaLibraryClient({
     const file = e.target.files?.[0];
     e.target.value = "";
     if (!file) return;
+    setPendingUploadFile(file);
+  };
 
+  const executeUpload = () => {
+    if (!pendingUploadFile) return;
+    const file = pendingUploadFile;
     startTransition(async () => {
       const res = await uploadMediaFileDirect({
         file,
@@ -79,6 +86,7 @@ export function MediaLibraryClient({
       else {
         toast.success(`Uploaded "${file.name}" to ${uploadBucket}.`);
         setAltInput("");
+        setPendingUploadFile(null);
         router.refresh();
       }
     });
@@ -106,8 +114,8 @@ export function MediaLibraryClient({
           </Link>
         </div>
 
-        <div className="mt-5 grid grid-cols-1 gap-3 rounded-xl border border-[#DDDCD5] bg-[#F8F5EF]/60 p-4 sm:grid-cols-12 sm:items-end">
-          <div className="sm:col-span-4">
+        <div className="mt-4 grid grid-cols-1 gap-3 rounded-xl border border-[#DDDCD5] bg-[#F8F5EF]/60 p-3.5 sm:mt-5 sm:p-4 md:grid-cols-12 md:items-end">
+          <div className="md:col-span-4">
             <label className="mb-1 block text-[11px] font-semibold uppercase text-[#6B7069]">
               Destination Bucket
             </label>
@@ -123,7 +131,7 @@ export function MediaLibraryClient({
               ))}
             </select>
           </div>
-          <div className="sm:col-span-5">
+          <div className="md:col-span-5">
             <label className="mb-1 block text-[11px] font-semibold uppercase text-[#6B7069]">
               Alt Text / Description
             </label>
@@ -134,7 +142,7 @@ export function MediaLibraryClient({
               className="input-luxury text-[13px]"
             />
           </div>
-          <div className="sm:col-span-3">
+          <div className="md:col-span-3">
             <label className="btn-luxury btn-luxury-primary w-full cursor-pointer px-4 text-[12px]">
               <AppIcon name="Upload" className="h-4 w-4" />
               <span>{isPending ? "Uploading…" : "Upload File"}</span>
@@ -152,14 +160,14 @@ export function MediaLibraryClient({
 
       {/* Filters */}
       <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-        <div className="flex flex-wrap items-center gap-1.5">
+        <div className="no-scrollbar flex touch-pan-x items-center gap-1.5 overflow-x-auto pb-0.5 sm:flex-wrap sm:pb-0">
           {(["all", "mayon", "elara", "academy"] as const).map((bk) => (
             <button
               key={bk}
               type="button"
               onClick={() => setBrandFilter(bk)}
               className={cn(
-                "rounded-full border px-3 py-1.5 font-body text-[11px] font-semibold uppercase tracking-[0.08em] transition-colors",
+                "shrink-0 whitespace-nowrap rounded-full border px-3 py-1.5 font-body text-[10.5px] font-semibold uppercase tracking-[0.07em] transition-colors sm:text-[11px] sm:tracking-[0.08em]",
                 brandFilter === bk
                   ? "border-[#234638] bg-[#234638] text-white"
                   : "border-[#DDDCD5] bg-white text-[#6B7069] hover:text-[#234638]"
@@ -189,7 +197,7 @@ export function MediaLibraryClient({
             value={bucketFilter}
             onChange={(e) => setBucketFilter(e.target.value)}
             aria-label="Filter by storage bucket"
-            className="input-luxury w-auto text-[13px]"
+            className="input-luxury w-full text-[13px] sm:w-auto"
           >
             <option value="all">All Buckets ({assets.length})</option>
             {BUCKETS.map((b) => (
@@ -207,7 +215,7 @@ export function MediaLibraryClient({
           or upload a file above.
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <div className="grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 sm:gap-4 lg:grid-cols-3 xl:grid-cols-4">
           {filtered.map((asset) => (
             <div
               key={asset.id}
@@ -282,14 +290,10 @@ export function MediaLibraryClient({
                       <button
                         type="button"
                         onClick={() =>
-                          startTransition(async () => {
-                            const res = await updateMediaAltAction(asset.id, editingAltValue);
-                            if (res.error) toast.error(res.error);
-                            else {
-                              toast.success("Alt text updated.");
-                              setEditingAltId(null);
-                              router.refresh();
-                            }
+                          setAltSaveTarget({
+                            id: asset.id,
+                            alt: editingAltValue,
+                            fileName: asset.file_name,
                           })
                         }
                         className="rounded-lg bg-[#234638] px-2.5 text-[11px] font-medium text-white"
@@ -360,6 +364,40 @@ export function MediaLibraryClient({
             else {
               toast.success("Media asset deleted.");
               setDeleteTarget(null);
+              router.refresh();
+            }
+          });
+        }}
+      />
+
+      <ConfirmDialog
+        open={Boolean(pendingUploadFile)}
+        onOpenChange={(o) => !o && setPendingUploadFile(null)}
+        title="Upload Media File?"
+        description={`Upload "${pendingUploadFile?.name ?? ""}" to the "${uploadBucket}" bucket?`}
+        confirmLabel="Upload"
+        destructive={false}
+        loading={isPending}
+        onConfirm={executeUpload}
+      />
+
+      <ConfirmDialog
+        open={Boolean(altSaveTarget)}
+        onOpenChange={(o) => !o && setAltSaveTarget(null)}
+        title="Save Alt Text?"
+        description={`Update alt text for "${altSaveTarget?.fileName ?? ""}"?`}
+        confirmLabel="Save Alt Text"
+        destructive={false}
+        loading={isPending}
+        onConfirm={() => {
+          if (!altSaveTarget) return;
+          startTransition(async () => {
+            const res = await updateMediaAltAction(altSaveTarget.id, altSaveTarget.alt);
+            if (res.error) toast.error(res.error);
+            else {
+              toast.success("Alt text updated.");
+              setEditingAltId(null);
+              setAltSaveTarget(null);
               router.refresh();
             }
           });

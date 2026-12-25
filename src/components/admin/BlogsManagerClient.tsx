@@ -8,6 +8,7 @@ import { toast } from "sonner";
 import { deleteBlogPostAction, upsertBlogPostAction } from "@/actions/content";
 import { AppIcon } from "@/components/icons/IconRegistry";
 import { AdminStatusBadge } from "@/components/badges/ClinicBadge";
+import { AdminRowThumb } from "@/components/admin/AdminRowThumb";
 import { ConfirmDialog } from "@/components/admin/ConfirmDialog";
 import { DataTable } from "@/components/admin/DataTable";
 import { MediaPickerField } from "@/components/admin/MediaPickerField";
@@ -18,10 +19,16 @@ export function BlogsManagerClient({ posts }: { posts: BlogPostRow[] }) {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
   const [editing, setEditing] = useState<Partial<BlogPostRow> | null>(null);
+  const [confirmSaveOpen, setConfirmSaveOpen] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState<BlogPostRow | null>(null);
 
   const handleSave = (e: React.FormEvent) => {
     e.preventDefault();
+    if (!editing) return;
+    setConfirmSaveOpen(true);
+  };
+
+  const executeSave = () => {
     if (!editing) return;
     startTransition(async () => {
       const slug =
@@ -35,6 +42,7 @@ export function BlogsManagerClient({ posts }: { posts: BlogPostRow[] }) {
       if (res.error) toast.error(res.error);
       else {
         toast.success("Blog preview saved.");
+        setConfirmSaveOpen(false);
         setEditing(null);
         router.refresh();
       }
@@ -46,9 +54,15 @@ export function BlogsManagerClient({ posts }: { posts: BlogPostRow[] }) {
       accessorKey: "title",
       header: "Article Title",
       cell: ({ row }) => (
-        <div>
-          <p className="font-semibold text-[#262724]">{row.original.title}</p>
-          <p className="text-[12px] text-[#6B7069]">{row.original.category}</p>
+        <div className="flex items-center gap-3">
+          <AdminRowThumb
+            src={row.original.image_url}
+            alt={row.original.image_alt || row.original.title}
+          />
+          <div className="min-w-0">
+            <p className="font-semibold text-[#262724]">{row.original.title}</p>
+            <p className="text-[12px] text-[#6B7069]">{row.original.category}</p>
+          </div>
         </div>
       ),
     },
@@ -136,12 +150,17 @@ export function BlogsManagerClient({ posts }: { posts: BlogPostRow[] }) {
         searchPlaceholder="Search blog entries…"
         renderMobileCard={(post) => (
           <div className="rounded-2xl border border-[#DDDCD5] bg-white p-4 space-y-2">
-            <div className="flex items-start justify-between gap-2">
-              <div>
-                <p className="text-[11px] font-semibold uppercase text-[#4F6358]">
-                  {post.category}
-                </p>
-                <p className="font-heading text-[17px] font-semibold">{post.title}</p>
+            <div className="flex items-start justify-between gap-2.5">
+              <div className="flex min-w-0 items-center gap-3">
+                <AdminRowThumb src={post.image_url} alt={post.image_alt || post.title} />
+                <div className="min-w-0">
+                  <p className="text-[11px] font-semibold uppercase text-[#4F6358]">
+                    {post.category}
+                  </p>
+                  <p className="line-clamp-2 font-heading text-[16px] font-semibold leading-snug">
+                    {post.title}
+                  </p>
+                </div>
               </div>
               <AdminStatusBadge status={post.is_published ? "published" : "draft"} />
             </div>
@@ -168,7 +187,7 @@ export function BlogsManagerClient({ posts }: { posts: BlogPostRow[] }) {
       <Dialog.Root open={Boolean(editing)} onOpenChange={(o) => !o && setEditing(null)}>
         <Dialog.Portal>
           <Dialog.Overlay className="fixed inset-0 z-[70] bg-[#18382D]/45 backdrop-blur-xs" />
-          <Dialog.Content className="fixed left-1/2 top-1/2 z-[71] max-h-[90vh] w-[min(94vw,680px)] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-2xl border border-[#DDDCD5] bg-white p-6 shadow-2xl">
+          <Dialog.Content className="fixed left-1/2 top-1/2 z-[71] max-h-[90dvh] w-[min(94vw,680px)] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-2xl border border-[#DDDCD5] bg-white p-4 shadow-2xl sm:p-6">
             <Dialog.Title className="font-heading text-[20px] font-semibold">
               {editing?.id ? "Edit Blog Content" : "Add Blog Content"}
             </Dialog.Title>
@@ -287,6 +306,21 @@ export function BlogsManagerClient({ posts }: { posts: BlogPostRow[] }) {
           </Dialog.Content>
         </Dialog.Portal>
       </Dialog.Root>
+
+      <ConfirmDialog
+        open={confirmSaveOpen}
+        onOpenChange={setConfirmSaveOpen}
+        title={editing?.id ? "Save Blog Changes?" : "Create Blog Entry?"}
+        description={
+          editing?.id
+            ? `Save updates to "${editing.title ?? "this blog entry"}"?`
+            : `Add "${editing?.title ?? "this blog entry"}" to the homepage blog section?`
+        }
+        confirmLabel={editing?.id ? "Save Changes" : "Create Blog"}
+        destructive={false}
+        loading={isPending}
+        onConfirm={executeSave}
+      />
 
       <ConfirmDialog
         open={Boolean(deleteTarget)}

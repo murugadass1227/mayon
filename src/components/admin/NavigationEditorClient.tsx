@@ -49,6 +49,14 @@ export function NavigationEditorClient({
 
   // Nav item modal
   const [editing, setEditing] = useState<Partial<NavigationItemRow> | null>(null);
+  const [confirmChromeOpen, setConfirmChromeOpen] = useState(false);
+  const [confirmNavSaveOpen, setConfirmNavSaveOpen] = useState(false);
+  const [pendingReorder, setPendingReorder] = useState<{
+    list: NavigationItemRow[];
+    index: number;
+    dir: -1 | 1;
+    label: string;
+  } | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<NavigationItemRow | null>(null);
 
   const placements: NavigationPlacement[] =
@@ -60,6 +68,10 @@ export function NavigationEditorClient({
 
   const handleSaveGlobalChrome = (e: React.FormEvent) => {
     e.preventDefault();
+    setConfirmChromeOpen(true);
+  };
+
+  const executeSaveGlobalChrome = () => {
     startTransition(async () => {
       const payload = {
         ...settings,
@@ -78,12 +90,18 @@ export function NavigationEditorClient({
         return;
       }
       toast.success(`${mode === "header" ? "Header" : "Footer"} branding updated.`);
+      setConfirmChromeOpen(false);
       router.refresh();
     });
   };
 
   const handleSaveNavItem = (e: React.FormEvent) => {
     e.preventDefault();
+    if (!editing) return;
+    setConfirmNavSaveOpen(true);
+  };
+
+  const executeSaveNavItem = () => {
     if (!editing) return;
     startTransition(async () => {
       const res = await upsertNavigationItemAction({
@@ -101,12 +119,15 @@ export function NavigationEditorClient({
         return;
       }
       toast.success("Navigation link saved.");
+      setConfirmNavSaveOpen(false);
       setEditing(null);
       router.refresh();
     });
   };
 
-  const handleMove = (list: NavigationItemRow[], index: number, dir: -1 | 1) => {
+  const executeMove = () => {
+    if (!pendingReorder) return;
+    const { list, index, dir } = pendingReorder;
     const targetIdx = index + dir;
     if (targetIdx < 0 || targetIdx >= list.length) return;
     const reordered = [...list];
@@ -120,6 +141,7 @@ export function NavigationEditorClient({
       if (res.error) toast.error(res.error);
       else {
         toast.success("Order updated.");
+        setPendingReorder(null);
         router.refresh();
       }
     });
@@ -225,7 +247,10 @@ export function NavigationEditorClient({
               </p>
               <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
                 {socialLinks.map((social, idx) => (
-                  <div key={social.platform} className="rounded-xl border border-[#DDDCD5] p-3">
+                  <div
+                    key={`${social.platform}-${social.label}-${idx}`}
+                    className="rounded-xl border border-[#DDDCD5] p-3"
+                  >
                     <label className="mb-1 block font-body text-[11px] font-semibold uppercase text-[#6B7069]">
                       {social.label} ({social.platform})
                     </label>
@@ -326,7 +351,7 @@ export function NavigationEditorClient({
                       <button
                         type="button"
                         disabled={idx === 0 || isPending}
-                        onClick={() => handleMove(list, idx, -1)}
+                        onClick={() => setPendingReorder({ list, index: idx, dir: -1, label: item.label })}
                         className="rounded-lg border border-[#DDDCD5] px-2.5 py-1.5 font-body text-[12px] text-[#262724] disabled:opacity-40"
                       >
                         Up
@@ -334,7 +359,7 @@ export function NavigationEditorClient({
                       <button
                         type="button"
                         disabled={idx === list.length - 1 || isPending}
-                        onClick={() => handleMove(list, idx, 1)}
+                        onClick={() => setPendingReorder({ list, index: idx, dir: 1, label: item.label })}
                         className="rounded-lg border border-[#DDDCD5] px-2.5 py-1.5 font-body text-[12px] text-[#262724] disabled:opacity-40"
                       >
                         Down
@@ -368,7 +393,7 @@ export function NavigationEditorClient({
       <Dialog.Root open={Boolean(editing)} onOpenChange={(o) => !o && setEditing(null)}>
         <Dialog.Portal>
           <Dialog.Overlay className="fixed inset-0 z-[70] bg-[#18382D]/45 backdrop-blur-xs" />
-          <Dialog.Content className="fixed left-1/2 top-1/2 z-[71] w-[min(92vw,460px)] -translate-x-1/2 -translate-y-1/2 rounded-2xl border border-[#DDDCD5] bg-white p-6 shadow-2xl">
+          <Dialog.Content className="fixed left-1/2 top-1/2 z-[71] max-h-[90dvh] w-[min(92vw,460px)] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-2xl border border-[#DDDCD5] bg-white p-4 shadow-2xl sm:p-6">
             <Dialog.Title className="font-heading text-[20px] font-semibold text-[#262724]">
               {editing?.id ? "Edit Navigation Link" : "Add Navigation Link"}
             </Dialog.Title>
@@ -425,6 +450,43 @@ export function NavigationEditorClient({
           </Dialog.Content>
         </Dialog.Portal>
       </Dialog.Root>
+
+      <ConfirmDialog
+        open={confirmChromeOpen}
+        onOpenChange={setConfirmChromeOpen}
+        title={mode === "header" ? "Save Header Branding?" : "Save Footer Content?"}
+        description={`Publish updated ${mode === "header" ? "header logo and CTA" : "footer text and social links"} live on the website?`}
+        confirmLabel="Save & Publish"
+        destructive={false}
+        loading={isPending}
+        onConfirm={executeSaveGlobalChrome}
+      />
+
+      <ConfirmDialog
+        open={confirmNavSaveOpen}
+        onOpenChange={setConfirmNavSaveOpen}
+        title={editing?.id ? "Save Navigation Link?" : "Add Navigation Link?"}
+        description={
+          editing?.id
+            ? `Save changes to navigation link "${editing.label ?? ""}"?`
+            : `Add "${editing?.label ?? ""}" to site navigation?`
+        }
+        confirmLabel={editing?.id ? "Save Link" : "Add Link"}
+        destructive={false}
+        loading={isPending}
+        onConfirm={executeSaveNavItem}
+      />
+
+      <ConfirmDialog
+        open={Boolean(pendingReorder)}
+        onOpenChange={(o) => !o && setPendingReorder(null)}
+        title="Reorder Navigation Link?"
+        description={`Move "${pendingReorder?.label ?? ""}" ${pendingReorder?.dir === -1 ? "up" : "down"} in the menu order?`}
+        confirmLabel="Confirm Order"
+        destructive={false}
+        loading={isPending}
+        onConfirm={executeMove}
+      />
 
       <ConfirmDialog
         open={Boolean(deleteTarget)}

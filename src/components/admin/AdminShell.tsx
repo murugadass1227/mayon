@@ -8,6 +8,7 @@ import { logoutAdminAction, switchAdminBrandAction } from "@/actions/auth";
 import { AppIcon } from "@/components/icons/IconRegistry";
 import { BrandSquareCrest, MayonLogo } from "@/components/website/MayonLogo";
 import { AdminStatusBadge } from "@/components/badges/ClinicBadge";
+import { ConfirmDialog } from "@/components/admin/ConfirmDialog";
 import { BRAND_WORKSPACES } from "@/config/brands";
 import type { BrandKey, ProfileRow } from "@/types/database";
 import { cn } from "@/lib/utils/cn";
@@ -192,6 +193,8 @@ export function AdminShell({
   const router = useRouter();
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [logoutConfirmOpen, setLogoutConfirmOpen] = useState(false);
+  const [isLoggingOut, startLogout] = useTransition();
   const [isSwitchingBrand, startBrandSwitch] = useTransition();
   const [expandedGroups, setExpandedGroups] = useState<Record<string, boolean>>({
     "Website Management": true,
@@ -497,15 +500,17 @@ export function AdminShell({
       </nav>
 
       <div className="border-t border-white/10 p-3">
-        <form action={logoutAdminAction}>
-          <button
-            type="submit"
-            className="focus-luxury flex min-h-[42px] w-full items-center gap-2.5 rounded-xl px-3 py-2 font-body text-[13px] font-medium text-[#E1E8DF] transition-colors hover:bg-rose-500/20 hover:text-white"
-          >
-            <AppIcon name="LogOut" className="h-4 w-4 text-[#C2A36B]" />
-            {!sidebarCollapsed || isMobile ? <span>Logout</span> : null}
-          </button>
-        </form>
+        <button
+          type="button"
+          onClick={() => {
+            if (isMobile) setMobileOpen(false);
+            setLogoutConfirmOpen(true);
+          }}
+          className="focus-luxury flex min-h-[42px] w-full items-center gap-2.5 rounded-xl px-3 py-2 font-body text-[13px] font-medium text-[#E1E8DF] transition-colors hover:bg-rose-500/20 hover:text-white"
+        >
+          <AppIcon name="LogOut" className="h-4 w-4 text-[#C2A36B]" />
+          {!sidebarCollapsed || isMobile ? <span>Logout</span> : null}
+        </button>
       </div>
     </div>
   );
@@ -531,7 +536,7 @@ export function AdminShell({
             onClick={() => setMobileOpen(false)}
             className="fixed inset-0 bg-[#18382D]/50 backdrop-blur-xs"
           />
-          <aside className="relative z-[76] h-full w-[280px] shadow-2xl">
+          <aside className="relative z-[76] h-full w-[min(86vw,284px)] shadow-2xl">
             {renderSidebarContent(true)}
           </aside>
         </div>
@@ -539,13 +544,13 @@ export function AdminShell({
 
       {/* Main Content Area */}
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-40 flex h-[68px] items-center justify-between gap-4 border-b border-[#DDDCD5] bg-white/95 px-4 backdrop-blur-md sm:px-6">
-          <div className="flex min-w-0 items-center gap-3">
+        <header className="sticky top-0 z-40 flex h-[60px] items-center justify-between gap-2.5 border-b border-[#DDDCD5] bg-white/95 px-3 backdrop-blur-md sm:h-[68px] sm:gap-4 sm:px-6">
+          <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
               aria-label="Open admin navigation"
-              className="focus-luxury inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#DDDCD5] text-[#234638] lg:hidden"
+              className="focus-luxury inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#DDDCD5] text-[#234638] sm:h-11 sm:w-11 lg:hidden"
             >
               <AppIcon name="Menu" className="h-5 w-5" />
             </button>
@@ -573,7 +578,7 @@ export function AdminShell({
                   ))}
                 </nav>
               </div>
-              <h1 className="truncate font-heading text-[20px] font-semibold text-[#262724] sm:text-[22px]">
+              <h1 className="truncate font-heading text-[16px] font-semibold text-[#262724] sm:text-[22px]">
                 {currentTitle}
               </h1>
             </div>
@@ -640,23 +645,36 @@ export function AdminShell({
 
                   <DropdownMenu.Separator className="my-1 h-px bg-[#DDDCD5]" />
 
-                  <form action={logoutAdminAction}>
-                    <button
-                      type="submit"
-                      className="flex w-full items-center gap-2 rounded-xl px-3 py-2 font-body text-[13px] font-medium text-rose-700 outline-none hover:bg-rose-50"
-                    >
-                      <AppIcon name="LogOut" className="h-4 w-4" />
-                      <span>Sign Out</span>
-                    </button>
-                  </form>
+                  <DropdownMenu.Item
+                    onSelect={() => setLogoutConfirmOpen(true)}
+                    className="flex w-full cursor-pointer items-center gap-2 rounded-xl px-3 py-2 font-body text-[13px] font-medium text-rose-700 outline-none hover:bg-rose-50"
+                  >
+                    <AppIcon name="LogOut" className="h-4 w-4" />
+                    <span>Sign Out</span>
+                  </DropdownMenu.Item>
                 </DropdownMenu.Content>
               </DropdownMenu.Portal>
             </DropdownMenu.Root>
           </div>
         </header>
 
-        <main className="min-w-0 flex-1 overflow-x-clip p-4 sm:p-6 lg:p-8">{children}</main>
+        <main className="min-w-0 flex-1 overflow-x-clip p-3 sm:p-6 lg:p-8">{children}</main>
       </div>
+
+      <ConfirmDialog
+        open={logoutConfirmOpen}
+        onOpenChange={setLogoutConfirmOpen}
+        title="Confirm Sign Out"
+        description="Are you sure you want to log out of the admin portal? Any unsaved changes will be lost."
+        confirmLabel="Log Out"
+        destructive
+        loading={isLoggingOut}
+        onConfirm={() => {
+          startLogout(async () => {
+            await logoutAdminAction();
+          });
+        }}
+      />
     </div>
   );
 }

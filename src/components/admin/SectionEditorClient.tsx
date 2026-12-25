@@ -12,6 +12,7 @@ import {
 import { reorderRecordsAction } from "@/actions/content";
 import { AppIcon, CMS_CLINIC_ICON_OPTIONS } from "@/components/icons/IconRegistry";
 import { AdminStatusBadge } from "@/components/badges/ClinicBadge";
+import { AdminRowThumb } from "@/components/admin/AdminRowThumb";
 import { ConfirmDialog } from "@/components/admin/ConfirmDialog";
 import { MediaPickerField } from "@/components/admin/MediaPickerField";
 import type { ApprovedPageSlug, PageSectionItemRow, PageSectionRow } from "@/types/database";
@@ -61,9 +62,18 @@ function SectionCard({
   // Child item modal
   const [editingItem, setEditingItem] = useState<Partial<PageSectionItemRow> | null>(null);
   const [itemBulletsText, setItemBulletsText] = useState("");
+  const [pendingSectionSave, setPendingSectionSave] = useState<null | boolean>(null);
+  const [confirmItemSaveOpen, setConfirmItemSaveOpen] = useState(false);
+  const [pendingReorder, setPendingReorder] = useState<{ index: number; dir: -1 | 1; title: string } | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<PageSectionItemRow | null>(null);
 
   const saveSection = (asDraft: boolean) => {
+    setPendingSectionSave(asDraft);
+  };
+
+  const executeSaveSection = () => {
+    if (pendingSectionSave === null) return;
+    const asDraft = pendingSectionSave;
     startTransition(async () => {
       const body_paragraphs = paragraphsText
         .split(/\n{2,}/)
@@ -103,6 +113,7 @@ function SectionCard({
       }
 
       toast.success(asDraft ? "Draft saved." : "Section published live.");
+      setPendingSectionSave(null);
       router.refresh();
     });
   };
@@ -133,6 +144,11 @@ function SectionCard({
   const saveItem = (e: React.FormEvent) => {
     e.preventDefault();
     if (!editingItem) return;
+    setConfirmItemSaveOpen(true);
+  };
+
+  const executeSaveItem = () => {
+    if (!editingItem) return;
     startTransition(async () => {
       const bullets = itemBulletsText
         .split("\n")
@@ -149,12 +165,15 @@ function SectionCard({
         return;
       }
       toast.success("Section item saved.");
+      setConfirmItemSaveOpen(false);
       setEditingItem(null);
       router.refresh();
     });
   };
 
-  const moveItem = (index: number, dir: -1 | 1) => {
+  const executeMoveItem = () => {
+    if (!pendingReorder) return;
+    const { index, dir } = pendingReorder;
     const list = [...(section.items ?? [])];
     const target = index + dir;
     if (target < 0 || target >= list.length) return;
@@ -168,6 +187,7 @@ function SectionCard({
       if (res.error) toast.error(res.error);
       else {
         toast.success("Item order updated.");
+        setPendingReorder(null);
         router.refresh();
       }
     });
@@ -380,9 +400,17 @@ function SectionCard({
                 className="flex flex-col gap-2.5 py-3 sm:flex-row sm:items-center sm:justify-between"
               >
                 <div className="flex items-start gap-3">
-                  <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#E1E8DF] text-[#234638]">
-                    <AppIcon name={item.icon_name || "Sparkles"} className="h-4 w-4" />
-                  </div>
+                  {item.image_url ? (
+                    <AdminRowThumb
+                      src={item.image_url}
+                      alt={item.image_alt || item.title}
+                      className="mt-0.5"
+                    />
+                  ) : (
+                    <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#E1E8DF] text-[#234638]">
+                      <AppIcon name={item.icon_name || "Sparkles"} className="h-4 w-4" />
+                    </div>
+                  )}
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
                       <span className="font-body text-[13.5px] font-semibold text-[#262724]">
@@ -407,7 +435,7 @@ function SectionCard({
                   <button
                     type="button"
                     disabled={idx === 0 || isPending}
-                    onClick={() => moveItem(idx, -1)}
+                    onClick={() => setPendingReorder({ index: idx, dir: -1, title: item.title })}
                     className="rounded-lg border border-[#DDDCD5] px-2.5 py-1 font-body text-[11.5px] disabled:opacity-40"
                   >
                     Up
@@ -415,7 +443,7 @@ function SectionCard({
                   <button
                     type="button"
                     disabled={idx === section.items.length - 1 || isPending}
-                    onClick={() => moveItem(idx, 1)}
+                    onClick={() => setPendingReorder({ index: idx, dir: 1, title: item.title })}
                     className="rounded-lg border border-[#DDDCD5] px-2.5 py-1 font-body text-[11.5px] disabled:opacity-40"
                   >
                     Down
@@ -451,7 +479,7 @@ function SectionCard({
       <Dialog.Root open={Boolean(editingItem)} onOpenChange={(o) => !o && setEditingItem(null)}>
         <Dialog.Portal>
           <Dialog.Overlay className="fixed inset-0 z-[70] bg-[#18382D]/45 backdrop-blur-xs" />
-          <Dialog.Content className="fixed left-1/2 top-1/2 z-[71] max-h-[88vh] w-[min(94vw,580px)] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-2xl border border-[#DDDCD5] bg-white p-6 shadow-2xl">
+          <Dialog.Content className="fixed left-1/2 top-1/2 z-[71] max-h-[90dvh] w-[min(94vw,580px)] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-2xl border border-[#DDDCD5] bg-white p-4 shadow-2xl sm:p-6">
             <Dialog.Title className="font-heading text-[20px] font-semibold text-[#262724]">
               {editingItem?.id ? "Edit Section Item" : "Add Section Item"}
             </Dialog.Title>
@@ -593,6 +621,47 @@ function SectionCard({
           </Dialog.Content>
         </Dialog.Portal>
       </Dialog.Root>
+
+      <ConfirmDialog
+        open={pendingSectionSave !== null}
+        onOpenChange={(o) => !o && setPendingSectionSave(null)}
+        title={pendingSectionSave ? "Save Section Draft?" : "Publish Section Live?"}
+        description={
+          pendingSectionSave
+            ? `Save draft changes for "${section.section_key.replace(/_/g, " ")}" without publishing live yet?`
+            : `Publish updated "${section.section_key.replace(/_/g, " ")}" directly to the live website?`
+        }
+        confirmLabel={pendingSectionSave ? "Save Draft" : "Publish Section"}
+        destructive={false}
+        loading={isPending}
+        onConfirm={executeSaveSection}
+      />
+
+      <ConfirmDialog
+        open={confirmItemSaveOpen}
+        onOpenChange={setConfirmItemSaveOpen}
+        title={editingItem?.id ? "Save Item Changes?" : "Add Section Item?"}
+        description={
+          editingItem?.id
+            ? `Save updates to "${editingItem.title ?? "this item"}"?`
+            : `Add "${editingItem?.title ?? "this item"}" to this section?`
+        }
+        confirmLabel={editingItem?.id ? "Save Item" : "Add Item"}
+        destructive={false}
+        loading={isPending}
+        onConfirm={executeSaveItem}
+      />
+
+      <ConfirmDialog
+        open={Boolean(pendingReorder)}
+        onOpenChange={(o) => !o && setPendingReorder(null)}
+        title="Reorder Section Item?"
+        description={`Move "${pendingReorder?.title ?? ""}" ${pendingReorder?.dir === -1 ? "up" : "down"}?`}
+        confirmLabel="Confirm Order"
+        destructive={false}
+        loading={isPending}
+        onConfirm={executeMoveItem}
+      />
 
       <ConfirmDialog
         open={Boolean(deleteTarget)}

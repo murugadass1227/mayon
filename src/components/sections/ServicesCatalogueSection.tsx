@@ -11,6 +11,7 @@ import {
   SectionEyebrow,
   SectionHeader,
 } from "@/components/website/SectionPrimitives";
+import { TreatmentDetailModal } from "@/components/website/TreatmentDetailModal";
 import type { SectionWithItems } from "@/config/defaults";
 import type {
   SiteSettingsRow,
@@ -33,15 +34,28 @@ const SAFE_IMAGE_ALIASES: Record<string, string> = {
 function TreatmentCard({
   treatment,
   settings,
+  onSelect,
 }: {
   treatment: TreatmentRow;
   settings: SiteSettingsRow;
+  onSelect: (t: TreatmentRow) => void;
 }) {
   const mediaSrc = SAFE_IMAGE_ALIASES[treatment.image_url] ?? treatment.image_url;
   const mediaAlt = treatment.image_alt || `${treatment.name} at ${settings.clinic_name}`;
 
   return (
-    <article className="card-luxury card-luxury-hover group flex h-full flex-row overflow-hidden">
+    <article
+      role="button"
+      tabIndex={0}
+      onClick={() => onSelect(treatment)}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          onSelect(treatment);
+        }
+      }}
+      className="card-luxury card-luxury-hover focus-luxury group flex h-full cursor-pointer flex-row overflow-hidden text-left"
+    >
       {mediaSrc ? (
         <div className="relative min-h-[112px] w-[98px] shrink-0 overflow-hidden bg-[#E1E8DF] sm:w-[40%] sm:min-h-[230px]">
           {isVideoAsset(mediaSrc) ? (
@@ -107,13 +121,25 @@ function TreatmentCard({
           ) : null}
         </div>
 
-        <BookTreatmentButton
-          treatment={treatment.name}
-          whatsappUrl={settings.whatsapp_url}
-          clinicName={settings.clinic_name}
-          customMessage={treatment.whatsapp_message}
-          className="mt-2.5 self-start sm:mt-5"
-        />
+        <div
+          className="mt-2.5 flex flex-wrap items-center gap-3 sm:mt-5"
+          onClick={(e) => e.stopPropagation()}
+        >
+          <BookTreatmentButton
+            treatment={treatment.name}
+            whatsappUrl={settings.whatsapp_url}
+            clinicName={settings.clinic_name}
+            customMessage={treatment.whatsapp_message}
+          />
+          <button
+            type="button"
+            onClick={() => onSelect(treatment)}
+            className="focus-luxury inline-flex min-h-[30px] items-center gap-1 font-body text-[10px] font-semibold uppercase tracking-[0.1em] text-[#4F6358] hover:text-[#234638] sm:text-[11px]"
+          >
+            <span>View Details</span>
+            <AppIcon name="ArrowRight" className="h-3 w-3" />
+          </button>
+        </div>
       </div>
     </article>
   );
@@ -133,6 +159,7 @@ export function ServicesCatalogueSection({
   settings: SiteSettingsRow;
 }) {
   const [activeAnchor, setActiveAnchor] = useState(categories[0]?.anchor_id ?? "skin");
+  const [selected, setSelected] = useState<{ treatment: TreatmentRow; category: string } | null>(null);
 
   useEffect(() => {
     const syncHash = () => {
@@ -273,7 +300,13 @@ export function ServicesCatalogueSection({
                             <StaggerContainer className="mt-3 grid grid-cols-1 gap-2.5 sm:mt-5 sm:gap-5 lg:grid-cols-2 lg:gap-6">
                               {subTreatments.map((treatment) => (
                                 <StaggerItem key={treatment.id}>
-                                  <TreatmentCard treatment={treatment} settings={settings} />
+                                  <TreatmentCard
+                                    treatment={treatment}
+                                    settings={settings}
+                                    onSelect={(t) =>
+                                      setSelected({ treatment: t, category: `${cat.name} · ${sub.name}` })
+                                    }
+                                  />
                                 </StaggerItem>
                               ))}
                             </StaggerContainer>
@@ -284,7 +317,11 @@ export function ServicesCatalogueSection({
                       <StaggerContainer className="grid grid-cols-1 gap-2.5 sm:gap-5 lg:grid-cols-2 lg:gap-6">
                         {catTreatments.map((treatment) => (
                           <StaggerItem key={treatment.id}>
-                            <TreatmentCard treatment={treatment} settings={settings} />
+                            <TreatmentCard
+                              treatment={treatment}
+                              settings={settings}
+                              onSelect={(t) => setSelected({ treatment: t, category: cat.name })}
+                            />
                           </StaggerItem>
                         ))}
                       </StaggerContainer>
@@ -296,6 +333,18 @@ export function ServicesCatalogueSection({
           </div>
         </div>
       </div>
+
+      <TreatmentDetailModal
+        treatment={selected?.treatment ?? null}
+        open={Boolean(selected)}
+        onOpenChange={(open) => {
+          if (!open) setSelected(null);
+        }}
+        brandKey="mayon"
+        settings={settings}
+        categoryLabel={selected?.category}
+        imageAliasMap={SAFE_IMAGE_ALIASES}
+      />
     </>
   );
 }

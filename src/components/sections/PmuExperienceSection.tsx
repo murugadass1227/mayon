@@ -11,6 +11,7 @@ import {
   SectionDivider,
   SectionHeader,
 } from "@/components/website/SectionPrimitives";
+import { TreatmentDetailModal } from "@/components/website/TreatmentDetailModal";
 import type { SectionWithItems } from "@/config/defaults";
 import type { SiteSettingsRow, TreatmentRow } from "@/types/database";
 import { cn } from "@/lib/utils/cn";
@@ -75,6 +76,7 @@ export function PmuExperienceSection({
   settings: SiteSettingsRow;
 }) {
   const [activeTab, setActiveTab] = useState("pmu-treatments");
+  const [selected, setSelected] = useState<{ treatment: TreatmentRow; category: string } | null>(null);
 
   const hero = sections.pmu_hero;
   const cosmeticIntro = sections.pmu_cosmetic_intro;
@@ -223,7 +225,18 @@ export function PmuExperienceSection({
             ) : null}
 
             {featuredCosmetic ? (
-              <article className="card-luxury card-luxury-hover group mt-4 overflow-hidden border-[#C2A36B]/45 sm:mt-8">
+              <article
+                role="button"
+                tabIndex={0}
+                onClick={() => setSelected({ treatment: featuredCosmetic, category: "Cosmetic PMU" })}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    setSelected({ treatment: featuredCosmetic, category: "Cosmetic PMU" });
+                  }
+                }}
+                className="card-luxury card-luxury-hover focus-luxury group mt-4 cursor-pointer overflow-hidden border-[#C2A36B]/45 text-left sm:mt-8"
+              >
                 <div className="grid grid-cols-1 lg:grid-cols-12">
                   <div className="relative min-h-[170px] overflow-hidden bg-[#E1E8DF] sm:min-h-[280px] lg:col-span-5 lg:min-h-[400px]">
                     <Image
@@ -255,13 +268,14 @@ export function PmuExperienceSection({
                     <p className="mt-2 font-body text-[12px] leading-[1.6] text-[#262724]/82 sm:mt-5 sm:text-[15px] sm:leading-[1.84]">
                       {featuredCosmetic.full_description}
                     </p>
-                    <BookTreatmentButton
-                      treatment={featuredCosmetic.name}
-                      whatsappUrl={settings.whatsapp_url}
-                      clinicName={settings.clinic_name}
-                      customMessage={featuredCosmetic.whatsapp_message}
-                      className="mt-3.5 self-start sm:mt-7"
-                    />
+                    <div className="mt-3.5 self-start sm:mt-7" onClick={(e) => e.stopPropagation()}>
+                      <BookTreatmentButton
+                        treatment={featuredCosmetic.name}
+                        whatsappUrl={settings.whatsapp_url}
+                        clinicName={settings.clinic_name}
+                        customMessage={featuredCosmetic.whatsapp_message}
+                      />
+                    </div>
                   </div>
                 </div>
               </article>
@@ -270,7 +284,18 @@ export function PmuExperienceSection({
             <StaggerContainer className="mt-3 grid grid-cols-1 gap-2.5 sm:mt-8 sm:gap-5 lg:grid-cols-2 lg:gap-6">
               {otherCosmetic.map((t) => (
                 <StaggerItem key={t.id}>
-                  <article className="card-luxury card-luxury-hover group flex h-full flex-row overflow-hidden">
+                  <article
+                    role="button"
+                    tabIndex={0}
+                    onClick={() => setSelected({ treatment: t, category: "Cosmetic PMU" })}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        setSelected({ treatment: t, category: "Cosmetic PMU" });
+                      }
+                    }}
+                    className="card-luxury card-luxury-hover focus-luxury group flex h-full cursor-pointer flex-row overflow-hidden text-left"
+                  >
                     {t.image_url ? (
                       <div className="relative min-h-[108px] w-[98px] shrink-0 overflow-hidden bg-[#E1E8DF] sm:w-[40%] sm:min-h-[220px]">
                         <Image
@@ -293,13 +318,25 @@ export function PmuExperienceSection({
                           {t.full_description}
                         </p>
                       </div>
-                      <BookTreatmentButton
-                        treatment={t.name}
-                        whatsappUrl={settings.whatsapp_url}
-                        clinicName={settings.clinic_name}
-                        customMessage={t.whatsapp_message}
-                        className="mt-2.5 self-start sm:mt-5"
-                      />
+                      <div
+                        className="mt-2.5 flex flex-wrap items-center gap-2.5 sm:mt-5"
+                        onClick={(e) => e.stopPropagation()}
+                      >
+                        <BookTreatmentButton
+                          treatment={t.name}
+                          whatsappUrl={settings.whatsapp_url}
+                          clinicName={settings.clinic_name}
+                          customMessage={t.whatsapp_message}
+                        />
+                        <button
+                          type="button"
+                          onClick={() => setSelected({ treatment: t, category: "Cosmetic PMU" })}
+                          className="focus-luxury inline-flex min-h-[28px] items-center gap-1 font-body text-[10px] font-semibold uppercase tracking-[0.1em] text-[#4F6358] hover:text-[#234638]"
+                        >
+                          <span>Details</span>
+                          <AppIcon name="ArrowRight" className="h-3 w-3" />
+                        </button>
+                      </div>
                     </div>
                   </article>
                 </StaggerItem>
@@ -361,7 +398,20 @@ export function PmuExperienceSection({
             ) : null}
 
             {featuredParamedical ? (
-              <article className="card-luxury card-luxury-hover group mt-4 overflow-hidden sm:mt-8">
+              <article
+                role="button"
+                tabIndex={0}
+                onClick={() =>
+                  setSelected({ treatment: featuredParamedical, category: "Paramedical PMU" })
+                }
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    setSelected({ treatment: featuredParamedical, category: "Paramedical PMU" });
+                  }
+                }}
+                className="card-luxury card-luxury-hover focus-luxury group mt-4 cursor-pointer overflow-hidden text-left sm:mt-8"
+              >
                 <div className="grid grid-cols-1 lg:grid-cols-12">
                   <div className="relative lg:col-span-5">
                     <RotatingGalleryMedia
@@ -401,13 +451,14 @@ export function PmuExperienceSection({
                         ))}
                       </ul>
                     ) : null}
-                    <BookTreatmentButton
-                      treatment={featuredParamedical.name}
-                      whatsappUrl={settings.whatsapp_url}
-                      clinicName={settings.clinic_name}
-                      customMessage={featuredParamedical.whatsapp_message}
-                      className="mt-4 self-start sm:mt-6"
-                    />
+                    <div className="mt-4 self-start sm:mt-6" onClick={(e) => e.stopPropagation()}>
+                      <BookTreatmentButton
+                        treatment={featuredParamedical.name}
+                        whatsappUrl={settings.whatsapp_url}
+                        clinicName={settings.clinic_name}
+                        customMessage={featuredParamedical.whatsapp_message}
+                      />
+                    </div>
                   </div>
                 </div>
               </article>
@@ -417,7 +468,16 @@ export function PmuExperienceSection({
               {otherParamedical.map((t) => (
                 <article
                   key={t.id}
-                  className="card-luxury card-luxury-hover group flex flex-row overflow-hidden"
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => setSelected({ treatment: t, category: "Paramedical PMU" })}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      setSelected({ treatment: t, category: "Paramedical PMU" });
+                    }
+                  }}
+                  className="card-luxury card-luxury-hover focus-luxury group flex cursor-pointer flex-row overflow-hidden text-left"
                 >
                   <div className="relative min-h-[112px] w-[98px] shrink-0 sm:w-[36%] sm:min-h-[220px]">
                     <RotatingGalleryMedia
@@ -454,13 +514,14 @@ export function PmuExperienceSection({
                         </ul>
                       ) : null}
                     </div>
-                    <BookTreatmentButton
-                      treatment={t.name}
-                      whatsappUrl={settings.whatsapp_url}
-                      clinicName={settings.clinic_name}
-                      customMessage={t.whatsapp_message}
-                      className="mt-2.5 self-start sm:mt-5"
-                    />
+                    <div className="mt-2.5 self-start sm:mt-5" onClick={(e) => e.stopPropagation()}>
+                      <BookTreatmentButton
+                        treatment={t.name}
+                        whatsappUrl={settings.whatsapp_url}
+                        clinicName={settings.clinic_name}
+                        customMessage={t.whatsapp_message}
+                      />
+                    </div>
                   </div>
                 </article>
               ))}
@@ -519,6 +580,17 @@ export function PmuExperienceSection({
           ) : null}
         </div>
       </div>
+
+      <TreatmentDetailModal
+        treatment={selected?.treatment ?? null}
+        open={Boolean(selected)}
+        onOpenChange={(open) => {
+          if (!open) setSelected(null);
+        }}
+        brandKey="mayon"
+        settings={settings}
+        categoryLabel={selected?.category}
+      />
     </>
   );
 }

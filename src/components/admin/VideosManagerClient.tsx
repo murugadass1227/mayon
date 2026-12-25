@@ -19,23 +19,33 @@ export function VideosManagerClient({ videos }: { videos: ClinicVideoRow[] }) {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
   const [editing, setEditing] = useState<Partial<ClinicVideoRow> | null>(null);
+  const [confirmSaveOpen, setConfirmSaveOpen] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState<ClinicVideoRow | null>(null);
+  const [pendingReorder, setPendingReorder] = useState<{ idx: number; dir: -1 | 1; title: string } | null>(null);
 
   const handleSave = (e: React.FormEvent) => {
     e.preventDefault();
+    if (!editing) return;
+    setConfirmSaveOpen(true);
+  };
+
+  const executeSave = () => {
     if (!editing) return;
     startTransition(async () => {
       const res = await upsertClinicVideoAction(editing);
       if (res.error) toast.error(res.error);
       else {
         toast.success("Clinic video saved.");
+        setConfirmSaveOpen(false);
         setEditing(null);
         router.refresh();
       }
     });
   };
 
-  const handleMove = (idx: number, dir: -1 | 1) => {
+  const executeMove = () => {
+    if (!pendingReorder) return;
+    const { idx, dir } = pendingReorder;
     const list = [...videos];
     const target = idx + dir;
     if (target < 0 || target >= list.length) return;
@@ -49,6 +59,7 @@ export function VideosManagerClient({ videos }: { videos: ClinicVideoRow[] }) {
       if (res.error) toast.error(res.error);
       else {
         toast.success("Video order updated.");
+        setPendingReorder(null);
         router.refresh();
       }
     });
@@ -123,7 +134,7 @@ export function VideosManagerClient({ videos }: { videos: ClinicVideoRow[] }) {
                     <button
                       type="button"
                       disabled={idx === 0 || isPending}
-                      onClick={() => handleMove(idx, -1)}
+                      onClick={() => setPendingReorder({ idx, dir: -1, title: video.title })}
                       className="rounded-lg border border-[#DDDCD5] px-2.5 py-1 text-[11.5px] disabled:opacity-40"
                     >
                       Up
@@ -131,7 +142,7 @@ export function VideosManagerClient({ videos }: { videos: ClinicVideoRow[] }) {
                     <button
                       type="button"
                       disabled={idx === videos.length - 1 || isPending}
-                      onClick={() => handleMove(idx, 1)}
+                      onClick={() => setPendingReorder({ idx, dir: 1, title: video.title })}
                       className="rounded-lg border border-[#DDDCD5] px-2.5 py-1 text-[11.5px] disabled:opacity-40"
                     >
                       Down
@@ -165,7 +176,7 @@ export function VideosManagerClient({ videos }: { videos: ClinicVideoRow[] }) {
       <Dialog.Root open={Boolean(editing)} onOpenChange={(o) => !o && setEditing(null)}>
         <Dialog.Portal>
           <Dialog.Overlay className="fixed inset-0 z-[70] bg-[#18382D]/45 backdrop-blur-xs" />
-          <Dialog.Content className="fixed left-1/2 top-1/2 z-[71] max-h-[90vh] w-[min(94vw,560px)] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-2xl border border-[#DDDCD5] bg-white p-6 shadow-2xl">
+          <Dialog.Content className="fixed left-1/2 top-1/2 z-[71] max-h-[90dvh] w-[min(94vw,560px)] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-2xl border border-[#DDDCD5] bg-white p-4 shadow-2xl sm:p-6">
             <Dialog.Title className="font-heading text-[20px] font-semibold">
               {editing?.id ? "Edit Clinic Video" : "Add Clinic Video"}
             </Dialog.Title>
@@ -234,6 +245,32 @@ export function VideosManagerClient({ videos }: { videos: ClinicVideoRow[] }) {
           </Dialog.Content>
         </Dialog.Portal>
       </Dialog.Root>
+
+      <ConfirmDialog
+        open={confirmSaveOpen}
+        onOpenChange={setConfirmSaveOpen}
+        title={editing?.id ? "Save Video Changes?" : "Add Clinic Video?"}
+        description={
+          editing?.id
+            ? `Save updates to "${editing.title ?? "this video"}"?`
+            : `Add "${editing?.title ?? "this video"}" to Inside Mayon?`
+        }
+        confirmLabel={editing?.id ? "Save Changes" : "Add Video"}
+        destructive={false}
+        loading={isPending}
+        onConfirm={executeSave}
+      />
+
+      <ConfirmDialog
+        open={Boolean(pendingReorder)}
+        onOpenChange={(o) => !o && setPendingReorder(null)}
+        title="Reorder Video?"
+        description={`Move "${pendingReorder?.title ?? ""}" ${pendingReorder?.dir === -1 ? "up" : "down"} in the Inside Mayon carousel?`}
+        confirmLabel="Confirm Order"
+        destructive={false}
+        loading={isPending}
+        onConfirm={executeMove}
+      />
 
       <ConfirmDialog
         open={Boolean(deleteTarget)}

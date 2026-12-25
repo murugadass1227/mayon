@@ -7,7 +7,7 @@ import { createAdminSupabaseClient } from "@/lib/supabase/server";
 import { CACHE_TAGS } from "@/lib/queries/public";
 import { recordAuditLog } from "@/lib/security/audit";
 import { sanitizeUrl } from "@/lib/security/sanitize";
-import type { ApprovedPageSlug, BrandKey, Json, MediaAssetRow, MediaBucket } from "@/types/database";
+import type { ApprovedPageSlug, Json } from "@/types/database";
 
 const safeOptionalUrl = z
   .string()
@@ -40,50 +40,6 @@ const updateImageSlotSchema = z.object({
 });
 
 export type UpdateImageSlotInput = z.infer<typeof updateImageSlotSchema>;
-
-export async function listMediaAssetsForPickerAction(params?: {
-  brandFilter?: BrandKey | "all";
-  bucket?: MediaBucket | "all";
-  mediaType?: "image" | "video" | "document" | "all";
-  search?: string;
-}): Promise<{ assets: MediaAssetRow[]; error?: string }> {
-  await requireAdminAction();
-  const admin = createAdminSupabaseClient();
-  if (!admin) return { assets: [], error: "Database service unavailable." };
-
-  let query = admin
-    .from("media_assets")
-    .select("*")
-    .eq("is_public", true)
-    .order("created_at", { ascending: false })
-    .limit(200);
-
-  if (params?.brandFilter && params.brandFilter !== "all") {
-    query = query.eq("brand_key", params.brandFilter);
-  }
-  if (params?.bucket && params.bucket !== "all") {
-    query = query.eq("bucket", params.bucket);
-  }
-  if (params?.mediaType && params.mediaType !== "all") {
-    query = query.eq("media_type", params.mediaType);
-  }
-
-  const { data, error } = await query;
-  if (error) return { assets: [], error: error.message };
-
-  const term = params?.search?.trim().toLowerCase() ?? "";
-  const assets = (data ?? []).filter((a) => {
-    if (!a.public_url) return false;
-    if (!term) return true;
-    return (
-      a.file_name.toLowerCase().includes(term) ||
-      a.alt_text.toLowerCase().includes(term) ||
-      a.storage_path.toLowerCase().includes(term)
-    );
-  });
-
-  return { assets };
-}
 
 function revalidateForBrandOrPage(pageSlug?: string) {
   switch (pageSlug as ApprovedPageSlug | undefined) {

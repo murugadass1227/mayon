@@ -22,10 +22,16 @@ export function FaqsManagerClient({
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
   const [editing, setEditing] = useState<Partial<FaqRow> | null>(null);
+  const [confirmSaveOpen, setConfirmSaveOpen] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState<FaqRow | null>(null);
 
   const handleSave = (e: React.FormEvent) => {
     e.preventDefault();
+    if (!editing) return;
+    setConfirmSaveOpen(true);
+  };
+
+  const executeSave = () => {
     if (!editing) return;
     startTransition(async () => {
       const res = await upsertFaqAction({
@@ -35,6 +41,7 @@ export function FaqsManagerClient({
       if (res.error) toast.error(res.error);
       else {
         toast.success("FAQ saved.");
+        setConfirmSaveOpen(false);
         setEditing(null);
         router.refresh();
       }
@@ -160,7 +167,7 @@ export function FaqsManagerClient({
       <Dialog.Root open={Boolean(editing)} onOpenChange={(o) => !o && setEditing(null)}>
         <Dialog.Portal>
           <Dialog.Overlay className="fixed inset-0 z-[70] bg-[#18382D]/45 backdrop-blur-xs" />
-          <Dialog.Content className="fixed left-1/2 top-1/2 z-[71] w-[min(94vw,540px)] -translate-x-1/2 -translate-y-1/2 rounded-2xl border border-[#DDDCD5] bg-white p-6 shadow-2xl">
+          <Dialog.Content className="fixed left-1/2 top-1/2 z-[71] max-h-[90dvh] w-[min(94vw,540px)] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-2xl border border-[#DDDCD5] bg-white p-4 shadow-2xl sm:p-6">
             <Dialog.Title className="font-heading text-[20px] font-semibold">
               {editing?.id ? "Edit FAQ" : "Add FAQ"}
             </Dialog.Title>
@@ -243,6 +250,21 @@ export function FaqsManagerClient({
           </Dialog.Content>
         </Dialog.Portal>
       </Dialog.Root>
+
+      <ConfirmDialog
+        open={confirmSaveOpen}
+        onOpenChange={setConfirmSaveOpen}
+        title={editing?.id ? "Save FAQ Changes?" : "Create New FAQ?"}
+        description={
+          editing?.id
+            ? `Save updates to "${editing.question ?? "this FAQ"}"?`
+            : `Add "${editing?.question ?? "this FAQ"}" to the published list?`
+        }
+        confirmLabel={editing?.id ? "Save Changes" : "Create FAQ"}
+        destructive={false}
+        loading={isPending}
+        onConfirm={executeSave}
+      />
 
       <ConfirmDialog
         open={Boolean(deleteTarget)}
