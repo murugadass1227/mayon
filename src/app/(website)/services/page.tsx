@@ -19,7 +19,7 @@ export default async function ServicesPage() {
   ]);
 
   return (
-    <div className="pt-[70px] sm:pt-[84px]">
+    <div className="pt-[60px] sm:pt-[78px]">
       <ServicesCatalogueSection
         intro={intro}
         categories={catalogue.categories}

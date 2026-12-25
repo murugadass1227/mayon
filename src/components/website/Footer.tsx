@@ -96,8 +96,8 @@ export function Footer({
     <footer className={cn("relative overflow-hidden border-t", footerTheme.wrapper)}>
       <div className={cn("pointer-events-none absolute inset-0 opacity-50", footerTheme.glow)} aria-hidden />
 
-      <div className="container-luxury relative py-12 sm:py-14">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-8">
+      <div className="container-luxury relative py-8 sm:py-14">
+        <div className="grid grid-cols-1 gap-7 sm:gap-10 lg:grid-cols-12 lg:gap-8">
           {/* Brand Column */}
           <div className="lg:col-span-4">
             <Link
@@ -109,10 +109,10 @@ export function Footer({
                 logoUrl={activeSettings.logo_url}
                 alt={activeSettings.logo_alt || activeSettings.clinic_name}
                 tone="ivory"
-                className={activeBrand === "mayon" ? "w-[216px] sm:w-[252px]" : ""}
+                className={activeBrand === "mayon" ? "w-[172px] sm:w-[252px]" : ""}
               />
             </Link>
-            <p className="mt-4 max-w-sm font-body text-[13.5px] leading-[1.75] text-white/85">
+            <p className="mt-3 max-w-sm font-body text-[12px] leading-[1.65] text-white/85 sm:mt-4 sm:text-[13.5px] sm:leading-[1.75]">
               {activeSettings.footer_tagline}
             </p>
 
@@ -152,22 +152,22 @@ export function Footer({
           </div>
 
           {/* Link Columns */}
-          <div className="grid grid-cols-1 gap-8 sm:grid-cols-3 lg:col-span-8">
+          <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 sm:gap-8 lg:col-span-8">
             <div>
               <p
                 className={cn(
-                  "font-body text-[11px] font-semibold uppercase tracking-[0.2em]",
+                  "font-body text-[10px] font-semibold uppercase tracking-[0.18em] sm:text-[11px] sm:tracking-[0.2em]",
                   footerTheme.heading
                 )}
               >
                 {footerTheme.col1Label}
               </p>
-              <ul className="mt-4 space-y-2.5">
+              <ul className="mt-2.5 space-y-1 sm:mt-4 sm:space-y-2.5">
                 {resolvedTreatmentLinks.map((link) => (
                   <li key={link.id}>
                     <Link
                       href={link.href}
-                      className="underline-luxury focus-luxury inline-flex min-h-[32px] items-center rounded font-body text-[13.5px] text-white/88 transition-colors hover:text-white"
+                      className="underline-luxury focus-luxury inline-flex min-h-[28px] items-center rounded font-body text-[12px] text-white/88 transition-colors hover:text-white sm:min-h-[32px] sm:text-[13.5px]"
                     >
                       {link.label}
                     </Link>
@@ -179,18 +179,18 @@ export function Footer({
             <div>
               <p
                 className={cn(
-                  "font-body text-[11px] font-semibold uppercase tracking-[0.2em]",
+                  "font-body text-[10px] font-semibold uppercase tracking-[0.18em] sm:text-[11px] sm:tracking-[0.2em]",
                   footerTheme.heading
                 )}
               >
                 {footerTheme.col2Label}
               </p>
-              <ul className="mt-4 space-y-2.5">
+              <ul className="mt-2.5 space-y-1 sm:mt-4 sm:space-y-2.5">
                 {resolvedClinicLinks.map((link) => (
                   <li key={link.id}>
                     <Link
                       href={link.href}
-                      className="underline-luxury focus-luxury inline-flex min-h-[32px] items-center rounded font-body text-[13.5px] text-white/88 transition-colors hover:text-white"
+                      className="underline-luxury focus-luxury inline-flex min-h-[28px] items-center rounded font-body text-[12px] text-white/88 transition-colors hover:text-white sm:min-h-[32px] sm:text-[13.5px]"
                     >
                       {link.label}
                     </Link>
@@ -199,16 +199,16 @@ export function Footer({
               </ul>
             </div>
 
-            <div>
+            <div className="col-span-2 sm:col-span-1">
               <p
                 className={cn(
-                  "font-body text-[11px] font-semibold uppercase tracking-[0.2em]",
+                  "font-body text-[10px] font-semibold uppercase tracking-[0.18em] sm:text-[11px] sm:tracking-[0.2em]",
                   footerTheme.heading
                 )}
               >
                 Visit & Contact
               </p>
-              <ul className="mt-4 space-y-3 font-body text-[13.5px] text-white/88">
+              <ul className="mt-2.5 space-y-2 font-body text-[12px] text-white/88 sm:mt-4 sm:space-y-3 sm:text-[13.5px]">
                 <li className="flex items-start gap-2.5 leading-[1.6]">
                   <AppIcon name="MapPin" className={cn("mt-1 h-4 w-4 shrink-0", footerTheme.iconColor)} />
                   <span>{activeSettings.address_short}</span>

@@ -115,25 +115,25 @@ export function BrochureRequestModal({
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-[80] bg-[#062652]/60 backdrop-blur-[2px]" />
         <Dialog.Content className="fixed left-1/2 top-1/2 z-[81] max-h-[92dvh] w-[min(94vw,490px)] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-2xl border border-[#0B3C7A]/30 bg-[#F7FAFE] shadow-2xl focus:outline-none">
-          <div className="relative bg-[#0B3C7A] px-5 py-4 text-white sm:px-6">
+          <div className="relative bg-[#0B3C7A] px-4 py-3 text-white sm:px-6 sm:py-4">
             <Dialog.Close
               aria-label="Close brochure form"
-              className="focus-luxury absolute right-3.5 top-3.5 inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/15 text-white hover:bg-white/25"
+              className="focus-luxury absolute right-3 top-3 inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/15 text-white hover:bg-white/25 sm:right-3.5 sm:top-3.5 sm:h-9 sm:w-9"
             >
               <AppIcon name="X" className="h-4 w-4" />
             </Dialog.Close>
-            <p className="font-body text-[10px] font-semibold uppercase tracking-[0.2em] text-[#BAE6FD]">
+            <p className="font-body text-[9.5px] font-semibold uppercase tracking-[0.18em] text-[#BAE6FD] sm:text-[10px] sm:tracking-[0.2em]">
               MAP Academy · Course Brochure
             </p>
-            <Dialog.Title className="mt-1 pr-8 font-heading text-[22px] font-semibold text-white">
+            <Dialog.Title className="mt-0.5 pr-8 font-heading text-[18px] font-semibold text-white sm:mt-1 sm:text-[22px]">
               Request Course Brochure
             </Dialog.Title>
-            <Dialog.Description className="mt-1 font-body text-[12.5px] text-white/80">
+            <Dialog.Description className="mt-0.5 font-body text-[11px] text-white/80 sm:mt-1 sm:text-[12.5px]">
               Share a few quick details below — our admissions desk will send the brochure on WhatsApp immediately.
             </Dialog.Description>
           </div>
 
-          <form onSubmit={handleSubmit} noValidate className="space-y-3.5 p-5 sm:p-6">
+          <form onSubmit={handleSubmit} noValidate className="space-y-2.5 p-4 sm:space-y-3.5 sm:p-6">
             {error ? (
               <div
                 role="alert"

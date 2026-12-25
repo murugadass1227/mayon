@@ -74,9 +74,9 @@ function VideoReelCard({
   };
 
   return (
-    <div ref={containerRef} className="group relative p-1.5">
-      <div className="relative overflow-hidden rounded-[1.5rem] border border-[#C2A36B]/40 bg-[#18382D] p-2 shadow-[0_20px_48px_rgba(24,56,45,0.12)]">
-        <div className="relative aspect-[9/15] w-full overflow-hidden rounded-[1.125rem] bg-[#18382D]">
+    <div ref={containerRef} className="group relative p-1 sm:p-1.5">
+      <div className="relative overflow-hidden rounded-[1.1rem] border border-[#C2A36B]/40 bg-[#18382D] p-1.5 shadow-[0_14px_34px_rgba(24,56,45,0.12)] sm:rounded-[1.5rem] sm:p-2 sm:shadow-[0_20px_48px_rgba(24,56,45,0.12)]">
+        <div className="relative aspect-[9/15] w-full overflow-hidden rounded-[0.85rem] bg-[#18382D] sm:rounded-[1.125rem]">
           <video
             ref={videoRef}
             src={video.video_url}
@@ -97,29 +97,29 @@ function VideoReelCard({
           />
 
           {/* Bottom Controls */}
-          <div className="absolute inset-x-3 bottom-3 z-[3] flex items-center justify-between gap-2">
-            <div className="flex items-center gap-2">
+          <div className="absolute inset-x-2 bottom-2 z-[3] flex items-center justify-between gap-1.5 sm:inset-x-3 sm:bottom-3 sm:gap-2">
+            <div className="flex items-center gap-1.5 sm:gap-2">
               <button
                 type="button"
                 onClick={togglePlay}
                 aria-label={isPlaying ? `Pause ${video.title}` : `Play ${video.title}`}
-                className="focus-luxury inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#C2A36B]/80 bg-[#18382D]/85 text-[#F8F5EF] backdrop-blur-sm transition-transform hover:scale-105"
+                className="focus-luxury inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#C2A36B]/80 bg-[#18382D]/85 text-[#F8F5EF] backdrop-blur-sm transition-transform hover:scale-105 sm:h-11 sm:w-11"
               >
-                <AppIcon name={isPlaying ? "Pause" : "Play"} className="h-4 w-4" />
+                <AppIcon name={isPlaying ? "Pause" : "Play"} className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
               </button>
 
               <button
                 type="button"
                 onClick={() => setMuted((prev) => !prev)}
                 aria-label={muted ? `Unmute ${video.title}` : `Mute ${video.title}`}
-                className="focus-luxury inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/30 bg-[#18382D]/75 text-[#F8F5EF] backdrop-blur-sm transition-transform hover:scale-105"
+                className="focus-luxury inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/30 bg-[#18382D]/75 text-[#F8F5EF] backdrop-blur-sm transition-transform hover:scale-105 sm:h-11 sm:w-11"
               >
-                <AppIcon name={muted ? "VolumeX" : "Volume2"} className="h-4 w-4" />
+                <AppIcon name={muted ? "VolumeX" : "Volume2"} className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
               </button>
             </div>
 
             {video.caption ? (
-              <span className="max-w-[140px] truncate rounded-full bg-[#18382D]/75 px-3 py-1 font-body text-[11px] font-medium text-[#F8F5EF]/90 backdrop-blur-sm sm:max-w-[180px]">
+              <span className="max-w-[100px] truncate rounded-full bg-[#18382D]/75 px-2 py-0.5 font-body text-[9.5px] font-medium text-[#F8F5EF]/90 backdrop-blur-sm sm:max-w-[180px] sm:px-3 sm:py-1 sm:text-[11px]">
                 {video.caption}
               </span>
             ) : null}
@@ -167,11 +167,11 @@ export function InsideMayonSection({
           {...railProps}
           className="no-scrollbar mt-5 min-w-0 w-full cursor-grab overflow-x-auto overscroll-x-contain snap-x snap-mandatory scroll-smooth active:cursor-grabbing sm:mt-8"
         >
-          <div className="flex items-stretch gap-3 sm:gap-4">
+          <div className="flex items-stretch gap-2 sm:gap-4">
             {videos.map((video) => (
               <div
                 key={video.id}
-                className="min-w-0 shrink-0 grow-0 snap-start basis-[66%] sm:basis-[46%] lg:basis-[31%] xl:basis-[24%]"
+                className="min-w-0 shrink-0 grow-0 snap-start basis-[54%] sm:basis-[44%] lg:basis-[30%] xl:basis-[24%]"
               >
                 <VideoReelCard
                   video={video}

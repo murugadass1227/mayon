@@ -31,16 +31,16 @@ export function FinalCtaSection({ section }: { section: SectionWithItems }) {
       <div className="container-luxury relative">
         <FadeIn className="max-w-3xl">
           <SectionEyebrow tone="light">{section.eyebrow || "Begin Your Journey"}</SectionEyebrow>
-          <h2 className="mt-4 font-heading text-[clamp(1.75rem,3vw+1rem,2.75rem)] font-semibold leading-[1.12] tracking-[-0.025em] text-[#F8F5EF]">
+          <h2 className="mt-3 font-heading text-[clamp(1.35rem,2.8vw+0.65rem,2.65rem)] font-semibold leading-[1.12] tracking-[-0.025em] text-[#F8F5EF] sm:mt-4">
             {section.title || "Experience Refined Aesthetic Excellence"}
           </h2>
           {section.description ? (
-            <p className="mt-4 max-w-2xl font-body text-[15px] leading-[1.75] text-[#E1E8DF]/88">
+            <p className="mt-2.5 max-w-2xl font-body text-[12.5px] leading-[1.62] text-[#E1E8DF]/88 sm:mt-4 sm:text-[15px] sm:leading-[1.75]">
               {section.description}
             </p>
           ) : null}
 
-          <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+          <div className="mt-5 flex flex-col gap-2 sm:mt-7 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
             {section.primary_cta_label ? (
               <a
                 href={section.primary_cta_href || "#booking"}

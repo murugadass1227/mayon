@@ -195,9 +195,9 @@ export function Navbar({
       >
         <nav
           aria-label="Primary navigation"
-          className="mx-auto flex h-[70px] w-full max-w-[1440px] items-center justify-between gap-2 px-3 sm:h-[84px] sm:gap-3 sm:px-5 xl:px-7"
+          className="relative mx-auto flex h-[60px] w-full max-w-[1440px] items-center justify-between gap-2 px-3 sm:h-[78px] sm:gap-3 sm:px-5 xl:px-7"
         >
-          {/* Left cluster: Hamburger (mobile/tablet) + Larger Brand Logo */}
+          {/* Left cluster: Hamburger (mobile/tablet) + Brand Logo (dead-center on mobile/tablet, left-aligned on lg+) */}
           <div className="flex min-w-0 shrink-0 items-center gap-2 sm:gap-3">
             <button
               type="button"
@@ -206,7 +206,7 @@ export function Navbar({
               aria-expanded={menuOpen}
               aria-controls="mobile-nav-drawer"
               className={cn(
-                "focus-luxury inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border bg-white/90 transition-colors hover:bg-white xl:hidden",
+                "focus-luxury inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border bg-white/90 transition-colors hover:bg-white sm:h-11 sm:w-11 xl:hidden",
                 activeBrand === "elara"
                   ? "border-[#D8C5DC] text-[#3A0642]"
                   : activeBrand === "academy"
@@ -214,12 +214,12 @@ export function Navbar({
                     : "border-[#DDDCD5] text-[#234638]"
               )}
             >
-              <AppIcon name={menuOpen ? "X" : "Menu"} className="h-5 w-5" />
+              <AppIcon name={menuOpen ? "X" : "Menu"} className="h-[18px] w-[18px] sm:h-5 sm:w-5" />
             </button>
 
             <Link
               href={logoDestination}
-              className="focus-luxury flex shrink-0 items-center rounded-lg py-1"
+              className="focus-luxury absolute left-1/2 top-1/2 flex shrink-0 -translate-x-1/2 -translate-y-1/2 items-center rounded-lg py-0.5 sm:py-1 lg:static lg:translate-x-0 lg:translate-y-0"
               aria-label={`${activeSettings.clinic_name} — Home`}
             >
               <MayonLogo
@@ -228,7 +228,7 @@ export function Navbar({
                 tone="forest"
                 className={
                   activeBrand === "mayon"
-                    ? "w-[138px] sm:w-[168px] xl:w-[192px]"
+                    ? "w-[122px] sm:w-[162px] xl:w-[190px]"
                     : "w-auto"
                 }
               />
@@ -317,7 +317,7 @@ export function Navbar({
             href={callHref}
             aria-label={`Call us at ${callDisplay}`}
             className={cn(
-              "focus-luxury inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-white shadow-[0_8px_20px_rgba(24,56,45,0.22)] transition-colors lg:hidden",
+              "focus-luxury inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-white shadow-[0_6px_16px_rgba(24,56,45,0.22)] transition-colors sm:h-11 sm:w-11 lg:hidden",
               activeBrand === "elara"
                 ? "bg-[#3A0642] hover:bg-[#240329]"
                 : activeBrand === "academy"
@@ -342,7 +342,7 @@ export function Navbar({
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: reduceMotion ? 0.01 : 0.25 }}
-              className="fixed inset-x-0 bottom-0 top-[70px] z-[48] bg-black/45 backdrop-blur-[2px] sm:top-[84px] xl:hidden"
+              className="fixed inset-x-0 bottom-0 top-[60px] z-[48] bg-black/45 backdrop-blur-[2px] sm:top-[78px] xl:hidden"
             />
             <motion.div
               id="mobile-nav-drawer"
@@ -354,7 +354,7 @@ export function Navbar({
               exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -12 }}
               transition={{ duration: reduceMotion ? 0.01 : 0.3, ease: LUXURY_EASE }}
               className={cn(
-                "fixed inset-x-0 top-[70px] z-[49] max-h-[calc(100dvh-70px)] overflow-y-auto border-b shadow-[0_24px_48px_rgba(0,0,0,0.18)] sm:top-[84px] sm:max-h-[calc(100dvh-84px)] xl:hidden",
+                "fixed inset-x-0 top-[60px] z-[49] max-h-[calc(100dvh-60px)] overflow-y-auto border-b shadow-[0_24px_48px_rgba(0,0,0,0.18)] sm:top-[78px] sm:max-h-[calc(100dvh-78px)] xl:hidden",
                 activeBrand === "elara"
                   ? "border-[#E6DCE8] bg-[#FCFBF8]"
                   : activeBrand === "academy"
@@ -362,12 +362,12 @@ export function Navbar({
                     : "border-[#DDDCD5] bg-[#F8F5EF]"
               )}
             >
-              <div className="container-luxury py-6 safe-bottom">
+              <div className="container-luxury py-4 safe-bottom sm:py-6">
                 {/* All 3 Separate ALWAYS-DARK Colored Brand Boxes */}
-                <p className="mb-2.5 font-body text-[10px] font-semibold uppercase tracking-[0.18em] text-[#6B7069]">
+                <p className="mb-2 font-body text-[9.5px] font-semibold uppercase tracking-[0.16em] text-[#6B7069] sm:mb-2.5 sm:text-[10px]">
                   Our Three Worlds
                 </p>
-                <div className="mb-6 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+                <div className="mb-4 grid grid-cols-1 gap-2 sm:mb-6 sm:grid-cols-3 sm:gap-2.5">
                   {resolvedBrandBoxes.map((box) => {
                     const active = isBrandActive(box.brandKey);
                     return (
@@ -377,7 +377,7 @@ export function Navbar({
                         onClick={closeMenu}
                         aria-current={active ? "page" : undefined}
                         className={cn(
-                          "focus-luxury flex min-h-[50px] items-center justify-between gap-2 rounded-xl border px-4 py-3 font-body text-[11.5px] font-semibold uppercase tracking-[0.12em] transition-all",
+                          "focus-luxury flex min-h-[42px] items-center justify-between gap-2 rounded-xl border px-3.5 py-2 font-body text-[10.5px] font-semibold uppercase tracking-[0.1em] transition-all sm:min-h-[48px] sm:px-4 sm:py-3 sm:text-[11.5px]",
                           box.baseClass,
                           active ? "ring-2 ring-[#C59B38] ring-offset-1" : ""
                         )}
@@ -386,7 +386,7 @@ export function Navbar({
                           <span className={cn("h-2 w-2 shrink-0 rounded-full", box.dotClass)} aria-hidden />
                           <span>{box.label}</span>
                         </span>
-                        <AppIcon name="ArrowRight" className="h-4 w-4 shrink-0" />
+                        <AppIcon name="ArrowRight" className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
                       </Link>
                     );
                   })}
@@ -402,24 +402,24 @@ export function Navbar({
                           onClick={() => handleNavClick(item.href)}
                           aria-current={active ? "page" : undefined}
                           className={cn(
-                            "focus-luxury flex min-h-[48px] items-center justify-between py-3 font-body text-[14px] font-medium uppercase tracking-[0.14em] transition-colors",
+                            "focus-luxury flex min-h-[42px] items-center justify-between py-2.5 font-body text-[12.5px] font-medium uppercase tracking-[0.13em] transition-colors sm:min-h-[48px] sm:py-3 sm:text-[14px]",
                             active ? navLinkTone.active : navLinkTone.drawerText
                           )}
                         >
                           <span>{item.label}</span>
-                          <AppIcon name="ArrowRight" className={cn("h-4 w-4", navLinkTone.drawerArrow)} />
+                          <AppIcon name="ArrowRight" className={cn("h-3.5 w-3.5 sm:h-4 sm:w-4", navLinkTone.drawerArrow)} />
                         </Link>
                       </li>
                     );
                   })}
                 </ul>
 
-                <div className="mt-6 flex flex-col gap-3">
+                <div className="mt-4 flex flex-col gap-2.5 sm:mt-6 sm:gap-3">
                   <a
                     href={callHref}
                     onClick={closeMenu}
                     className={cn(
-                      "focus-luxury inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full px-6 py-3 font-body text-[12px] font-semibold uppercase tracking-[0.14em] text-white shadow-sm",
+                      "focus-luxury inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-full px-5 py-2.5 font-body text-[11px] font-semibold uppercase tracking-[0.12em] text-white shadow-sm sm:min-h-[48px] sm:px-6 sm:py-3 sm:text-[12px]",
                       activeBrand === "elara"
                         ? "bg-[#3A0642] hover:bg-[#240329]"
                         : activeBrand === "academy"

@@ -97,13 +97,13 @@ export function MayonLogo({
 
   if (isElara || isAcademy) {
     return (
-      <div className={cn("flex shrink-0 items-center gap-2.5 sm:gap-3", className)}>
+      <div className={cn("flex shrink-0 items-center gap-2 sm:gap-3", className)}>
         <div
           className={cn(
-            "relative h-11 w-11 shrink-0 overflow-hidden bg-white shadow-xs sm:h-[52px] sm:w-[52px]",
+            "relative h-9 w-9 shrink-0 overflow-hidden bg-white shadow-xs sm:h-[50px] sm:w-[50px]",
             isAcademy
               ? "rounded-full ring-2 ring-[#0B3C7A]/25"
-              : "rounded-xl ring-2 ring-[#C59B38]/45"
+              : "rounded-lg ring-2 ring-[#C59B38]/45 sm:rounded-xl"
           )}
         >
           <Image
@@ -118,7 +118,7 @@ export function MayonLogo({
         <div className="shrink-0 leading-tight">
           <p
             className={cn(
-              "whitespace-nowrap font-logo text-[16px] font-bold tracking-[0.05em] sm:text-[19px]",
+              "whitespace-nowrap font-logo text-[13.5px] font-bold tracking-[0.04em] sm:text-[18.5px] sm:tracking-[0.05em]",
               tone === "ivory"
                 ? "text-white"
                 : isAcademy
@@ -130,7 +130,7 @@ export function MayonLogo({
           </p>
           <p
             className={cn(
-              "whitespace-nowrap font-body text-[9.5px] font-semibold uppercase tracking-[0.16em] sm:text-[10px]",
+              "whitespace-nowrap font-body text-[8px] font-semibold uppercase tracking-[0.12em] sm:text-[10px] sm:tracking-[0.16em]",
               tone === "ivory"
                 ? "text-white/80"
                 : isAcademy

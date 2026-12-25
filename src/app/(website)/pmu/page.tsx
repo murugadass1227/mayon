@@ -36,7 +36,7 @@ export default async function PmuPage() {
   );
 
   return (
-    <div className="pt-[70px] sm:pt-[84px]">
+    <div className="pt-[60px] sm:pt-[78px]">
       <PmuExperienceSection
         sections={pmuSections}
         cosmeticTreatments={cosmeticTreatments}

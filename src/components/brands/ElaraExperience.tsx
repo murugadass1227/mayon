@@ -11,6 +11,7 @@ import {
 } from "@/components/animations";
 import { AppointmentForm } from "@/components/forms/AppointmentForm";
 import { AppIcon, SiInstagram, SiWhatsapp } from "@/components/icons/IconRegistry";
+import { useCarouselRail } from "@/hooks/useCarouselRail";
 import { sanitizeUrl } from "@/lib/security/sanitize";
 import { buildWhatsAppQuickBookMessage } from "@/lib/utils/whatsapp";
 import type { SectionWithItems } from "@/config/defaults";
@@ -52,6 +53,104 @@ const ELARA_PMU_KEYWORDS = [
   { label: "Scalp Micro Pigmentation", subSlug: "", targetId: "elara-smp" },
   { label: "Camouflage", subSlug: "", targetId: "elara-camouflage" },
 ];
+
+function ElaraServiceRail({
+  itemCount,
+  railName,
+  tone = "light",
+  children,
+}: {
+  itemCount: number;
+  railName: string;
+  tone?: "light" | "dark";
+  children: React.ReactNode;
+}) {
+  const { railRef, activeIndex, onPrev, onNext, railProps } = useCarouselRail(itemCount);
+  const currentSlide = Math.min(activeIndex + 1, Math.max(1, itemCount));
+  const progressPercent = itemCount <= 1 ? 100 : (currentSlide / itemCount) * 100;
+  const isDark = tone === "dark";
+
+  return (
+    <div className="relative">
+      <div
+        ref={railRef}
+        data-carousel-rail={railName}
+        {...railProps}
+        className="no-scrollbar min-w-0 w-full cursor-grab overflow-x-auto overscroll-x-contain snap-x snap-mandatory scroll-smooth active:cursor-grabbing"
+      >
+        <div className="flex items-stretch gap-3 sm:gap-4">{children}</div>
+      </div>
+
+      {itemCount > 1 ? (
+        <div className="mt-3 flex items-center gap-3 sm:mt-4">
+          <div
+            className={cn(
+              "relative h-1 flex-1 overflow-hidden rounded-full",
+              isDark ? "bg-white/15" : "bg-[#3A0642]/12"
+            )}
+            aria-hidden
+          >
+            <div
+              className={cn(
+                "h-full rounded-full transition-all duration-300",
+                isDark ? "bg-[#C59B38]" : "bg-[#3A0642]"
+              )}
+              style={{ width: `${progressPercent}%` }}
+            />
+          </div>
+
+          <div
+            className={cn(
+              "flex shrink-0 items-center gap-2 font-body text-[10px] font-semibold uppercase tracking-[0.1em] sm:text-[11px]",
+              isDark ? "text-[#F9E3A1]" : "text-[#3A0642]"
+            )}
+          >
+            <span className="tabular-nums">
+              {currentSlide} / {itemCount}
+            </span>
+            <span
+              className={cn(
+                "inline-flex items-center gap-0.5 sm:hidden",
+                isDark ? "text-white/70" : "text-[#6D5F70]"
+              )}
+            >
+              <span>Swipe</span>
+              <AppIcon name="ArrowRight" className="h-3 w-3" />
+            </span>
+            <div className="hidden items-center gap-1.5 sm:flex">
+              <button
+                type="button"
+                onClick={onPrev}
+                aria-label={`Previous ${railName} card`}
+                className={cn(
+                  "focus-luxury inline-flex h-8 w-8 items-center justify-center rounded-full border transition-colors",
+                  isDark
+                    ? "border-white/25 bg-white/10 text-white hover:border-[#C59B38]"
+                    : "border-[#E6DCE8] bg-white text-[#3A0642] hover:border-[#C59B38] hover:bg-[#F4EDF6]"
+                )}
+              >
+                <AppIcon name="ChevronLeft" className="h-3.5 w-3.5" />
+              </button>
+              <button
+                type="button"
+                onClick={onNext}
+                aria-label={`Next ${railName} card`}
+                className={cn(
+                  "focus-luxury inline-flex h-8 w-8 items-center justify-center rounded-full border transition-colors",
+                  isDark
+                    ? "border-white/25 bg-white/10 text-white hover:border-[#C59B38]"
+                    : "border-[#E6DCE8] bg-white text-[#3A0642] hover:border-[#C59B38] hover:bg-[#F4EDF6]"
+                )}
+              >
+                <AppIcon name="ChevronRight" className="h-3.5 w-3.5" />
+              </button>
+            </div>
+          </div>
+        </div>
+      ) : null}
+    </div>
+  );
+}
 
 export function ElaraExperience({
   settings,
@@ -120,7 +219,7 @@ export function ElaraExperience({
       <section
         ref={heroRef}
         id="elara-about"
-        className="relative flex min-h-[82svh] w-full items-center overflow-hidden border-b border-[#E6DCE8] bg-[#FCFBF8] pt-[70px] sm:min-h-[86svh] sm:pt-[84px]"
+        className="relative flex min-h-[auto] w-full items-center overflow-hidden border-b border-[#E6DCE8] bg-[#FCFBF8] pt-[60px] sm:min-h-[82svh] sm:pt-[78px] lg:min-h-[86svh]"
       >
         {/* Still full-bleed background image */}
         <div className="pointer-events-none absolute inset-0" aria-hidden>
@@ -141,29 +240,29 @@ export function ElaraExperience({
 
         <motion.div
           style={{ y: heroTextY, opacity: heroTextOpacity }}
-          className="container-luxury relative z-10 py-10 sm:py-16 lg:py-20"
+          className="container-luxury relative z-10 py-7 sm:py-16 lg:py-20"
         >
           <div className="max-w-2xl">
             <FadeIn>
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#C59B38]/45 bg-white/90 px-3.5 py-1 shadow-xs backdrop-blur-xs sm:px-4 sm:py-1.5">
-                <span className="h-2 w-2 rounded-full bg-[#C59B38]" aria-hidden />
-                <span className="font-body text-[10px] font-semibold uppercase tracking-[0.16em] text-[#3A0642] sm:text-[11px] sm:tracking-[0.2em]">
+              <div className="inline-flex items-center gap-1.5 rounded-full border border-[#C59B38]/45 bg-white/90 px-3 py-0.5 shadow-xs backdrop-blur-xs sm:gap-2 sm:px-4 sm:py-1.5">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#C59B38] sm:h-2 sm:w-2" aria-hidden />
+                <span className="font-body text-[9px] font-semibold uppercase tracking-[0.14em] text-[#3A0642] sm:text-[11px] sm:tracking-[0.2em]">
                   {hero?.eyebrow || "NAILS. BROWS. LASHES."}
                 </span>
               </div>
             </FadeIn>
 
             <FadeIn delay={0.06}>
-              <h1 className="mt-4 font-logo text-[clamp(2rem,4.9vw+0.4rem,4.2rem)] font-bold leading-[1.06] tracking-[-0.02em] text-[#3A0642] sm:mt-5">
+              <h1 className="mt-3 font-logo text-[clamp(1.62rem,4.6vw+0.3rem,4.1rem)] font-bold leading-[1.06] tracking-[-0.02em] text-[#3A0642] sm:mt-5">
                 {hero?.title || "You are beauty, beautifully detailed."}
               </h1>
             </FadeIn>
 
             <FadeIn delay={0.12}>
-              <p className="mt-2.5 font-heading text-[18px] italic text-[#9A7422] sm:mt-3.5 sm:text-[23px]">
+              <p className="mt-2 font-heading text-[14.5px] italic text-[#9A7422] sm:mt-3.5 sm:text-[22px]">
                 {hero?.subtitle || "Beauty Is in the Details. We Perfect Them."}
               </p>
-              <div className="mt-3.5 space-y-2.5 font-body text-[14px] leading-[1.7] text-[#3E3242] sm:mt-4 sm:space-y-3 sm:text-[15.5px] sm:leading-[1.8]">
+              <div className="mt-2.5 space-y-2 font-body text-[12.5px] leading-[1.6] text-[#3E3242] sm:mt-4 sm:space-y-3 sm:text-[15.5px] sm:leading-[1.8]">
                 {hero?.description ? <p className="font-medium text-[#2A1F2E]">{hero.description}</p> : null}
                 {heroParagraphs.map((para, idx) => (
                   <p key={idx}>{para}</p>
@@ -172,31 +271,31 @@ export function ElaraExperience({
             </FadeIn>
 
             <FadeIn delay={0.2}>
-              <div className="mt-7 flex flex-wrap items-center gap-3.5">
+              <div className="mt-5 grid grid-cols-2 gap-2 sm:mt-7 sm:flex sm:flex-wrap sm:items-center sm:gap-3.5">
                 <a
                   href={hero?.primary_cta_href || "#elara-booking"}
-                  className="focus-luxury inline-flex min-h-[48px] items-center gap-2 rounded-full bg-[#3A0642] px-7 py-3 font-body text-[12px] font-semibold uppercase tracking-[0.14em] text-[#FCFBF8] shadow-[0_12px_28px_rgba(58,6,66,0.28)] transition-all hover:bg-[#240329]"
+                  className="focus-luxury inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full bg-[#3A0642] px-3 py-2 font-body text-[10px] font-semibold uppercase tracking-[0.09em] text-[#FCFBF8] shadow-[0_10px_24px_rgba(58,6,66,0.24)] transition-all hover:bg-[#240329] sm:min-h-[48px] sm:gap-2 sm:px-7 sm:py-3 sm:text-[12px] sm:tracking-[0.14em]"
                 >
-                  <span>{hero?.primary_cta_label || "Book Your Appointment"}</span>
-                  <AppIcon name="ArrowRight" className="h-4 w-4 text-[#C59B38]" />
+                  <span className="truncate">{hero?.primary_cta_label || "Book Your Appointment"}</span>
+                  <AppIcon name="ArrowRight" className="h-3.5 w-3.5 shrink-0 text-[#C59B38] sm:h-4 sm:w-4" />
                 </a>
                 <a
                   href={hero?.secondary_cta_href || "#elara-services"}
-                  className="focus-luxury inline-flex min-h-[48px] items-center gap-2 rounded-full border border-[#3A0642]/35 bg-white/90 px-7 py-3 font-body text-[12px] font-semibold uppercase tracking-[0.14em] text-[#3A0642] backdrop-blur-xs transition-all hover:border-[#3A0642] hover:bg-[#F4EDF6]"
+                  className="focus-luxury inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full border border-[#3A0642]/35 bg-white/90 px-3 py-2 font-body text-[10px] font-semibold uppercase tracking-[0.09em] text-[#3A0642] backdrop-blur-xs transition-all hover:border-[#3A0642] hover:bg-[#F4EDF6] sm:min-h-[48px] sm:gap-2 sm:px-7 sm:py-3 sm:text-[12px] sm:tracking-[0.14em]"
                 >
-                  <span>{hero?.secondary_cta_label || "Explore Our Services"}</span>
+                  <span className="truncate">{hero?.secondary_cta_label || "Explore Our Services"}</span>
                 </a>
               </div>
             </FadeIn>
 
             <FadeIn delay={0.26}>
-              <div className="mt-7 flex flex-wrap items-center gap-4 border-t border-[#E6DCE8] pt-5 font-body text-[12.5px] text-[#453949]">
+              <div className="mt-5 flex flex-wrap items-center gap-3 border-t border-[#E6DCE8] pt-3.5 font-body text-[11px] text-[#453949] sm:mt-7 sm:gap-4 sm:pt-5 sm:text-[12.5px]">
                 <span className="inline-flex items-center gap-1.5">
-                  <AppIcon name="MapPin" className="h-4 w-4 text-[#C59B38]" />
+                  <AppIcon name="MapPin" className="h-3.5 w-3.5 text-[#C59B38] sm:h-4 sm:w-4" />
                   <span>{settings.address_short}</span>
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <AppIcon name="Clock" className="h-4 w-4 text-[#C59B38]" />
+                  <AppIcon name="Clock" className="h-3.5 w-3.5 text-[#C59B38] sm:h-4 sm:w-4" />
                   <span>{settings.clinic_hours}</span>
                 </span>
               </div>
@@ -210,14 +309,14 @@ export function ElaraExperience({
       {/* ===================================================================== */}
       <nav
         aria-label="Mayon Elara sections"
-        className="sticky top-[70px] z-30 border-b border-[#E6DCE8] bg-[#FCFBF8]/95 backdrop-blur-md sm:top-[84px]"
+        className="sticky top-[60px] z-30 border-b border-[#E6DCE8] bg-[#FCFBF8]/95 backdrop-blur-md sm:top-[78px]"
       >
-        <div className="container-luxury no-scrollbar flex touch-pan-x items-center gap-2 overflow-x-auto overscroll-x-contain py-2.5 sm:py-3">
+        <div className="container-luxury no-scrollbar flex touch-pan-x items-center gap-1.5 overflow-x-auto overscroll-x-contain py-2 sm:gap-2 sm:py-3">
           {ELARA_NAV.map((item) => (
             <a
               key={item.id}
               href={`#${item.id}`}
-              className="focus-luxury inline-flex min-h-[42px] shrink-0 items-center rounded-full border border-[#E6DCE8] bg-white px-4 py-1.5 font-body text-[11.5px] font-medium uppercase tracking-[0.12em] text-[#3A0642] transition-all hover:border-[#C59B38] hover:bg-[#3A0642] hover:text-white whitespace-nowrap"
+              className="focus-luxury inline-flex min-h-[34px] shrink-0 items-center rounded-full border border-[#E6DCE8] bg-white px-3 py-1 font-body text-[10px] font-medium uppercase tracking-[0.1em] text-[#3A0642] transition-all hover:border-[#C59B38] hover:bg-[#3A0642] hover:text-white whitespace-nowrap sm:min-h-[42px] sm:px-4 sm:py-1.5 sm:text-[11.5px] sm:tracking-[0.12em]"
             >
               {item.label}
             </a>
@@ -230,27 +329,27 @@ export function ElaraExperience({
       {/* ===================================================================== */}
       <section
         id="elara-services"
-        className="border-b border-[#E6DCE8] bg-[#F4EDF6]/50 py-10 sm:py-16 lg:py-20"
+        className="border-b border-[#E6DCE8] bg-[#F4EDF6]/50 py-7 sm:py-16 lg:py-20"
       >
-        <div id="elara-pmu" className="container-luxury scroll-mt-[146px] sm:scroll-mt-[158px]">
+        <div id="elara-pmu" className="container-luxury scroll-mt-[126px] sm:scroll-mt-[152px]">
           <FadeIn className="max-w-3xl">
-            <p className="font-body text-[10px] font-semibold uppercase tracking-[0.18em] text-[#9A7422] sm:text-[11px] sm:tracking-[0.22em]">
+            <p className="font-body text-[9.5px] font-semibold uppercase tracking-[0.16em] text-[#9A7422] sm:text-[11px] sm:tracking-[0.22em]">
               {sigPmu?.eyebrow || "Our Signature Services"}
             </p>
-            <h2 className="mt-1.5 font-heading text-[clamp(1.45rem,3.2vw,2.75rem)] font-bold text-[#3A0642] sm:mt-2">
+            <h2 className="mt-1 font-heading text-[clamp(1.22rem,3vw,2.7rem)] font-bold leading-[1.15] text-[#3A0642] sm:mt-2">
               Permanent Makeup and Paramedical Micro Pigmentation
             </h2>
-            <p className="mt-1.5 font-heading text-[15px] italic text-[#9A7422] sm:mt-2 sm:text-[18px]">
+            <p className="mt-1 font-heading text-[13px] italic text-[#9A7422] sm:mt-2 sm:text-[18px]">
               {sigPmu?.subtitle || "Advanced Artistry. Beautifully Defined. Lasting Confidence."}
             </p>
-            <p className="mt-2.5 font-body text-[13.5px] leading-[1.68] text-[#453949] sm:mt-3 sm:text-[15px] sm:leading-[1.8]">
+            <p className="mt-2 font-body text-[12px] leading-[1.58] text-[#453949] sm:mt-3 sm:text-[15px] sm:leading-[1.8]">
               {sigPmu?.description}
             </p>
           </FadeIn>
 
           {/* Keyword Quick-Jump Strip */}
           <div
-            className="mt-6 flex flex-wrap gap-2"
+            className="mt-4 flex flex-wrap gap-1.5 sm:mt-6 sm:gap-2"
             aria-label="Key Permanent Makeup and Paramedical treatments"
           >
             {ELARA_PMU_KEYWORDS.map((kw) => (
@@ -260,16 +359,16 @@ export function ElaraExperience({
                 onClick={() => {
                   if (kw.subSlug) setActivePmuSub(kw.subSlug);
                 }}
-                className="focus-luxury inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-[#C59B38]/55 bg-white px-4 py-1.5 font-body text-[11.5px] font-semibold text-[#3A0642] shadow-xs transition-all hover:bg-[#3A0642] hover:text-[#F9E3A1]"
+                className="focus-luxury inline-flex min-h-[30px] items-center gap-1 rounded-full border border-[#C59B38]/55 bg-white px-2.5 py-1 font-body text-[9.5px] font-semibold text-[#3A0642] shadow-xs transition-all hover:bg-[#3A0642] hover:text-[#F9E3A1] sm:min-h-[38px] sm:gap-1.5 sm:px-4 sm:py-1.5 sm:text-[11.5px]"
               >
-                <span className="h-1.5 w-1.5 rounded-full bg-[#C59B38]" aria-hidden />
+                <span className="h-1 w-1 rounded-full bg-[#C59B38] sm:h-1.5 sm:w-1.5" aria-hidden />
                 <span>{kw.label}</span>
               </a>
             ))}
           </div>
 
           {/* Interactive Subcategory Tabs */}
-          <div className="mt-5 flex flex-wrap gap-2.5" role="tablist" aria-label="PMU disciplines">
+          <div className="no-scrollbar mt-3.5 flex touch-pan-x items-center gap-1.5 overflow-x-auto pb-1 sm:mt-5 sm:flex-wrap sm:gap-2.5" role="tablist" aria-label="PMU disciplines">
             {pmuSubs.map((sub) => {
               const selected = activePmuSub === sub.slug;
               return (
@@ -280,7 +379,7 @@ export function ElaraExperience({
                   aria-selected={selected}
                   onClick={() => setActivePmuSub(sub.slug)}
                   className={cn(
-                    "focus-luxury min-h-[44px] rounded-full border px-5 py-2 font-body text-[12px] font-semibold uppercase tracking-[0.12em] transition-all",
+                    "focus-luxury min-h-[34px] shrink-0 rounded-full border px-3 py-1 font-body text-[10px] font-semibold uppercase tracking-[0.09em] transition-all sm:min-h-[44px] sm:px-5 sm:py-2 sm:text-[12px] sm:tracking-[0.12em]",
                     selected
                       ? "border-[#3A0642] bg-[#3A0642] text-white shadow-sm"
                       : "border-[#E6DCE8] bg-white text-[#3A0642] hover:border-[#C59B38]"
@@ -292,7 +391,7 @@ export function ElaraExperience({
             })}
           </div>
 
-          <div className="mt-8 space-y-12">
+          <div className="mt-5 space-y-6 sm:mt-8 sm:space-y-12">
             {pmuSubs.map((sub) => {
               const items = bySub(sub.id);
               const isHighlighted = activePmuSub === sub.slug;
@@ -303,70 +402,72 @@ export function ElaraExperience({
                   key={sub.id}
                   id={`elara-sub-${sub.slug}`}
                   className={cn(
-                    "scroll-mt-[146px] rounded-2xl border bg-white p-4 shadow-xs transition-all sm:scroll-mt-[158px] sm:rounded-3xl sm:p-8",
+                    "scroll-mt-[126px] rounded-xl border bg-white p-3 shadow-xs transition-all sm:scroll-mt-[152px] sm:rounded-3xl sm:p-8",
                     isHighlighted ? "border-[#C59B38] shadow-[0_14px_32px_rgba(58,6,66,0.08)]" : "border-[#E6DCE8]"
                   )}
                 >
-                  <div className="flex flex-col gap-3 border-b border-[#E6DCE8] pb-4 sm:pb-5 lg:flex-row lg:items-end lg:justify-between">
+                  <div className="flex flex-col gap-2.5 border-b border-[#E6DCE8] pb-3 sm:gap-3 sm:pb-5 lg:flex-row lg:items-end lg:justify-between">
                     <div>
-                      <h3 className="font-heading text-[19px] font-bold text-[#3A0642] sm:text-[24px]">
+                      <h3 className="font-heading text-[16px] font-bold text-[#3A0642] sm:text-[24px]">
                         {sub.name}
                       </h3>
-                      <p className="mt-1 max-w-2xl font-body text-[13px] leading-relaxed text-[#5B4F5E] sm:mt-1.5 sm:text-[14.5px]">
+                      <p className="mt-1 max-w-2xl font-body text-[11.5px] leading-snug text-[#5B4F5E] sm:mt-1.5 sm:text-[14.5px] sm:leading-relaxed">
                         {sub.description}
                       </p>
                     </div>
                     <a
                       href="#elara-booking"
-                      className="focus-luxury inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-full border border-[#3A0642]/30 bg-[#F4EDF6]/65 px-4 py-2 font-body text-[11px] font-semibold uppercase tracking-[0.12em] text-[#3A0642] hover:bg-[#3A0642] hover:text-white sm:px-5 sm:text-[11.5px]"
+                      className="focus-luxury inline-flex min-h-[34px] w-fit shrink-0 items-center gap-1.5 rounded-full border border-[#3A0642]/30 bg-[#F4EDF6]/65 px-3 py-1 font-body text-[9.5px] font-semibold uppercase tracking-[0.1em] text-[#3A0642] hover:bg-[#3A0642] hover:text-white sm:min-h-[44px] sm:gap-2 sm:px-5 sm:py-2 sm:text-[11.5px] sm:tracking-[0.12em]"
                     >
                       <span>{ctaText}</span>
-                      <AppIcon name="ArrowRight" className="h-3.5 w-3.5" />
+                      <AppIcon name="ArrowRight" className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
                     </a>
                   </div>
 
-                  <StaggerContainer className="mt-4 grid grid-cols-1 gap-3.5 sm:mt-6 sm:gap-5 md:grid-cols-2 lg:grid-cols-3">
-                    {items.map((item) => (
-                      <StaggerItem
-                        key={item.id}
-                        className="group flex flex-col overflow-hidden rounded-xl border border-[#E6DCE8] bg-[#FCFBF8] transition-all hover:border-[#C59B38] sm:rounded-2xl"
-                      >
-                        {item.image_url ? (
-                          <div className="relative aspect-[16/9] max-h-[168px] w-full overflow-hidden bg-[#F4EDF6] sm:aspect-[16/10] sm:max-h-none">
-                            <Image
-                              src={item.image_url}
-                              alt={item.image_alt || item.name}
-                              fill
-                              sizes="(max-width: 768px) 100vw, 33vw"
-                              className="object-cover transition-transform duration-500 group-hover:scale-105"
-                            />
-                            {item.badge ? (
-                              <span className="absolute left-3 top-3 rounded-full bg-[#3A0642] px-2.5 py-0.5 font-body text-[9.5px] font-semibold uppercase tracking-[0.12em] text-[#F9E3A1] sm:px-3 sm:py-1 sm:text-[10px]">
-                                {item.badge}
-                              </span>
-                            ) : null}
+                  <div className="mt-3 sm:mt-6">
+                    <ElaraServiceRail itemCount={items.length} railName={`elara-${sub.slug}`}>
+                      {items.map((item) => (
+                        <article
+                          key={item.id}
+                          className="group flex min-w-0 shrink-0 grow-0 snap-start basis-[74%] flex-col overflow-hidden rounded-xl border border-[#E6DCE8] bg-[#FCFBF8] transition-all hover:border-[#C59B38] sm:basis-[46%] sm:rounded-2xl lg:basis-[31.5%]"
+                        >
+                          {item.image_url ? (
+                            <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#F4EDF6]">
+                              <Image
+                                src={item.image_url}
+                                alt={item.image_alt || item.name}
+                                fill
+                                sizes="(max-width: 640px) 74vw, (max-width: 1024px) 46vw, 31vw"
+                                className="object-cover transition-transform duration-500 group-hover:scale-105"
+                              />
+                              {item.badge ? (
+                                <span className="absolute left-2 top-2 rounded-full bg-[#3A0642] px-2 py-0.5 font-body text-[8px] font-semibold uppercase tracking-[0.09em] text-[#F9E3A1] sm:left-3 sm:top-3 sm:px-3 sm:py-1 sm:text-[10px] sm:tracking-[0.12em]">
+                                  {item.badge}
+                                </span>
+                              ) : null}
+                            </div>
+                          ) : null}
+                          <div className="flex flex-1 flex-col p-3 sm:p-5">
+                            <h4 className="font-heading text-[14.5px] font-semibold leading-snug text-[#3A0642] sm:text-[19px]">
+                              {item.name}
+                            </h4>
+                            <p className="mt-1 line-clamp-3 flex-1 font-body text-[11.5px] leading-snug text-[#5B4F5E] sm:mt-2 sm:line-clamp-none sm:text-[13.5px] sm:leading-relaxed">
+                              {item.full_description}
+                            </p>
+                            <a
+                              href={waHref(item.name)}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="focus-luxury mt-2.5 inline-flex min-h-[30px] items-center gap-1.5 font-body text-[10px] font-semibold uppercase tracking-[0.1em] text-[#3A0642] hover:text-[#9A7422] sm:mt-4 sm:min-h-[36px] sm:text-[11.5px] sm:tracking-[0.13em]"
+                            >
+                              <SiWhatsapp className="h-3 w-3 shrink-0 sm:h-3.5 sm:w-3.5" aria-hidden />
+                              <span>Enquire on WhatsApp</span>
+                            </a>
                           </div>
-                        ) : null}
-                        <div className="flex flex-1 flex-col p-4 sm:p-5">
-                          <h4 className="font-heading text-[16.5px] font-semibold text-[#3A0642] sm:text-[19px]">
-                            {item.name}
-                          </h4>
-                          <p className="mt-1.5 flex-1 font-body text-[12.5px] leading-relaxed text-[#5B4F5E] sm:mt-2 sm:text-[13.5px]">
-                            {item.full_description}
-                          </p>
-                          <a
-                            href={waHref(item.name)}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="focus-luxury mt-3 inline-flex min-h-[36px] items-center gap-1.5 font-body text-[11px] font-semibold uppercase tracking-[0.13em] text-[#3A0642] hover:text-[#9A7422] sm:mt-4 sm:text-[11.5px]"
-                          >
-                            <SiWhatsapp className="h-3.5 w-3.5" aria-hidden />
-                            <span>Enquire on WhatsApp</span>
-                          </a>
-                        </div>
-                      </StaggerItem>
-                    ))}
-                  </StaggerContainer>
+                        </article>
+                      ))}
+                    </ElaraServiceRail>
+                  </div>
                 </div>
               );
             })}
@@ -378,17 +479,17 @@ export function ElaraExperience({
       {/* 3. SCALP MICROPIGMENTATION (SMP)                                      */}
       {/* ===================================================================== */}
       {smpCat ? (
-        <section id="elara-smp" className="bg-[#240329] py-16 text-[#FCFBF8] sm:py-20">
+        <section id="elara-smp" className="scroll-mt-[126px] bg-[#240329] py-10 text-[#FCFBF8] sm:scroll-mt-[152px] sm:py-20">
           <div className="container-luxury">
-            <FadeIn className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+            <FadeIn className="flex flex-col gap-3.5 lg:flex-row lg:items-end lg:justify-between">
               <div className="max-w-3xl">
-                <p className="font-body text-[11px] font-semibold uppercase tracking-[0.22em] text-[#D6B463]">
+                <p className="font-body text-[9.5px] font-semibold uppercase tracking-[0.16em] text-[#D6B463] sm:text-[11px] sm:tracking-[0.22em]">
                   3. {smpCat.eyebrow}
                 </p>
-                <h2 className="mt-2 font-heading text-[clamp(1.9rem,3.4vw,2.7rem)] font-bold text-white">
+                <h2 className="mt-1 font-heading text-[clamp(1.25rem,3vw,2.7rem)] font-bold text-white sm:mt-2">
                   {smpCat.title}
                 </h2>
-                <p className="mt-3 font-body text-[15px] leading-[1.8] text-white/80">
+                <p className="mt-2 font-body text-[12px] leading-[1.6] text-white/80 sm:mt-3 sm:text-[15px] sm:leading-[1.8]">
                   {smpCat.description} We offer customised scalp micropigmentation solutions for both men and women. Every treatment is planned according to individual scalp characteristics, hair patterns and desired outcomes.
                 </p>
               </div>
@@ -396,57 +497,59 @@ export function ElaraExperience({
                 href={waHref("Scalp Micropigmentation (SMP) Consultation")}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="focus-luxury inline-flex min-h-[48px] shrink-0 items-center gap-2 rounded-full bg-[#C59B38] px-6 py-3 font-body text-[12px] font-semibold uppercase tracking-[0.14em] text-[#240329] transition-colors hover:bg-[#D6B463]"
+                className="focus-luxury inline-flex min-h-[40px] w-fit shrink-0 items-center gap-1.5 rounded-full bg-[#C59B38] px-4 py-2 font-body text-[10.5px] font-semibold uppercase tracking-[0.1em] text-[#240329] transition-colors hover:bg-[#D6B463] sm:min-h-[48px] sm:gap-2 sm:px-6 sm:py-3 sm:text-[12px] sm:tracking-[0.14em]"
               >
                 <span>Book an SMP Consultation</span>
-                <AppIcon name="ArrowRight" className="h-4 w-4" />
+                <AppIcon name="ArrowRight" className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
               </a>
             </FadeIn>
 
-            <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
-              {byCat(smpCat.id).map((smpItem) => (
-                <FadeIn
-                  key={smpItem.id}
-                  className="flex flex-col overflow-hidden rounded-3xl border border-[#C59B38]/30 bg-[#3A0642]/65"
-                >
-                  {smpItem.image_url ? (
-                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#18021C]">
-                      <Image
-                        src={smpItem.image_url}
-                        alt={smpItem.image_alt || smpItem.name}
-                        fill
-                        sizes="(max-width: 768px) 100vw, 48vw"
-                        className="object-cover"
-                      />
+            <div className="mt-5 sm:mt-10">
+              <ElaraServiceRail itemCount={byCat(smpCat.id).length} railName="elara-smp" tone="dark">
+                {byCat(smpCat.id).map((smpItem) => (
+                  <article
+                    key={smpItem.id}
+                    className="flex min-w-0 shrink-0 grow-0 snap-start basis-[84%] flex-col overflow-hidden rounded-2xl border border-[#C59B38]/30 bg-[#3A0642]/65 sm:basis-[48%] sm:rounded-3xl lg:basis-[48.5%]"
+                  >
+                    {smpItem.image_url ? (
+                      <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#18021C] sm:aspect-[16/10]">
+                        <Image
+                          src={smpItem.image_url}
+                          alt={smpItem.image_alt || smpItem.name}
+                          fill
+                          sizes="(max-width: 640px) 84vw, 48vw"
+                          className="object-cover"
+                        />
+                      </div>
+                    ) : null}
+                    <div className="flex flex-1 flex-col p-3.5 sm:p-8">
+                      <h3 className="font-heading text-[16px] font-bold text-[#F9E3A1] sm:text-[22px]">
+                        {smpItem.name}
+                      </h3>
+                      <p className="mt-1.5 font-body text-[12px] leading-relaxed text-white/80 sm:mt-2 sm:text-[14px]">
+                        {smpItem.full_description}
+                      </p>
+                      <ul className="mt-3 flex-1 space-y-1.5 sm:mt-5 sm:space-y-2.5">
+                        {(smpItem.benefits ?? []).map((b) => (
+                          <li key={b} className="flex items-start gap-2 font-body text-[12px] text-white/90 sm:gap-2.5 sm:text-[14px]">
+                            <AppIcon name="CheckCircle2" className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#C59B38] sm:h-4 sm:w-4" />
+                            <span>{b}</span>
+                          </li>
+                        ))}
+                      </ul>
+                      <a
+                        href={waHref(smpItem.name)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="focus-luxury mt-4 inline-flex min-h-[36px] w-fit items-center gap-1.5 rounded-full border border-[#C59B38]/60 bg-[#C59B38] px-4 py-1.5 font-body text-[10px] font-semibold uppercase tracking-[0.1em] text-[#240329] transition-colors hover:bg-[#D6B463] sm:mt-6 sm:min-h-[42px] sm:gap-2 sm:px-5 sm:py-2 sm:text-[11.5px] sm:tracking-[0.12em]"
+                      >
+                        <SiWhatsapp className="h-3 w-3 sm:h-3.5 sm:w-3.5" aria-hidden />
+                        <span>Enquire on WhatsApp</span>
+                      </a>
                     </div>
-                  ) : null}
-                  <div className="flex flex-1 flex-col p-6 sm:p-8">
-                    <h3 className="font-heading text-[22px] font-bold text-[#F9E3A1]">
-                      {smpItem.name}
-                    </h3>
-                    <p className="mt-2 font-body text-[14px] leading-relaxed text-white/80">
-                      {smpItem.full_description}
-                    </p>
-                    <ul className="mt-5 flex-1 space-y-2.5">
-                      {(smpItem.benefits ?? []).map((b) => (
-                        <li key={b} className="flex items-start gap-2.5 font-body text-[14px] text-white/90">
-                          <AppIcon name="CheckCircle2" className="mt-0.5 h-4 w-4 shrink-0 text-[#C59B38]" />
-                          <span>{b}</span>
-                        </li>
-                      ))}
-                    </ul>
-                    <a
-                      href={waHref(smpItem.name)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="focus-luxury mt-6 inline-flex min-h-[42px] w-fit items-center gap-2 rounded-full border border-[#C59B38]/60 bg-[#C59B38] px-5 py-2 font-body text-[11.5px] font-semibold uppercase tracking-[0.12em] text-[#240329] transition-colors hover:bg-[#D6B463]"
-                    >
-                      <SiWhatsapp className="h-3.5 w-3.5" aria-hidden />
-                      <span>Enquire on WhatsApp</span>
-                    </a>
-                  </div>
-                </FadeIn>
-              ))}
+                  </article>
+                ))}
+              </ElaraServiceRail>
             </div>
           </div>
         </section>
@@ -456,69 +559,71 @@ export function ElaraExperience({
       {/* VITILIGO & SKIN CAMOUFLAGE — with distinct images & WhatsApp CTAs     */}
       {/* ===================================================================== */}
       {camouCat ? (
-        <section id="elara-camouflage" className="scroll-mt-[146px] py-16 sm:scroll-mt-[158px] sm:py-20">
+        <section id="elara-camouflage" className="scroll-mt-[126px] py-10 sm:scroll-mt-[152px] sm:py-20">
           <div className="container-luxury">
             <FadeIn className="max-w-3xl">
-              <p className="font-body text-[11px] font-semibold uppercase tracking-[0.22em] text-[#9A7422]">
+              <p className="font-body text-[9.5px] font-semibold uppercase tracking-[0.16em] text-[#9A7422] sm:text-[11px] sm:tracking-[0.22em]">
                 Vitiligo & Skin Camouflage
               </p>
-              <h2 className="mt-2 font-heading text-[clamp(1.85rem,3.2vw,2.6rem)] font-bold text-[#3A0642]">
+              <h2 className="mt-1 font-heading text-[clamp(1.25rem,3vw,2.6rem)] font-bold text-[#3A0642] sm:mt-2">
                 {camouCat.title}
               </h2>
-              <p className="mt-2.5 font-body text-[15px] leading-relaxed text-[#453949]">
+              <p className="mt-1.5 font-body text-[12px] leading-relaxed text-[#453949] sm:mt-2.5 sm:text-[15px]">
                 Our specialised camouflage procedures are designed to improve the appearance of selected areas affected by pigment irregularities, subject to professional assessment and suitability.
               </p>
             </FadeIn>
 
-            <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
-              {byCat(camouCat.id).map((cam) => (
-                <div
-                  key={cam.id}
-                  className="group flex flex-col overflow-hidden rounded-2xl border border-[#E6DCE8] bg-white shadow-xs transition-all hover:border-[#C59B38]"
-                >
-                  {cam.image_url ? (
-                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#F4EDF6]">
-                      <Image
-                        src={cam.image_url}
-                        alt={cam.image_alt || cam.name}
-                        fill
-                        sizes="(max-width: 768px) 100vw, 33vw"
-                        className="object-cover transition-transform duration-500 group-hover:scale-105"
-                      />
-                    </div>
-                  ) : null}
-                  <div className="flex flex-1 flex-col p-5">
-                    <h3 className="font-heading text-[19px] font-bold text-[#3A0642]">{cam.name}</h3>
-                    <p className="mt-1.5 flex-1 font-body text-[13.5px] leading-relaxed text-[#5B4F5E]">
-                      {cam.full_description}
-                    </p>
-                    {cam.benefits?.length ? (
-                      <div className="mt-3 flex flex-wrap gap-1.5">
-                        {cam.benefits.map((area) => (
-                          <span
-                            key={area}
-                            className="rounded-full border border-[#E6DCE8] bg-[#F4EDF6]/65 px-2.5 py-0.5 font-body text-[11px] text-[#3A0642]"
-                          >
-                            {area}
-                          </span>
-                        ))}
+            <div className="mt-4 sm:mt-8">
+              <ElaraServiceRail itemCount={byCat(camouCat.id).length} railName="elara-camouflage">
+                {byCat(camouCat.id).map((cam) => (
+                  <article
+                    key={cam.id}
+                    className="group flex min-w-0 shrink-0 grow-0 snap-start basis-[74%] flex-col overflow-hidden rounded-xl border border-[#E6DCE8] bg-white shadow-xs transition-all hover:border-[#C59B38] sm:basis-[46%] sm:rounded-2xl lg:basis-[31.8%]"
+                  >
+                    {cam.image_url ? (
+                      <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#F4EDF6]">
+                        <Image
+                          src={cam.image_url}
+                          alt={cam.image_alt || cam.name}
+                          fill
+                          sizes="(max-width: 640px) 74vw, (max-width: 1024px) 46vw, 31vw"
+                          className="object-cover transition-transform duration-500 group-hover:scale-105"
+                        />
                       </div>
                     ) : null}
-                    <a
-                      href={waHref(cam.name)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="focus-luxury mt-4 inline-flex min-h-[38px] items-center gap-1.5 font-body text-[11.5px] font-semibold uppercase tracking-[0.13em] text-[#3A0642] hover:text-[#9A7422]"
-                    >
-                      <SiWhatsapp className="h-3.5 w-3.5" aria-hidden />
-                      <span>Enquire on WhatsApp</span>
-                    </a>
-                  </div>
-                </div>
-              ))}
+                    <div className="flex min-w-0 flex-1 flex-col p-3 sm:p-5">
+                      <h3 className="font-heading text-[15px] font-bold leading-snug text-[#3A0642] sm:text-[19px]">{cam.name}</h3>
+                      <p className="mt-1 line-clamp-3 flex-1 font-body text-[11.5px] leading-snug text-[#5B4F5E] sm:mt-1.5 sm:line-clamp-none sm:text-[13.5px] sm:leading-relaxed">
+                        {cam.full_description}
+                      </p>
+                      {cam.benefits?.length ? (
+                        <div className="mt-2 flex flex-wrap gap-1.5 sm:mt-3">
+                          {cam.benefits.map((area) => (
+                            <span
+                              key={area}
+                              className="rounded-full border border-[#E6DCE8] bg-[#F4EDF6]/65 px-2 py-0.5 font-body text-[9.5px] text-[#3A0642] sm:px-2.5 sm:text-[11px]"
+                            >
+                              {area}
+                            </span>
+                          ))}
+                        </div>
+                      ) : null}
+                      <a
+                        href={waHref(cam.name)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="focus-luxury mt-2.5 inline-flex min-h-[30px] items-center gap-1.5 font-body text-[10px] font-semibold uppercase tracking-[0.1em] text-[#3A0642] hover:text-[#9A7422] sm:mt-4 sm:min-h-[38px] sm:text-[11.5px] sm:tracking-[0.13em]"
+                      >
+                        <SiWhatsapp className="h-3 w-3 shrink-0 sm:h-3.5 sm:w-3.5" aria-hidden />
+                        <span>Enquire on WhatsApp</span>
+                      </a>
+                    </div>
+                  </article>
+                ))}
+              </ElaraServiceRail>
             </div>
 
-            <div className="mt-6 rounded-xl border border-[#C59B38]/40 bg-[#F4EDF6]/70 px-4 py-3 font-body text-[12.5px] leading-relaxed text-[#3A0642]">
+            <div className="mt-4 rounded-xl border border-[#C59B38]/40 bg-[#F4EDF6]/70 px-3.5 py-2.5 font-body text-[11px] leading-relaxed text-[#3A0642] sm:mt-6 sm:px-4 sm:py-3 sm:text-[12.5px]">
               {camouCat.description}
             </div>
           </div>
@@ -530,103 +635,107 @@ export function ElaraExperience({
       {/* ===================================================================== */}
       <section
         id="elara-brow-beauty"
-        className="scroll-mt-[146px] border-y border-[#E6DCE8] bg-[#F4EDF6]/45 py-16 sm:scroll-mt-[158px] sm:py-20"
+        className="scroll-mt-[126px] border-y border-[#E6DCE8] bg-[#F4EDF6]/45 py-10 sm:scroll-mt-[152px] sm:py-20"
       >
-        <div className="container-luxury space-y-12">
+        <div className="container-luxury space-y-8 sm:space-y-12">
           {/* Brow Beauty */}
           <div>
-            <p className="font-body text-[11px] font-semibold uppercase tracking-[0.2em] text-[#9A7422]">
+            <p className="font-body text-[9.5px] font-semibold uppercase tracking-[0.16em] text-[#9A7422] sm:text-[11px] sm:tracking-[0.2em]">
               {browCat?.name || "Brow Beauty & Enhancement"}
             </p>
-            <h2 className="mt-1.5 font-heading text-[clamp(1.6rem,2.8vw,2.35rem)] font-bold text-[#3A0642]">
+            <h2 className="mt-1 font-heading text-[clamp(1.22rem,2.8vw,2.35rem)] font-bold text-[#3A0642] sm:mt-1.5">
               {browCat?.title}
             </h2>
-            <p className="mt-1.5 max-w-2xl font-body text-[14.5px] leading-relaxed text-[#5B4F5E]">
+            <p className="mt-1 max-w-2xl font-body text-[12px] leading-relaxed text-[#5B4F5E] sm:mt-1.5 sm:text-[14.5px]">
               {browCat?.description}
             </p>
-            <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2">
-              {byCat(browCat?.id).map((item) => (
-                <a
-                  key={item.id}
-                  href={waHref(item.name)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="focus-luxury group flex flex-col overflow-hidden rounded-2xl border border-[#E6DCE8] bg-white shadow-xs transition-all hover:border-[#C59B38] sm:flex-row"
-                >
-                  {item.image_url ? (
-                    <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden bg-[#F4EDF6] sm:aspect-auto sm:w-48">
-                      <Image
-                        src={item.image_url}
-                        alt={item.image_alt || item.name}
-                        fill
-                        sizes="(max-width: 640px) 100vw, 192px"
-                        className="object-cover transition-transform duration-500 group-hover:scale-105"
-                      />
+            <div className="mt-4 sm:mt-6">
+              <ElaraServiceRail itemCount={byCat(browCat?.id).length} railName="elara-brow-beauty">
+                {byCat(browCat?.id).map((item) => (
+                  <a
+                    key={item.id}
+                    href={waHref(item.name)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="focus-luxury group flex min-w-0 shrink-0 grow-0 snap-start basis-[78%] flex-col overflow-hidden rounded-xl border border-[#E6DCE8] bg-white shadow-xs transition-all hover:border-[#C59B38] sm:basis-[48.5%] sm:flex-row sm:rounded-2xl"
+                  >
+                    {item.image_url ? (
+                      <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden bg-[#F4EDF6] sm:aspect-auto sm:w-44 md:w-48">
+                        <Image
+                          src={item.image_url}
+                          alt={item.image_alt || item.name}
+                          fill
+                          sizes="(max-width: 640px) 78vw, 192px"
+                          className="object-cover transition-transform duration-500 group-hover:scale-105"
+                        />
+                      </div>
+                    ) : null}
+                    <div className="flex flex-1 flex-col justify-between p-3 sm:p-5">
+                      <div>
+                        <h3 className="font-heading text-[14.5px] font-bold leading-snug text-[#3A0642] sm:text-[19px]">{item.name}</h3>
+                        <p className="mt-1 line-clamp-3 font-body text-[11.5px] leading-snug text-[#5B4F5E] sm:mt-1.5 sm:line-clamp-none sm:text-[13.5px] sm:leading-relaxed">
+                          {item.full_description}
+                        </p>
+                      </div>
+                      <span className="mt-2.5 inline-flex items-center gap-1.5 font-body text-[10px] font-semibold uppercase tracking-[0.1em] text-[#3A0642] group-hover:text-[#9A7422] sm:mt-4 sm:text-[11.5px] sm:tracking-[0.13em]">
+                        <SiWhatsapp className="h-3 w-3 shrink-0 sm:h-3.5 sm:w-3.5" aria-hidden />
+                        <span>Enquire on WhatsApp</span>
+                      </span>
                     </div>
-                  ) : null}
-                  <div className="flex flex-1 flex-col justify-between p-5">
-                    <div>
-                      <h3 className="font-heading text-[19px] font-bold text-[#3A0642]">{item.name}</h3>
-                      <p className="mt-1.5 font-body text-[13.5px] leading-relaxed text-[#5B4F5E]">
-                        {item.full_description}
-                      </p>
-                    </div>
-                    <span className="mt-4 inline-flex items-center gap-1.5 font-body text-[11.5px] font-semibold uppercase tracking-[0.13em] text-[#3A0642] group-hover:text-[#9A7422]">
-                      <SiWhatsapp className="h-3.5 w-3.5" aria-hidden />
-                      <span>Enquire on WhatsApp</span>
-                    </span>
-                  </div>
-                </a>
-              ))}
+                  </a>
+                ))}
+              </ElaraServiceRail>
             </div>
           </div>
 
           {/* Lash Services */}
-          <div id="elara-lashes" className="scroll-mt-[146px] sm:scroll-mt-[158px]">
-            <p className="font-body text-[11px] font-semibold uppercase tracking-[0.2em] text-[#9A7422]">
+          <div id="elara-lashes" className="scroll-mt-[126px] sm:scroll-mt-[152px]">
+            <p className="font-body text-[9.5px] font-semibold uppercase tracking-[0.16em] text-[#9A7422] sm:text-[11px] sm:tracking-[0.2em]">
               {lashCat?.name || "Lash Services"}
             </p>
-            <h2 className="mt-1.5 font-heading text-[clamp(1.6rem,2.8vw,2.35rem)] font-bold text-[#3A0642]">
+            <h2 className="mt-1 font-heading text-[clamp(1.22rem,2.8vw,2.35rem)] font-bold text-[#3A0642] sm:mt-1.5">
               {lashCat?.title}
             </h2>
-            <p className="mt-1.5 max-w-2xl font-body text-[14.5px] leading-relaxed text-[#5B4F5E]">
+            <p className="mt-1 max-w-2xl font-body text-[12px] leading-relaxed text-[#5B4F5E] sm:mt-1.5 sm:text-[14.5px]">
               {lashCat?.description}
             </p>
 
-            <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {byCat(lashCat?.id).map((lash) => (
-                <a
-                  key={lash.id}
-                  href={waHref(lash.name)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="focus-luxury group flex flex-col overflow-hidden rounded-2xl border border-[#E6DCE8] bg-white shadow-xs transition-all hover:border-[#C59B38]"
-                >
-                  {lash.image_url ? (
-                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#F4EDF6]">
-                      <Image
-                        src={lash.image_url}
-                        alt={lash.image_alt || lash.name}
-                        fill
-                        sizes="(max-width: 768px) 100vw, 33vw"
-                        className="object-cover transition-transform duration-500 group-hover:scale-105"
-                      />
+            <div className="mt-4 sm:mt-6">
+              <ElaraServiceRail itemCount={byCat(lashCat?.id).length} railName="elara-lashes">
+                {byCat(lashCat?.id).map((lash) => (
+                  <a
+                    key={lash.id}
+                    href={waHref(lash.name)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="focus-luxury group flex min-w-0 shrink-0 grow-0 snap-start basis-[72%] flex-col overflow-hidden rounded-xl border border-[#E6DCE8] bg-white shadow-xs transition-all hover:border-[#C59B38] sm:basis-[45%] sm:rounded-2xl lg:basis-[31.5%]"
+                  >
+                    {lash.image_url ? (
+                      <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#F4EDF6]">
+                        <Image
+                          src={lash.image_url}
+                          alt={lash.image_alt || lash.name}
+                          fill
+                          sizes="(max-width: 640px) 72vw, (max-width: 1024px) 45vw, 31vw"
+                          className="object-cover transition-transform duration-500 group-hover:scale-105"
+                        />
+                      </div>
+                    ) : null}
+                    <div className="flex flex-1 flex-col p-3 sm:p-4">
+                      <h3 className="font-heading text-[14.5px] font-semibold leading-snug text-[#3A0642] sm:text-[17.5px]">
+                        {lash.name}
+                      </h3>
+                      <p className="mt-1 line-clamp-2 flex-1 font-body text-[11.5px] leading-snug text-[#5B4F5E] sm:line-clamp-none sm:text-[13px] sm:leading-relaxed">
+                        {lash.full_description}
+                      </p>
+                      <span className="mt-2.5 inline-flex items-center gap-1.5 font-body text-[10px] font-semibold uppercase tracking-[0.1em] text-[#3A0642] group-hover:text-[#9A7422] sm:mt-3 sm:text-[11px] sm:tracking-[0.13em]">
+                        <SiWhatsapp className="h-3 w-3 shrink-0 sm:h-3.5 sm:w-3.5" aria-hidden />
+                        <span>Enquire on WhatsApp</span>
+                      </span>
                     </div>
-                  ) : null}
-                  <div className="flex flex-1 flex-col p-4">
-                    <h3 className="font-heading text-[17.5px] font-semibold text-[#3A0642]">
-                      {lash.name}
-                    </h3>
-                    <p className="mt-1 flex-1 font-body text-[13px] leading-relaxed text-[#5B4F5E]">
-                      {lash.full_description}
-                    </p>
-                    <span className="mt-3 inline-flex items-center gap-1.5 font-body text-[11px] font-semibold uppercase tracking-[0.13em] text-[#3A0642] group-hover:text-[#9A7422]">
-                      <SiWhatsapp className="h-3.5 w-3.5" aria-hidden />
-                      <span>Enquire on WhatsApp</span>
-                    </span>
-                  </div>
-                </a>
-              ))}
+                  </a>
+                ))}
+              </ElaraServiceRail>
             </div>
           </div>
         </div>
@@ -636,52 +745,54 @@ export function ElaraExperience({
       {/* NAIL STUDIO — images + WhatsApp links on every card                   */}
       {/* ===================================================================== */}
       {nailCat ? (
-        <section id="elara-nails" className="scroll-mt-[146px] py-16 sm:scroll-mt-[158px] sm:py-20">
+        <section id="elara-nails" className="scroll-mt-[126px] py-10 sm:scroll-mt-[152px] sm:py-20">
           <div className="container-luxury">
             <FadeIn className="max-w-3xl">
-              <p className="font-body text-[11px] font-semibold uppercase tracking-[0.22em] text-[#9A7422]">
+              <p className="font-body text-[9.5px] font-semibold uppercase tracking-[0.16em] text-[#9A7422] sm:text-[11px] sm:tracking-[0.22em]">
                 {nailCat.name}
               </p>
-              <h2 className="mt-2 font-heading text-[clamp(1.85rem,3.2vw,2.6rem)] font-bold text-[#3A0642]">
+              <h2 className="mt-1 font-heading text-[clamp(1.25rem,3vw,2.6rem)] font-bold text-[#3A0642] sm:mt-2">
                 {nailCat.title}
               </h2>
-              <p className="mt-2.5 font-body text-[15px] leading-relaxed text-[#453949]">
+              <p className="mt-1.5 font-body text-[12px] leading-relaxed text-[#453949] sm:mt-2.5 sm:text-[15px]">
                 {nailCat.description}
               </p>
             </FadeIn>
 
-            <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-              {byCat(nailCat.id).map((nail) => (
-                <a
-                  key={nail.id}
-                  href={waHref(nail.name)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="focus-luxury group flex flex-col overflow-hidden rounded-2xl border border-[#E6DCE8] bg-white shadow-xs transition-all hover:border-[#C59B38]"
-                >
-                  {nail.image_url ? (
-                    <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#F4EDF6]">
-                      <Image
-                        src={nail.image_url}
-                        alt={nail.image_alt || nail.name}
-                        fill
-                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                        className="object-cover transition-transform duration-500 group-hover:scale-105"
-                      />
+            <div className="mt-4 sm:mt-8">
+              <ElaraServiceRail itemCount={byCat(nailCat.id).length} railName="elara-nails">
+                {byCat(nailCat.id).map((nail) => (
+                  <a
+                    key={nail.id}
+                    href={waHref(nail.name)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="focus-luxury group flex min-w-0 shrink-0 grow-0 snap-start basis-[70%] flex-col overflow-hidden rounded-xl border border-[#E6DCE8] bg-white shadow-xs transition-all hover:border-[#C59B38] sm:basis-[44%] sm:rounded-2xl lg:basis-[31%] xl:basis-[24%]"
+                  >
+                    {nail.image_url ? (
+                      <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#F4EDF6]">
+                        <Image
+                          src={nail.image_url}
+                          alt={nail.image_alt || nail.name}
+                          fill
+                          sizes="(max-width: 640px) 70vw, (max-width: 1024px) 44vw, 24vw"
+                          className="object-cover transition-transform duration-500 group-hover:scale-105"
+                        />
+                      </div>
+                    ) : null}
+                    <div className="flex flex-1 flex-col p-3 sm:p-4">
+                      <h3 className="font-heading text-[14.5px] font-bold leading-snug text-[#3A0642] sm:text-[17px]">{nail.name}</h3>
+                      <p className="mt-1 line-clamp-2 flex-1 font-body text-[11.5px] leading-snug text-[#5B4F5E] sm:line-clamp-none sm:text-[12.5px] sm:leading-relaxed">
+                        {nail.full_description}
+                      </p>
+                      <span className="mt-2.5 inline-flex items-center gap-1.5 font-body text-[10px] font-semibold uppercase tracking-[0.1em] text-[#3A0642] group-hover:text-[#9A7422] sm:mt-3 sm:text-[11px] sm:tracking-[0.13em]">
+                        <SiWhatsapp className="h-3 w-3 shrink-0 sm:h-3.5 sm:w-3.5" aria-hidden />
+                        <span>Enquire on WhatsApp</span>
+                      </span>
                     </div>
-                  ) : null}
-                  <div className="flex flex-1 flex-col p-4">
-                    <h3 className="font-heading text-[17px] font-bold text-[#3A0642]">{nail.name}</h3>
-                    <p className="mt-1 flex-1 font-body text-[12.5px] leading-relaxed text-[#5B4F5E]">
-                      {nail.full_description}
-                    </p>
-                    <span className="mt-3 inline-flex items-center gap-1.5 font-body text-[11px] font-semibold uppercase tracking-[0.13em] text-[#3A0642] group-hover:text-[#9A7422]">
-                      <SiWhatsapp className="h-3.5 w-3.5" aria-hidden />
-                      <span>Enquire on WhatsApp</span>
-                    </span>
-                  </div>
-                </a>
-              ))}
+                  </a>
+                ))}
+              </ElaraServiceRail>
             </div>
           </div>
         </section>
@@ -693,23 +804,23 @@ export function ElaraExperience({
       {handFootCat ? (
         <section
           id="elara-hand-foot"
-          className="scroll-mt-[146px] border-y border-[#E6DCE8] bg-[#F4EDF6]/55 py-16 sm:scroll-mt-[158px] sm:py-20"
+          className="scroll-mt-[126px] border-y border-[#E6DCE8] bg-[#F4EDF6]/55 py-10 sm:scroll-mt-[152px] sm:py-20"
         >
           <div className="container-luxury">
-            <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+            <div className="grid grid-cols-1 items-center gap-4 sm:gap-8 lg:grid-cols-12">
               <div className="lg:col-span-7">
-                <p className="font-body text-[11px] font-semibold uppercase tracking-[0.22em] text-[#9A7422]">
+                <p className="font-body text-[9.5px] font-semibold uppercase tracking-[0.16em] text-[#9A7422] sm:text-[11px] sm:tracking-[0.22em]">
                   {handFootCat.name}
                 </p>
-                <h2 className="mt-2 font-heading text-[clamp(1.85rem,3.2vw,2.6rem)] font-bold text-[#3A0642]">
+                <h2 className="mt-1 font-heading text-[clamp(1.25rem,3vw,2.6rem)] font-bold text-[#3A0642] sm:mt-2">
                   {handFootCat.title}
                 </h2>
-                <p className="mt-3 font-body text-[15px] leading-[1.8] text-[#453949]">
+                <p className="mt-2 font-body text-[12px] leading-[1.6] text-[#453949] sm:mt-3 sm:text-[15px] sm:leading-[1.8]">
                   At Mayon Elara, we go beyond conventional manicure and pedicure services with specialised hand and foot-care protocols focused on nail bed health, cuticle care, heel restoration and overall maintenance.
                 </p>
               </div>
               <div className="lg:col-span-5">
-                <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-[#C59B38]/35 shadow-md">
+                <div className="relative aspect-[16/9] overflow-hidden rounded-2xl border border-[#C59B38]/35 shadow-md sm:aspect-[4/3] sm:rounded-3xl">
                   <Image
                     src="https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/elara/elara-hand-foot.jpg"
                     alt="Heel Regeneresis Protocol and specialised hand & foot restoration ritual suite"
@@ -721,69 +832,107 @@ export function ElaraExperience({
               </div>
             </div>
 
-            {subsByCat(handFootCat.id).map((sub) => (
-              <div key={sub.id} className="mt-10">
-                <h3 className="font-heading text-[22px] font-bold text-[#3A0642]">{sub.name}</h3>
-                <div className="mt-4 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                  {bySub(sub.id).map((item) => (
-                    <div
-                      key={item.id}
-                      className={cn(
-                        "group flex flex-col overflow-hidden rounded-2xl border border-[#E6DCE8] bg-white shadow-xs transition-all hover:border-[#C59B38]",
-                        item.benefits?.length ? "sm:col-span-2 lg:col-span-3" : ""
-                      )}
-                    >
-                      {item.image_url && !item.benefits?.length ? (
-                        <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#F4EDF6]">
-                          <Image
-                            src={item.image_url}
-                            alt={item.image_alt || item.name}
-                            fill
-                            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                            className="object-cover transition-transform duration-500 group-hover:scale-105"
-                          />
-                        </div>
-                      ) : null}
-                      <div className="flex flex-1 flex-col p-6">
-                        {item.badge ? (
-                          <span className="inline-block w-fit rounded-full bg-[#3A0642]/10 px-3 py-1 font-body text-[10px] font-semibold uppercase tracking-[0.14em] text-[#3A0642]">
-                            {item.badge}
-                          </span>
-                        ) : null}
-                        <h4 className="mt-3 font-heading text-[20px] font-bold text-[#3A0642]">
-                          {item.name}
-                        </h4>
-                        <p className="mt-2 flex-1 font-body text-[14px] leading-relaxed text-[#5B4F5E]">
-                          {item.full_description}
-                        </p>
-                        {item.benefits?.length ? (
-                          <ul className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
-                            {item.benefits.map((b) => (
+            {subsByCat(handFootCat.id).map((sub) => {
+              const subItems = bySub(sub.id);
+              const railCards = subItems.filter((item) => !item.benefits?.length);
+              const wideCards = subItems.filter((item) => Boolean(item.benefits?.length));
+
+              return (
+                <div key={sub.id} className="mt-6 sm:mt-10">
+                  <h3 className="font-heading text-[16.5px] font-bold text-[#3A0642] sm:text-[22px]">{sub.name}</h3>
+
+                  {railCards.length > 0 ? (
+                    <div className="mt-3 sm:mt-4">
+                      <ElaraServiceRail itemCount={railCards.length} railName={`elara-${sub.slug}`}>
+                        {railCards.map((item) => (
+                          <article
+                            key={item.id}
+                            className="group flex min-w-0 shrink-0 grow-0 snap-start basis-[74%] flex-col overflow-hidden rounded-xl border border-[#E6DCE8] bg-white shadow-xs transition-all hover:border-[#C59B38] sm:basis-[46%] sm:rounded-2xl lg:basis-[31.8%]"
+                          >
+                            {item.image_url ? (
+                              <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#F4EDF6]">
+                                <Image
+                                  src={item.image_url}
+                                  alt={item.image_alt || item.name}
+                                  fill
+                                  sizes="(max-width: 640px) 74vw, (max-width: 1024px) 46vw, 31vw"
+                                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                                />
+                              </div>
+                            ) : null}
+                            <div className="flex min-w-0 flex-1 flex-col p-3 sm:p-6">
+                              {item.badge ? (
+                                <span className="inline-block w-fit rounded-full bg-[#3A0642]/10 px-2.5 py-0.5 font-body text-[8.5px] font-semibold uppercase tracking-[0.1em] text-[#3A0642] sm:px-3 sm:py-1 sm:text-[10px] sm:tracking-[0.14em]">
+                                  {item.badge}
+                                </span>
+                              ) : null}
+                              <h4 className="mt-1.5 font-heading text-[15px] font-bold leading-snug text-[#3A0642] sm:mt-3 sm:text-[20px]">
+                                {item.name}
+                              </h4>
+                              <p className="mt-1 line-clamp-3 flex-1 font-body text-[11.5px] leading-snug text-[#5B4F5E] sm:mt-2 sm:line-clamp-none sm:text-[14px] sm:leading-relaxed">
+                                {item.full_description}
+                              </p>
+                              <a
+                                href={waHref(item.name)}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="focus-luxury mt-2.5 inline-flex min-h-[30px] items-center gap-1.5 font-body text-[10px] font-semibold uppercase tracking-[0.1em] text-[#3A0642] hover:text-[#9A7422] sm:mt-4 sm:min-h-[38px] sm:text-[11.5px] sm:tracking-[0.13em]"
+                              >
+                                <SiWhatsapp className="h-3 w-3 shrink-0 sm:h-3.5 sm:w-3.5" aria-hidden />
+                                <span>Enquire on WhatsApp</span>
+                              </a>
+                            </div>
+                          </article>
+                        ))}
+                      </ElaraServiceRail>
+                    </div>
+                  ) : null}
+
+                  {wideCards.length > 0 ? (
+                    <div className="mt-3 space-y-3 sm:mt-4 sm:space-y-4">
+                      {wideCards.map((item) => (
+                        <div
+                          key={item.id}
+                          className="flex flex-col overflow-hidden rounded-xl border border-[#E6DCE8] bg-white p-3.5 shadow-xs sm:rounded-2xl sm:p-6"
+                        >
+                          {item.badge ? (
+                            <span className="inline-block w-fit rounded-full bg-[#3A0642]/10 px-2.5 py-0.5 font-body text-[8.5px] font-semibold uppercase tracking-[0.1em] text-[#3A0642] sm:px-3 sm:py-1 sm:text-[10px] sm:tracking-[0.14em]">
+                              {item.badge}
+                            </span>
+                          ) : null}
+                          <h4 className="mt-1.5 font-heading text-[15px] font-bold leading-snug text-[#3A0642] sm:mt-3 sm:text-[20px]">
+                            {item.name}
+                          </h4>
+                          <p className="mt-1 font-body text-[11.5px] leading-snug text-[#5B4F5E] sm:mt-2 sm:text-[14px] sm:leading-relaxed">
+                            {item.full_description}
+                          </p>
+                          <ul className="mt-2.5 grid grid-cols-1 gap-1.5 sm:mt-4 sm:grid-cols-2 sm:gap-2 lg:grid-cols-3">
+                            {(item.benefits ?? []).map((b) => (
                               <li
                                 key={b}
-                                className="flex items-center gap-2 font-body text-[13.5px] font-medium text-[#3A0642]"
+                                className="flex items-center gap-1.5 font-body text-[11.5px] font-medium text-[#3A0642] sm:gap-2 sm:text-[13.5px]"
                               >
-                                <AppIcon name="CheckCircle2" className="h-4 w-4 text-[#C59B38]" />
+                                <AppIcon name="CheckCircle2" className="h-3.5 w-3.5 shrink-0 text-[#C59B38] sm:h-4 sm:w-4" />
                                 <span>{b}</span>
                               </li>
                             ))}
                           </ul>
-                        ) : null}
-                        <a
-                          href={waHref(item.name)}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="focus-luxury mt-4 inline-flex min-h-[38px] items-center gap-1.5 font-body text-[11.5px] font-semibold uppercase tracking-[0.13em] text-[#3A0642] hover:text-[#9A7422]"
-                        >
-                          <SiWhatsapp className="h-3.5 w-3.5" aria-hidden />
-                          <span>Enquire on WhatsApp</span>
-                        </a>
-                      </div>
+                          <a
+                            href={waHref(item.name)}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="focus-luxury mt-3 inline-flex min-h-[30px] w-fit items-center gap-1.5 font-body text-[10px] font-semibold uppercase tracking-[0.1em] text-[#3A0642] hover:text-[#9A7422] sm:mt-4 sm:min-h-[38px] sm:text-[11.5px] sm:tracking-[0.13em]"
+                          >
+                            <SiWhatsapp className="h-3 w-3 shrink-0 sm:h-3.5 sm:w-3.5" aria-hidden />
+                            <span>Enquire on WhatsApp</span>
+                          </a>
+                        </div>
+                      ))}
                     </div>
-                  ))}
+                  ) : null}
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </section>
       ) : null}
@@ -792,28 +941,28 @@ export function ElaraExperience({
       {/* 9. WHY CHOOSE MAYON ELARA                                             */}
       {/* ===================================================================== */}
       {whyChoose ? (
-        <section className="py-10 sm:py-16 lg:py-20">
+        <section className="py-8 sm:py-16 lg:py-20">
           <div className="container-luxury">
             <FadeIn className="max-w-3xl">
-              <p className="font-body text-[10px] font-semibold uppercase tracking-[0.18em] text-[#9A7422] sm:text-[11px] sm:tracking-[0.22em]">
+              <p className="font-body text-[9.5px] font-semibold uppercase tracking-[0.16em] text-[#9A7422] sm:text-[11px] sm:tracking-[0.22em]">
                 9. {whyChoose.eyebrow}
               </p>
-              <h2 className="mt-1.5 font-heading text-[clamp(1.375rem,3vw,2.6rem)] font-bold text-[#3A0642] sm:mt-2">
+              <h2 className="mt-1 font-heading text-[clamp(1.22rem,3vw,2.6rem)] font-bold text-[#3A0642] sm:mt-2">
                 {whyChoose.title}
               </h2>
-              <p className="mt-1.5 font-body text-[13.5px] text-[#5B4F5E] sm:mt-2 sm:text-[15px]">{whyChoose.description}</p>
+              <p className="mt-1 font-body text-[12px] text-[#5B4F5E] sm:mt-2 sm:text-[15px]">{whyChoose.description}</p>
             </FadeIn>
 
-            <StaggerContainer className="mt-5 grid grid-cols-1 gap-2.5 sm:mt-8 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
+            <StaggerContainer className="mt-4 grid grid-cols-1 gap-2 sm:mt-8 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
               {whyChoose.items.map((item) => (
                 <StaggerItem
                   key={item.id}
-                  className="flex items-center gap-3 rounded-xl border border-[#E6DCE8] bg-white p-3.5 shadow-xs sm:items-start sm:gap-3.5 sm:rounded-2xl sm:p-5"
+                  className="flex flex-row items-center gap-3 rounded-xl border border-[#E6DCE8] bg-white px-3.5 py-2.5 shadow-xs sm:items-start sm:gap-3.5 sm:rounded-2xl sm:p-5"
                 >
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#F4EDF6] text-[#3A0642] sm:h-10 sm:w-10">
-                    <AppIcon name={item.icon_name || "Sparkles"} className="h-4 w-4 sm:h-5 sm:w-5" />
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#F4EDF6] text-[#3A0642] sm:h-10 sm:w-10 sm:rounded-xl">
+                    <AppIcon name={item.icon_name || "Sparkles"} className="h-3.5 w-3.5 sm:h-5 sm:w-5" />
                   </span>
-                  <p className="font-heading text-[14.5px] font-semibold leading-snug text-[#3A0642] sm:pt-1 sm:text-[17px]">
+                  <p className="font-heading text-[12.5px] font-semibold leading-snug text-[#3A0642] sm:pt-1 sm:text-[17px]">
                     {item.title}
                   </p>
                 </StaggerItem>
@@ -863,26 +1012,26 @@ export function ElaraExperience({
       {/* ===================================================================== */}
       <section
         id="elara-booking"
-        className="border-t border-[#E6DCE8] bg-gradient-to-b from-[#F4EDF6]/65 to-[#FCFBF8] py-16 sm:py-20"
+        className="scroll-mt-[126px] border-t border-[#E6DCE8] bg-gradient-to-b from-[#F4EDF6]/65 to-[#FCFBF8] py-10 sm:scroll-mt-[152px] sm:py-20"
       >
-        <div className="container-luxury grid grid-cols-1 gap-10 lg:grid-cols-12">
-          <div className="space-y-6 lg:col-span-5">
+        <div className="container-luxury grid grid-cols-1 gap-5 sm:gap-10 lg:grid-cols-12">
+          <div className="space-y-4 sm:space-y-6 lg:col-span-5">
             <div>
-              <p className="font-body text-[11px] font-semibold uppercase tracking-[0.22em] text-[#9A7422]">
+              <p className="font-body text-[9.5px] font-semibold uppercase tracking-[0.16em] text-[#9A7422] sm:text-[11px] sm:tracking-[0.22em]">
                 10. {bookingSec?.eyebrow || "How To Book"}
               </p>
-              <h2 className="mt-2 font-heading text-[clamp(1.85rem,3vw,2.5rem)] font-bold text-[#3A0642]">
+              <h2 className="mt-1 font-heading text-[clamp(1.25rem,3vw,2.5rem)] font-bold text-[#3A0642] sm:mt-2">
                 {bookingSec?.title || "Your Beauty Appointment Starts Here"}
               </h2>
-              <p className="mt-3 font-body text-[14.5px] leading-relaxed text-[#453949]">
+              <p className="mt-2 font-body text-[12px] leading-relaxed text-[#453949] sm:mt-3 sm:text-[14.5px]">
                 {bookingSec?.description}
               </p>
             </div>
 
-            <ol className="space-y-2.5 rounded-2xl border border-[#E6DCE8] bg-white p-5">
+            <ol className="space-y-2 rounded-xl border border-[#E6DCE8] bg-white p-3.5 sm:space-y-2.5 sm:rounded-2xl sm:p-5">
               {(bookingSec?.items ?? []).map((step, i) => (
-                <li key={step.id} className="flex items-start gap-3 font-body text-[13.5px] text-[#3A0642]">
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#3A0642] text-[11px] font-bold text-[#F9E3A1]">
+                <li key={step.id} className="flex items-start gap-2.5 font-body text-[12px] text-[#3A0642] sm:gap-3 sm:text-[13.5px]">
+                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#3A0642] text-[10px] font-bold text-[#F9E3A1] sm:h-6 sm:w-6 sm:text-[11px]">
                     {i + 1}
                   </span>
                   <span className="pt-0.5">{step.title}</span>
@@ -891,67 +1040,67 @@ export function ElaraExperience({
             </ol>
 
             {bookingSec?.subtitle ? (
-              <p className="rounded-xl border border-[#C59B38]/40 bg-white px-4 py-3 font-body text-[12.5px] text-[#5B4F5E]">
+              <p className="rounded-xl border border-[#C59B38]/40 bg-white px-3.5 py-2.5 font-body text-[11px] text-[#5B4F5E] sm:px-4 sm:py-3 sm:text-[12.5px]">
                 {bookingSec.subtitle}
               </p>
             ) : null}
 
             {/* Contact Card */}
-            <div className="rounded-2xl border border-[#3A0642]/20 bg-[#240329] p-6 text-[#FCFBF8]">
-              <p className="font-body text-[11px] font-semibold uppercase tracking-[0.2em] text-[#D6B463]">
+            <div className="rounded-xl border border-[#3A0642]/20 bg-[#240329] p-4 text-[#FCFBF8] sm:rounded-2xl sm:p-6">
+              <p className="font-body text-[9.5px] font-semibold uppercase tracking-[0.16em] text-[#D6B463] sm:text-[11px] sm:tracking-[0.2em]">
                 Mayon Elara Studio Contact
               </p>
-              <p className="mt-1 font-heading text-[22px] font-bold">MAYON ELARA</p>
-              <p className="font-body text-[12px] uppercase tracking-[0.16em] text-[#D6B463]">
+              <p className="mt-1 font-heading text-[18px] font-bold sm:text-[22px]">MAYON ELARA</p>
+              <p className="font-body text-[10.5px] uppercase tracking-[0.14em] text-[#D6B463] sm:text-[12px] sm:tracking-[0.16em]">
                 Nails. Brows. Lashes.
               </p>
-              <ul className="mt-4 space-y-2.5 font-body text-[13.5px] text-white/90">
-                <li className="flex items-start gap-2.5">
-                  <AppIcon name="MapPin" className="mt-0.5 h-4 w-4 text-[#D6B463]" />
+              <ul className="mt-3 space-y-2 font-body text-[12px] text-white/90 sm:mt-4 sm:space-y-2.5 sm:text-[13.5px]">
+                <li className="flex items-start gap-2 sm:gap-2.5">
+                  <AppIcon name="MapPin" className="mt-0.5 h-3.5 w-3.5 text-[#D6B463] sm:h-4 sm:w-4" />
                   <span>{settings.address}</span>
                 </li>
                 <li>
-                  <a href={`tel:${settings.phone}`} className="inline-flex items-center gap-2.5 hover:text-[#D6B463]">
-                    <AppIcon name="Phone" className="h-4 w-4 text-[#D6B463]" />
+                  <a href={`tel:${settings.phone}`} className="inline-flex items-center gap-2 hover:text-[#D6B463] sm:gap-2.5">
+                    <AppIcon name="Phone" className="h-3.5 w-3.5 text-[#D6B463] sm:h-4 sm:w-4" />
                     <span>{settings.phone_display}</span>
                   </a>
                 </li>
-                <li className="flex items-center gap-2.5">
-                  <AppIcon name="Clock" className="h-4 w-4 text-[#D6B463]" />
+                <li className="flex items-center gap-2 sm:gap-2.5">
+                  <AppIcon name="Clock" className="h-3.5 w-3.5 text-[#D6B463] sm:h-4 sm:w-4" />
                   <span>{settings.clinic_hours}</span>
                 </li>
               </ul>
 
               {validSocials.length > 0 ? (
-                <div className="mt-4 flex flex-wrap gap-2 pt-2">
+                <div className="mt-3 flex flex-wrap gap-2 pt-1.5 sm:mt-4 sm:pt-2">
                   {validSocials.map((s, idx) => (
                     <a
                       key={idx}
                       href={sanitizeUrl(s.url)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-full border border-[#C59B38]/40 bg-[#3A0642] px-3 py-1.5 font-body text-[11px] text-white hover:bg-[#C59B38] hover:text-[#240329]"
+                      className="inline-flex items-center gap-1.5 rounded-full border border-[#C59B38]/40 bg-[#3A0642] px-3 py-1 font-body text-[10px] text-white hover:bg-[#C59B38] hover:text-[#240329] sm:py-1.5 sm:text-[11px]"
                     >
-                      <SiInstagram className="h-3.5 w-3.5" aria-hidden />
+                      <SiInstagram className="h-3 w-3 sm:h-3.5 sm:w-3.5" aria-hidden />
                       <span>{s.label}</span>
                     </a>
                   ))}
                 </div>
               ) : null}
 
-              <div className="mt-5 flex flex-wrap gap-2.5">
+              <div className="mt-4 flex flex-wrap gap-2 sm:mt-5 sm:gap-2.5">
                 <a
                   href={settings.maps_url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-white/25 px-4 py-2 font-body text-[11px] font-semibold uppercase tracking-[0.12em] text-white hover:bg-white/10"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-white/25 px-3.5 py-1.5 font-body text-[10px] font-semibold uppercase tracking-[0.1em] text-white hover:bg-white/10 sm:px-4 sm:py-2 sm:text-[11px] sm:tracking-[0.12em]"
                 >
                   <span>Find Our Location</span>
-                  <AppIcon name="ExternalLink" className="h-3.5 w-3.5" />
+                  <AppIcon name="ExternalLink" className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
                 </a>
                 <Link
                   href="#elara-services"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[#C59B38]/50 px-4 py-2 font-body text-[11px] font-semibold uppercase tracking-[0.12em] text-[#F9E3A1] hover:bg-white/10"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#C59B38]/50 px-3.5 py-1.5 font-body text-[10px] font-semibold uppercase tracking-[0.1em] text-[#F9E3A1] hover:bg-white/10 sm:px-4 sm:py-2 sm:text-[11px] sm:tracking-[0.12em]"
                 >
                   <span>Explore Our Treatments</span>
                 </Link>
@@ -975,12 +1124,12 @@ export function ElaraExperience({
         </div>
 
         {/* Brand Closing Statement */}
-        <div className="container-luxury mt-14">
-          <div className="rounded-3xl border border-[#C59B38]/40 bg-[#3A0642] px-6 py-10 text-center text-[#FCFBF8] shadow-[0_20px_50px_rgba(58,6,66,0.2)]">
-            <p className="font-logo text-[24px] font-bold tracking-[0.1em] sm:text-[28px]">
+        <div className="container-luxury mt-8 sm:mt-14">
+          <div className="rounded-2xl border border-[#C59B38]/40 bg-[#3A0642] px-5 py-7 text-center text-[#FCFBF8] shadow-[0_16px_40px_rgba(58,6,66,0.2)] sm:rounded-3xl sm:px-6 sm:py-10">
+            <p className="font-logo text-[18px] font-bold tracking-[0.1em] sm:text-[28px]">
               MAYON ELARA
             </p>
-            <p className="mt-2 font-heading text-[20px] italic text-[#F9E3A1] sm:text-[24px]">
+            <p className="mt-1.5 font-heading text-[15px] italic text-[#F9E3A1] sm:mt-2 sm:text-[24px]">
               You are beauty, beautifully detailed.
             </p>
           </div>

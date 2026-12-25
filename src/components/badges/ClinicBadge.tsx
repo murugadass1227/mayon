@@ -31,12 +31,12 @@ export function ClinicBadge({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-body text-[11px] font-semibold tracking-[0.12em] uppercase",
+        "inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 font-body text-[9.5px] font-semibold uppercase tracking-[0.09em] sm:gap-1.5 sm:px-3 sm:py-1 sm:text-[11px] sm:tracking-[0.12em]",
         variantClasses[variant],
         className
       )}
     >
-      {icon ? <AppIcon name={icon} className="h-3.5 w-3.5 shrink-0" strokeWidth={2} /> : null}
+      {icon ? <AppIcon name={icon} className="h-3 w-3 shrink-0 sm:h-3.5 sm:w-3.5" strokeWidth={2} /> : null}
       <span>{children}</span>
     </span>
   );

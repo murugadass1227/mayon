@@ -171,27 +171,27 @@ export function EnquiryPopupModal({
             theme.surface
           )}
         >
-          <div className={cn("relative px-5 py-4 text-white sm:px-6", theme.headerBg)}>
+          <div className={cn("relative px-4 py-3 text-white sm:px-6 sm:py-4", theme.headerBg)}>
             <Dialog.Close
               aria-label="Close enquiry popup"
-              className="focus-luxury absolute right-3.5 top-3.5 inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/15 text-white transition-colors hover:bg-white/25"
+              className="focus-luxury absolute right-3 top-3 inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/15 text-white transition-colors hover:bg-white/25 sm:right-3.5 sm:top-3.5 sm:h-9 sm:w-9"
             >
               <AppIcon name="X" className="h-4 w-4" />
             </Dialog.Close>
-            <p className={cn("font-body text-[10px] font-semibold uppercase tracking-[0.2em]", theme.badge)}>
+            <p className={cn("font-body text-[9.5px] font-semibold uppercase tracking-[0.18em] sm:text-[10px] sm:tracking-[0.2em]", theme.badge)}>
               Quick WhatsApp Enquiry
             </p>
-            <Dialog.Title className="mt-1 pr-8 font-heading text-[22px] font-semibold leading-tight text-white">
+            <Dialog.Title className="mt-0.5 pr-8 font-heading text-[18px] font-semibold leading-tight text-white sm:mt-1 sm:text-[22px]">
               {activeBrand === "academy"
                 ? "Enquire About PMU Courses"
                 : "Book Your Appointment"}
             </Dialog.Title>
-            <Dialog.Description className="mt-1 font-body text-[12px] text-white/80">
+            <Dialog.Description className="mt-0.5 font-body text-[11px] text-white/80 sm:mt-1 sm:text-[12px]">
               {theme.subtitle}
             </Dialog.Description>
           </div>
 
-          <form onSubmit={handleSubmit} noValidate className="space-y-3.5 p-5 sm:p-6">
+          <form onSubmit={handleSubmit} noValidate className="space-y-2.5 p-4 sm:space-y-3.5 sm:p-6">
             {error ? (
               <div
                 role="alert"

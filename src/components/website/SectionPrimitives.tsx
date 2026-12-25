@@ -29,14 +29,14 @@ export function SectionEyebrow({
   return (
     <div
       className={cn(
-        "flex items-center gap-3",
+        "flex items-center gap-2 sm:gap-3",
         centered && "justify-center",
         className
       )}
     >
-      <span className={cn("block h-px w-8 shrink-0", lineClass)} aria-hidden />
+      <span className={cn("block h-px w-5 shrink-0 sm:w-8", lineClass)} aria-hidden />
       <p className={cn("label-luxury", textTone)}>{children}</p>
-      {centered ? <span className={cn("block h-px w-8 shrink-0", lineClass)} aria-hidden /> : null}
+      {centered ? <span className={cn("block h-px w-5 shrink-0 sm:w-8", lineClass)} aria-hidden /> : null}
     </div>
   );
 }
@@ -68,9 +68,9 @@ export function SectionHeader({
       <SectionEyebrow centered={centered} tone={tone}>
         {eyebrow}
       </SectionEyebrow>
-      <h2 className={cn("heading-section mt-3.5", titleClassName)}>{title}</h2>
+      <h2 className={cn("heading-section mt-2 sm:mt-3.5", titleClassName)}>{title}</h2>
       {description ? (
-        <p className="mt-4 font-body text-[15px] leading-[1.78] text-[#6B7069] sm:text-[16px]">
+        <p className="mt-2 font-body text-[12.5px] leading-[1.6] text-[#6B7069] sm:mt-4 sm:text-[15.5px] sm:leading-[1.78]">
           {description}
         </p>
       ) : null}
@@ -104,7 +104,7 @@ export function BookTreatmentButton({
       target="_blank"
       rel="noopener noreferrer"
       className={cn(
-        "btn-luxury btn-luxury-primary focus-luxury group/btn inline-flex w-fit px-5 py-2.5 text-[12px]",
+        "btn-luxury btn-luxury-primary focus-luxury group/btn inline-flex w-fit px-4 py-2 text-[10.5px] sm:px-5 sm:py-2.5 sm:text-[12px]",
         className
       )}
     >

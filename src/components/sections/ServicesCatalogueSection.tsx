@@ -41,9 +41,9 @@ function TreatmentCard({
   const mediaAlt = treatment.image_alt || `${treatment.name} at ${settings.clinic_name}`;
 
   return (
-    <article className="card-luxury card-luxury-hover group flex h-full flex-col overflow-hidden sm:flex-row">
+    <article className="card-luxury card-luxury-hover group flex h-full flex-row overflow-hidden">
       {mediaSrc ? (
-        <div className="relative aspect-[16/9] max-h-[175px] w-full shrink-0 overflow-hidden bg-[#E1E8DF] sm:aspect-auto sm:max-h-none sm:w-[40%] sm:min-h-[230px]">
+        <div className="relative min-h-[112px] w-[98px] shrink-0 overflow-hidden bg-[#E1E8DF] sm:w-[40%] sm:min-h-[230px]">
           {isVideoAsset(mediaSrc) ? (
             <video
               src={mediaSrc}
@@ -59,7 +59,7 @@ function TreatmentCard({
               src={mediaSrc}
               alt={mediaAlt}
               fill
-              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 40vw, 320px"
+              sizes="(max-width: 640px) 104px, (max-width: 1024px) 40vw, 320px"
               className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
             />
           )}
@@ -68,30 +68,32 @@ function TreatmentCard({
             aria-hidden
           />
           {treatment.badge ? (
-            <div className="absolute left-3 top-3 z-[1]">
+            <div className="absolute left-1.5 top-1.5 z-[1] hidden sm:left-3 sm:top-3 sm:block">
               <ClinicBadge variant="ivory">{treatment.badge}</ClinicBadge>
             </div>
           ) : null}
         </div>
       ) : null}
 
-      <div className="flex min-w-0 flex-1 flex-col justify-between p-4 sm:p-6">
+      <div className="flex min-w-0 flex-1 flex-col justify-between p-3 sm:p-6">
         <div>
-          <div className="flex flex-wrap items-center gap-2">
-            <h4 className="font-heading text-[17px] font-semibold leading-snug tracking-[-0.02em] text-[#262724] sm:text-[20px]">
+          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+            <h4 className="font-heading text-[14px] font-semibold leading-snug tracking-[-0.015em] text-[#262724] sm:text-[20px] sm:tracking-[-0.02em]">
               {treatment.name}
             </h4>
-            {!mediaSrc && treatment.badge ? (
-              <ClinicBadge variant="sage">{treatment.badge}</ClinicBadge>
+            {treatment.badge ? (
+              <ClinicBadge variant="sage" className={mediaSrc ? "sm:hidden" : undefined}>
+                {treatment.badge}
+              </ClinicBadge>
             ) : null}
           </div>
-          <div className="divider-gold mt-2.5 max-w-[44px] sm:mt-3" aria-hidden />
-          <p className="mt-2.5 font-body text-[13px] leading-[1.64] text-[#6B7069] sm:mt-3.5 sm:text-[14px] sm:leading-[1.76]">
+          <div className="divider-gold mt-1.5 max-w-[36px] sm:mt-3 sm:max-w-[44px]" aria-hidden />
+          <p className="mt-1.5 line-clamp-3 font-body text-[11px] leading-[1.52] text-[#6B7069] sm:mt-3.5 sm:line-clamp-none sm:text-[14px] sm:leading-[1.76]">
             {treatment.full_description}
           </p>
 
           {treatment.benefits?.length > 0 ? (
-            <ul className="mt-3 space-y-1 border-t border-[#DDDCD5] pt-2.5 sm:mt-4 sm:space-y-1.5 sm:pt-3">
+            <ul className="mt-2 hidden space-y-1 border-t border-[#DDDCD5] pt-2 sm:mt-4 sm:block sm:space-y-1.5 sm:pt-3">
               {treatment.benefits.map((b) => (
                 <li
                   key={b}
@@ -110,7 +112,7 @@ function TreatmentCard({
           whatsappUrl={settings.whatsapp_url}
           clinicName={settings.clinic_name}
           customMessage={treatment.whatsapp_message}
-          className="mt-5"
+          className="mt-2.5 self-start sm:mt-5"
         />
       </div>
     </article>
@@ -183,11 +185,11 @@ export function ServicesCatalogueSection({
   return (
     <>
       {/* Sticky Category Navigation */}
-      <div className="sticky top-[70px] z-40 border-b border-[#DDDCD5] bg-[#F8F5EF]/95 backdrop-blur-md sm:top-[84px]">
+      <div className="sticky top-[60px] z-40 border-b border-[#DDDCD5] bg-[#F8F5EF]/95 backdrop-blur-md sm:top-[78px]">
         <div className="container-luxury">
           <nav
             aria-label="Service categories"
-            className="no-scrollbar flex touch-pan-x items-center gap-2 overflow-x-auto overscroll-x-contain py-2.5 sm:py-3"
+            className="no-scrollbar flex touch-pan-x items-center gap-1.5 overflow-x-auto overscroll-x-contain py-2 sm:gap-2 sm:py-3"
           >
             {categories.map((cat) => {
               const isActive = activeAnchor === cat.anchor_id;
@@ -198,22 +200,22 @@ export function ServicesCatalogueSection({
                   onClick={onTabClick(cat.anchor_id)}
                   aria-current={isActive ? "true" : undefined}
                   className={cn(
-                    "focus-luxury inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-full border px-4 py-1.5 font-body text-[12px] font-medium uppercase tracking-[0.12em] transition-colors",
+                    "focus-luxury inline-flex min-h-[36px] shrink-0 items-center gap-1.5 rounded-full border px-3 py-1 font-body text-[10.5px] font-medium uppercase tracking-[0.1em] transition-colors sm:min-h-[44px] sm:gap-2 sm:px-4 sm:py-1.5 sm:text-[12px] sm:tracking-[0.12em]",
                     isActive
                       ? "border-[#234638] bg-[#234638] text-[#F8F5EF]"
                       : "border-[#DDDCD5] bg-white text-[#6B7069] hover:border-[#234638]/40 hover:text-[#234638]"
                   )}
                 >
-                  <AppIcon name={cat.icon_name || "Sparkles"} className="h-3.5 w-3.5" />
+                  <AppIcon name={cat.icon_name || "Sparkles"} className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
                   <span>{cat.nav_label}</span>
                 </a>
               );
             })}
             <Link
               href="/pmu"
-              className="focus-luxury inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-full border border-[#C2A36B]/55 bg-[#C2A36B]/12 px-4 py-1.5 font-body text-[12px] font-semibold uppercase tracking-[0.12em] text-[#18382D] transition-colors hover:bg-[#C2A36B]/22"
+              className="focus-luxury inline-flex min-h-[36px] shrink-0 items-center gap-1.5 rounded-full border border-[#C2A36B]/55 bg-[#C2A36B]/12 px-3 py-1 font-body text-[10.5px] font-semibold uppercase tracking-[0.1em] text-[#18382D] transition-colors hover:bg-[#C2A36B]/22 sm:min-h-[44px] sm:gap-2 sm:px-4 sm:py-1.5 sm:text-[12px] sm:tracking-[0.12em]"
             >
-              <AppIcon name="Award" className="h-3.5 w-3.5 text-[#967843]" />
+              <AppIcon name="Award" className="h-3 w-3 text-[#967843] sm:h-3.5 sm:w-3.5" />
               <span>PMU</span>
             </Link>
           </nav>
@@ -225,17 +227,17 @@ export function ServicesCatalogueSection({
         <div className="container-luxury">
           <FadeIn immediate className="max-w-3xl">
             <SectionEyebrow tone="sage">{intro.eyebrow || "Our Services"}</SectionEyebrow>
-            <h1 className="mt-3 font-heading text-[clamp(1.55rem,3vw+0.7rem,3.1rem)] font-medium leading-[1.12] tracking-[-0.025em] text-[#262724] sm:mt-3.5">
+            <h1 className="mt-2.5 font-heading text-[clamp(1.38rem,3vw+0.45rem,3.05rem)] font-medium leading-[1.12] tracking-[-0.025em] text-[#262724] sm:mt-3.5">
               {intro.title || "Dermatologist-led treatments, curated for you."}
             </h1>
             {intro.description ? (
-              <p className="mt-3 font-body text-[13.5px] leading-[1.68] text-[#6B7069] sm:mt-4 sm:text-[15.5px] sm:leading-[1.8]">
+              <p className="mt-2 font-body text-[12.5px] leading-[1.6] text-[#6B7069] sm:mt-4 sm:text-[15.5px] sm:leading-[1.8]">
                 {intro.description}
               </p>
             ) : null}
           </FadeIn>
 
-          <div className="mt-12 space-y-16 sm:mt-14 sm:space-y-20">
+          <div className="mt-7 space-y-10 sm:mt-14 sm:space-y-20">
             {categories.map((cat) => {
               const catSubs = subcategories.filter((s) => s.category_id === cat.id);
               const catTreatments = treatments.filter((t) => t.category_id === cat.id);
@@ -244,18 +246,18 @@ export function ServicesCatalogueSection({
                 <section
                   key={cat.id}
                   id={cat.anchor_id}
-                  className="scroll-mt-[148px] border-t border-[#DDDCD5] pt-10 first:border-t-0 first:pt-0"
+                  className="scroll-mt-[126px] border-t border-[#DDDCD5] pt-7 first:border-t-0 first:pt-0 sm:scroll-mt-[150px] sm:pt-10"
                 >
                   <FadeIn>
                     <SectionHeader
                       eyebrow={cat.eyebrow || cat.name}
                       title={cat.title || cat.name}
                       description={cat.description}
-                      titleClassName="!text-[clamp(1.5rem,2vw+0.8rem,2.25rem)]"
+                      titleClassName="!text-[clamp(1.22rem,2vw+0.6rem,2.2rem)]"
                     />
                   </FadeIn>
 
-                  <div className="mt-8 space-y-10">
+                  <div className="mt-4 space-y-6 sm:mt-8 sm:space-y-10">
                     {catSubs.length > 0 ? (
                       catSubs.map((sub) => {
                         const subTreatments = catTreatments.filter(
@@ -265,10 +267,10 @@ export function ServicesCatalogueSection({
 
                         return (
                           <div key={sub.id}>
-                            <h3 className="font-heading text-[20px] font-semibold tracking-[-0.015em] text-[#234638] sm:text-[22px]">
+                            <h3 className="font-heading text-[16px] font-semibold tracking-[-0.015em] text-[#234638] sm:text-[22px]">
                               {sub.name}
                             </h3>
-                            <StaggerContainer className="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-2 lg:gap-6">
+                            <StaggerContainer className="mt-3 grid grid-cols-1 gap-2.5 sm:mt-5 sm:gap-5 lg:grid-cols-2 lg:gap-6">
                               {subTreatments.map((treatment) => (
                                 <StaggerItem key={treatment.id}>
                                   <TreatmentCard treatment={treatment} settings={settings} />
@@ -279,7 +281,7 @@ export function ServicesCatalogueSection({
                         );
                       })
                     ) : (
-                      <StaggerContainer className="grid grid-cols-1 gap-5 lg:grid-cols-2 lg:gap-6">
+                      <StaggerContainer className="grid grid-cols-1 gap-2.5 sm:gap-5 lg:grid-cols-2 lg:gap-6">
                         {catTreatments.map((treatment) => (
                           <StaggerItem key={treatment.id}>
                             <TreatmentCard treatment={treatment} settings={settings} />

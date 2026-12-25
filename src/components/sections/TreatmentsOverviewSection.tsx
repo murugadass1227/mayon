@@ -55,7 +55,7 @@ export function TreatmentsOverviewSection({
           }}
           className="no-scrollbar mt-5 min-w-0 w-full cursor-grab overflow-x-auto overscroll-x-contain snap-x snap-mandatory scroll-smooth active:cursor-grabbing sm:mt-8"
         >
-          <div className="flex items-stretch gap-3 sm:gap-4">
+          <div className="flex items-stretch gap-2.5 sm:gap-4">
             {items.map((item) => {
               const meta = (item.metadata ?? {}) as Record<string, string | undefined>;
               const categoryName = meta.category || item.title;
@@ -63,10 +63,10 @@ export function TreatmentsOverviewSection({
               return (
                 <article
                   key={item.id}
-                  className="min-w-0 shrink-0 grow-0 snap-start basis-[86%] sm:basis-[78%] lg:basis-[56%] xl:basis-[48%]"
+                  className="min-w-0 shrink-0 grow-0 snap-start basis-[78%] sm:basis-[72%] lg:basis-[54%] xl:basis-[48%]"
                 >
                   <div className="card-luxury card-luxury-hover group flex h-full flex-col overflow-hidden lg:grid lg:grid-cols-12">
-                    <div className="relative aspect-[16/9] max-h-[175px] w-full overflow-hidden sm:aspect-[16/10] sm:max-h-none lg:col-span-5 lg:aspect-auto lg:min-h-[300px]">
+                    <div className="relative aspect-[16/9] max-h-[145px] w-full overflow-hidden sm:aspect-[16/10] sm:max-h-none lg:col-span-5 lg:aspect-auto lg:min-h-[300px]">
                       <Image
                         src={item.image_url || "https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/treatments-skin-indian.jpg"}
                         alt={item.image_alt || item.title}
@@ -79,36 +79,36 @@ export function TreatmentsOverviewSection({
                         aria-hidden
                       />
                       {item.badge_text ? (
-                        <div className="absolute left-3 top-3 z-[1] sm:left-3.5 sm:top-3.5">
+                        <div className="absolute left-2.5 top-2.5 z-[1] sm:left-3.5 sm:top-3.5">
                           <ClinicBadge variant="ivory">{item.badge_text}</ClinicBadge>
                         </div>
                       ) : null}
                     </div>
 
-                    <div className="flex flex-col justify-center p-4 sm:p-6 lg:col-span-7">
+                    <div className="flex flex-col justify-center p-3 sm:p-6 lg:col-span-7">
                       {item.badge_text ? (
                         <p className="label-luxury text-[#4F6358]">{item.badge_text}</p>
                       ) : null}
-                      <h3 className="mt-1 font-heading text-[18px] font-semibold tracking-[-0.02em] text-[#262724] sm:mt-1.5 sm:text-[24px]">
+                      <h3 className="mt-1 font-heading text-[15.5px] font-semibold tracking-[-0.02em] text-[#262724] sm:mt-1.5 sm:text-[23px]">
                         {item.title}
                       </h3>
                       {item.subtitle ? (
-                        <p className="mt-1 font-heading text-[13px] italic leading-snug text-[#234638] sm:mt-1.5 sm:text-[14.5px]">
+                        <p className="mt-0.5 font-heading text-[11.5px] italic leading-snug text-[#234638] sm:mt-1.5 sm:text-[14px]">
                           {item.subtitle}
                         </p>
                       ) : null}
                       {item.description ? (
-                        <p className="mt-2 font-body text-[12.5px] leading-[1.6] text-[#6B7069] sm:mt-2.5 sm:text-[13.5px] sm:leading-[1.68]">
+                        <p className="mt-1.5 line-clamp-3 font-body text-[11.5px] leading-[1.52] text-[#6B7069] sm:mt-2.5 sm:line-clamp-none sm:text-[13.5px] sm:leading-[1.68]">
                           {item.description}
                         </p>
                       ) : null}
 
                       {item.bullets?.length > 0 ? (
-                        <ul className="mt-2.5 space-y-1 sm:mt-3.5 sm:space-y-1.5">
+                        <ul className="mt-2 space-y-0.5 sm:mt-3.5 sm:space-y-1.5">
                           {item.bullets.map((bullet) => (
                             <li
                               key={bullet}
-                              className="flex items-center gap-2 font-body text-[11.5px] text-[#262724]/85 sm:text-[12.5px]"
+                              className="flex items-center gap-1.5 font-body text-[10.5px] text-[#262724]/85 sm:gap-2 sm:text-[12.5px]"
                             >
                               <span className="gold-dot" aria-hidden />
                               <span>{bullet}</span>
@@ -117,7 +117,7 @@ export function TreatmentsOverviewSection({
                         </ul>
                       ) : null}
 
-                      <div className="mt-4 flex flex-col gap-2 sm:mt-5 sm:flex-row sm:flex-wrap sm:gap-2.5">
+                      <div className="mt-3 flex flex-col gap-1.5 sm:mt-5 sm:flex-row sm:flex-wrap sm:gap-2.5">
                         <BookTreatmentButton
                           treatment={categoryName}
                           whatsappUrl={settings.whatsapp_url}
@@ -126,7 +126,7 @@ export function TreatmentsOverviewSection({
                         {item.link_href ? (
                           <Link
                             href={item.link_href}
-                            className="btn-luxury btn-luxury-outline focus-luxury px-5 text-[12px]"
+                            className="btn-luxury btn-luxury-outline focus-luxury px-4 text-[10.5px] sm:px-5 sm:text-[12px]"
                           >
                             <span>{item.link_label || "Explore Treatments"}</span>
                           </Link>

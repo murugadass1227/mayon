@@ -87,31 +87,31 @@ export function TestimonialsSection({
           }}
           className="no-scrollbar mt-5 min-w-0 w-full cursor-grab overflow-x-auto overscroll-x-contain snap-x snap-mandatory scroll-smooth active:cursor-grabbing sm:mt-8"
         >
-          <div className="flex items-stretch gap-3 sm:gap-4">
+          <div className="flex items-stretch gap-2.5 sm:gap-4">
             {testimonials.map((t) => (
               <div
                 key={t.id}
-                className="min-w-0 shrink-0 grow-0 snap-start basis-[85%] sm:basis-[68%] md:basis-[48%] lg:basis-[32.2%]"
+                className="min-w-0 shrink-0 grow-0 snap-start basis-[80%] sm:basis-[66%] md:basis-[48%] lg:basis-[32.2%]"
               >
-                <article className="flex h-full flex-col justify-between rounded-xl border border-[#F8F5EF]/18 bg-[#18382D]/65 p-4 shadow-[0_12px_30px_rgba(0,0,0,0.16)] backdrop-blur-sm transition-colors hover:border-[#C2A36B]/55 sm:rounded-2xl sm:p-6">
+                <article className="flex h-full flex-col justify-between rounded-xl border border-[#F8F5EF]/18 bg-[#18382D]/65 p-3.5 shadow-[0_10px_24px_rgba(0,0,0,0.16)] backdrop-blur-sm transition-colors hover:border-[#C2A36B]/55 sm:rounded-2xl sm:p-6 sm:shadow-[0_12px_30px_rgba(0,0,0,0.16)]">
                   <div>
                     <div className="flex items-center justify-between gap-2">
                       <RatingStars rating={t.rating} />
                       {t.treatment_tag ? (
-                        <ClinicBadge variant="outline" className="text-[10px]">
+                        <ClinicBadge variant="outline" className="text-[9px] sm:text-[10px]">
                           {t.treatment_tag}
                         </ClinicBadge>
                       ) : null}
                     </div>
-                    <blockquote className="mt-3 font-body text-[13px] leading-[1.62] text-[#F8F5EF]/90 sm:mt-4 sm:text-[14px] sm:leading-[1.72]">
+                    <blockquote className="mt-2.5 font-body text-[12px] leading-[1.58] text-[#F8F5EF]/90 sm:mt-4 sm:text-[14px] sm:leading-[1.72]">
                       &ldquo;{t.quote}&rdquo;
                     </blockquote>
                   </div>
 
-                  <div className="mt-4 border-t border-[#C2A36B]/30 pt-3 sm:mt-5 sm:pt-4">
-                    <div className="flex items-center gap-2.5 sm:gap-3">
+                  <div className="mt-3 border-t border-[#C2A36B]/30 pt-2.5 sm:mt-5 sm:pt-4">
+                    <div className="flex items-center gap-2 sm:gap-3">
                       {t.photo_url ? (
-                        <div className="relative h-8 w-8 overflow-hidden rounded-full border border-[#C2A36B]/50 sm:h-9 sm:w-9">
+                        <div className="relative h-7 w-7 overflow-hidden rounded-full border border-[#C2A36B]/50 sm:h-9 sm:w-9">
                           <Image
                             src={t.photo_url}
                             alt={t.photo_alt || t.reviewer_name}
@@ -121,7 +121,7 @@ export function TestimonialsSection({
                           />
                         </div>
                       ) : null}
-                      <p className="font-heading text-[14px] font-semibold tracking-[0.02em] text-[#F8F5EF] sm:text-[15px]">
+                      <p className="font-heading text-[13px] font-semibold tracking-[0.02em] text-[#F8F5EF] sm:text-[15px]">
                         — {t.reviewer_name}
                       </p>
                     </div>

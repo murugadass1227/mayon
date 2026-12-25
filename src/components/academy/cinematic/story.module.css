@@ -1,5 +1,5 @@
 .story {
-  --header: 84px;
+  --header: 78px;
   --academy-primary: #0B3C7A;
   --academy-navy: #062652;
   --academy-gold: #C5A45E;
@@ -145,11 +145,12 @@
 
 .captionBox {
   border-radius: 16px;
-  border: 1px solid rgba(241, 207, 141, 0.28);
-  background: rgba(6, 29, 57, 0.64);
-  backdrop-filter: blur(12px);
+  border: 1px solid rgba(241, 207, 141, 0.34);
+  border-left: 3px solid var(--gold);
+  background: rgba(6, 29, 57, 0.68);
+  backdrop-filter: blur(14px);
   padding: clamp(12px, 1.8vw, 20px) clamp(14px, 2.2vw, 24px);
-  box-shadow: 0 12px 32px rgba(4, 15, 32, 0.36);
+  box-shadow: 0 14px 36px rgba(4, 15, 32, 0.4);
 }
 
 .chapterTag {
@@ -199,10 +200,14 @@
 .chapters {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   overflow-x: auto;
   max-width: 100%;
-  padding-bottom: 2px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(6, 29, 57, 0.56);
+  padding: 4px;
+  backdrop-filter: blur(10px);
   scrollbar-width: none;
 }
 
@@ -283,11 +288,11 @@
 }
 
 :global(.academy-page) :is(section[id], #booking, #academy-workshops) {
-  scroll-margin-top: 158px;
+  scroll-margin-top: 148px;
 }
 
 :global(.academy-page) #academy-intro {
-  scroll-margin-top: 84px;
+  scroll-margin-top: 78px;
 }
 
 @media (max-width: 1023px) {
@@ -299,23 +304,54 @@
   }
   .chapterBtn {
     padding: 4px;
-    min-width: 36px;
+    min-width: 34px;
     justify-content: center;
   }
 }
 
 @media (max-width: 639px) {
   .story {
-    --header: 70px;
+    --header: 60px;
+  }
+  :global(.academy-page) :is(section[id], #booking, #academy-workshops) {
+    scroll-margin-top: 126px;
+  }
+  :global(.academy-page) #academy-intro {
+    scroll-margin-top: 60px;
   }
   .brandBadge {
-    font-size: 9.5px;
-    padding: 5px 10px;
-    letter-spacing: 0.12em;
+    font-size: 8.5px;
+    padding: 4px 9px;
+    letter-spacing: 0.1em;
   }
   .top a {
-    padding: 0 12px;
-    font-size: 10px;
+    min-height: 36px;
+    padding: 0 11px;
+    font-size: 9.5px;
+  }
+  .captionBox {
+    padding: 10px 12px;
+    border-radius: 12px;
+  }
+  .chapterTag {
+    font-size: 9.5px;
+    letter-spacing: 0.16em;
+  }
+  .captionTitle {
+    font-size: clamp(0.95rem, 2.1vw, 1.8rem);
+  }
+  .captionCopy {
+    margin-top: 4px;
+    font-size: clamp(0.72rem, 1vw, 0.95rem);
+    line-height: 1.45;
+  }
+  .chapterBtn {
+    min-height: 34px;
+  }
+  .chapterNum {
+    width: 24px;
+    height: 24px;
+    font-size: 10.5px;
   }
   .hint {
     display: none;

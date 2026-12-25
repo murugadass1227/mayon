@@ -105,8 +105,8 @@
   max-width: 1380px;
   margin-left: auto;
   margin-right: auto;
-  padding-left: clamp(1rem, 3vw, 2rem);
-  padding-right: clamp(1rem, 3vw, 2rem);
+  padding-left: clamp(0.875rem, 3vw, 2rem);
+  padding-right: clamp(0.875rem, 3vw, 2rem);
 }
 
 @media (min-width: 1280px) {
@@ -117,15 +117,15 @@
 }
 
 .section-space {
-  padding-top: clamp(2rem, 4.5vw, 5rem);
-  padding-bottom: clamp(2rem, 4.5vw, 5rem);
+  padding-top: clamp(1.6rem, 4.2vw, 4.75rem);
+  padding-bottom: clamp(1.6rem, 4.2vw, 4.75rem);
 }
 
 .label-luxury {
   font-family: var(--font-body-stack);
   text-transform: uppercase;
-  letter-spacing: 0.16em;
-  font-size: 0.64rem;
+  letter-spacing: 0.14em;
+  font-size: 0.58rem;
   font-weight: 600;
 }
 
@@ -140,8 +140,8 @@
   font-family: var(--font-heading-stack);
   font-weight: 500;
   letter-spacing: -0.025em;
-  line-height: 1.14;
-  font-size: clamp(1.375rem, 2.4vw + 0.65rem, 2.85rem);
+  line-height: 1.15;
+  font-size: clamp(1.22rem, 2.5vw + 0.5rem, 2.8rem);
   color: var(--color-charcoal);
 }
 
@@ -149,8 +149,8 @@
   font-family: var(--font-heading-stack);
   font-weight: 500;
   letter-spacing: -0.02em;
-  line-height: 1.2;
-  font-size: clamp(1.125rem, 1.3vw + 0.65rem, 1.875rem);
+  line-height: 1.22;
+  font-size: clamp(1.02rem, 1.3vw + 0.55rem, 1.85rem);
   color: var(--color-charcoal);
 }
 
@@ -160,7 +160,7 @@
   border: 1px solid var(--color-border);
   box-shadow:
     0 1px 0 rgba(255, 255, 255, 0.9) inset,
-    0 12px 32px rgba(24, 56, 45, 0.05);
+    0 8px 24px rgba(24, 56, 45, 0.045);
   transition:
     transform 0.45s var(--ease-luxury),
     box-shadow 0.45s var(--ease-luxury),
@@ -232,13 +232,13 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  min-height: 44px;
+  gap: 0.4rem;
+  min-height: 40px;
   border-radius: 9999px;
   font-family: var(--font-body-stack);
-  font-size: 0.78rem;
+  font-size: 0.68rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
   transition:
     transform 0.35s var(--ease-luxury),
@@ -246,6 +246,15 @@
     color 0.35s var(--ease-luxury),
     border-color 0.35s var(--ease-luxury),
     box-shadow 0.35s var(--ease-luxury);
+}
+
+@media (min-width: 640px) {
+  .btn-luxury {
+    gap: 0.5rem;
+    min-height: 44px;
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+  }
 }
 
 .btn-luxury:active {
@@ -286,18 +295,27 @@
 
 .input-luxury {
   width: 100%;
-  min-height: 44px;
-  border-radius: 0.75rem;
+  min-height: 40px;
+  border-radius: 0.6875rem;
   border: 1px solid var(--color-border);
   background: var(--color-white);
-  padding: 0.65rem 0.9rem;
+  padding: 0.5rem 0.75rem;
   font-family: var(--font-body-stack);
-  font-size: 0.9375rem;
+  font-size: 0.875rem;
   color: var(--color-charcoal);
   outline: none;
   transition:
     border-color 0.25s var(--ease-luxury),
     box-shadow 0.25s var(--ease-luxury);
+}
+
+@media (min-width: 640px) {
+  .input-luxury {
+    min-height: 44px;
+    border-radius: 0.75rem;
+    padding: 0.65rem 0.9rem;
+    font-size: 0.9375rem;
+  }
 }
 
 .input-luxury::placeholder {

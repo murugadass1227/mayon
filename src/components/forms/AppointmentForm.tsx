@@ -139,19 +139,19 @@ export function AppointmentForm({
   };
 
   const labelClass =
-    "mb-1.5 block font-body text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6B7069]";
+    "mb-1 block font-body text-[9.5px] font-semibold uppercase tracking-[0.12em] text-[#6B7069] sm:mb-1.5 sm:text-[11px] sm:tracking-[0.14em]";
 
   return (
     <form
       id="booking"
       onSubmit={handleSubmit(onSubmit)}
       noValidate
-      className="card-luxury rounded-xl p-4 sm:rounded-2xl sm:p-7"
+      className="card-luxury rounded-xl p-3.5 sm:rounded-2xl sm:p-7"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="label-luxury text-[#4F6358]">{formTitle}</p>
-        <span className="inline-flex items-center gap-1.5 font-body text-[11px] text-[#6B7069]">
-          <AppIcon name="CalendarDays" className="h-3.5 w-3.5 text-[#C2A36B]" />
+        <span className="inline-flex items-center gap-1 font-body text-[10px] text-[#6B7069] sm:gap-1.5 sm:text-[11px]">
+          <AppIcon name="CalendarDays" className="h-3 w-3 text-[#C2A36B] sm:h-3.5 sm:w-3.5" />
           <span>Confirmation by clinic staff</span>
         </span>
       </div>
@@ -211,7 +211,7 @@ export function AppointmentForm({
         <input id="website-hp" tabIndex={-1} autoComplete="off" {...register("website")} />
       </div>
 
-      <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <div className="mt-3.5 grid grid-cols-1 gap-3 sm:mt-5 sm:grid-cols-2 sm:gap-4">
         <div>
           <label htmlFor="booking-name" className={labelClass}>
             Full Name *
@@ -374,13 +374,13 @@ export function AppointmentForm({
         </div>
 
         <div className="sm:col-span-2">
-          <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-[#DDDCD5] bg-[#F8F5EF]/70 p-3">
+          <label className="flex cursor-pointer items-start gap-2.5 rounded-xl border border-[#DDDCD5] bg-[#F8F5EF]/70 p-2.5 sm:gap-3 sm:p-3">
             <input
               type="checkbox"
-              className="mt-0.5 h-5 w-5 shrink-0 rounded border-[#DDDCD5] accent-[#234638]"
+              className="mt-0.5 h-4 w-4 shrink-0 rounded border-[#DDDCD5] accent-[#234638] sm:h-5 sm:w-5"
               {...register("consentAccepted")}
             />
-            <span className="font-body text-[12.5px] leading-relaxed text-[#262724]/85">
+            <span className="font-body text-[11px] leading-snug text-[#262724]/85 sm:text-[12.5px] sm:leading-relaxed">
               {consentLabel}
             </span>
           </label>
@@ -396,7 +396,7 @@ export function AppointmentForm({
         type="submit"
         disabled={isSubmitting}
         className={cn(
-          "btn-luxury focus-luxury mt-5 w-full text-white px-8 sm:w-auto disabled:opacity-60",
+          "btn-luxury focus-luxury mt-4 min-h-[42px] w-full px-6 text-white sm:mt-5 sm:min-h-[46px] sm:w-auto sm:px-8 disabled:opacity-60",
           themeKey === "elara"
             ? "bg-[#3A0642] hover:bg-[#240329] shadow-[0_12px_28px_rgba(58,6,66,0.22)]"
             : themeKey === "academy"
@@ -404,11 +404,11 @@ export function AppointmentForm({
               : "btn-luxury-primary"
         )}
       >
-        <SiWhatsapp className="h-4 w-4" aria-hidden />
+        <SiWhatsapp className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden />
         <span>{isSubmitting ? "Recording Enquiry…" : submitLabel}</span>
       </button>
 
-      <p className="mt-2.5 font-body text-[12px] leading-relaxed text-[#6B7069]">{helperText}</p>
+      <p className="mt-2 font-body text-[10.5px] leading-snug text-[#6B7069] sm:mt-2.5 sm:text-[12px] sm:leading-relaxed">{helperText}</p>
     </form>
   );
 }

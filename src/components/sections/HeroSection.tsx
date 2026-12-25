@@ -35,7 +35,7 @@ export function HeroSection({ section }: { section: SectionWithItems }) {
       ref={sectionRef}
       id="top"
       aria-label="Hero"
-      className="relative min-h-[100dvh] overflow-hidden bg-[#F8F5EF] pt-[70px] sm:pt-[84px]"
+      className="relative min-h-[auto] overflow-hidden bg-[#F8F5EF] pt-[60px] sm:min-h-[92dvh] sm:pt-[78px] lg:min-h-[100dvh]"
     >
       {/* Subtle architectural dot texture */}
       <div
@@ -47,23 +47,22 @@ export function HeroSection({ section }: { section: SectionWithItems }) {
         }}
       />
 
-      {/* Still Full-Bleed Background Portrait with Soft Lowered Opacity & Scrim */}
-      <div className="pointer-events-none absolute inset-0 z-0">
-        <div className="absolute inset-0 lg:left-[28%]">
+      {/* Still Full-Bleed Background Portrait shifted cleanly right on mobile so subject stays visible */}
+      <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
+        <div className="absolute inset-y-0 left-[22%] right-[-14%] sm:left-[26%] sm:right-0 lg:left-[28%]">
           <Image
             src={heroImage}
             alt={heroAlt}
             fill
             priority
-            sizes="100vw"
-            className="object-cover object-[center_18%] opacity-[0.42] sm:opacity-[0.58] lg:object-[75%_18%] lg:opacity-[0.72]"
+            sizes="(max-width: 640px) 92vw, 100vw"
+            className="object-cover object-[56%_14%] opacity-[0.68] sm:object-[64%_16%] sm:opacity-[0.66] lg:object-[75%_18%] lg:opacity-[0.74]"
           />
         </div>
 
-        {/* Seamless ivory scrim so words float clearly over the still image */}
-        <div className="absolute inset-0 bg-[linear-gradient(108deg,#F8F5EF_0%,#F8F5EF_34%,rgba(248,245,239,0.92)_46%,rgba(248,245,239,0.62)_60%,rgba(248,245,239,0.18)_78%,rgba(248,245,239,0.06)_100%)]" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_12%_38%,rgba(248,245,239,0.94),transparent_58%)] lg:hidden" />
-        <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(248,245,239,0.52)_0%,transparent_28%,transparent_72%,rgba(248,245,239,0.92)_100%)]" />
+        {/* Seamless ivory scrim — crisp left text readability while keeping the right portrait clearly visible */}
+        <div className="absolute inset-0 bg-[linear-gradient(96deg,#F8F5EF_0%,rgba(248,245,239,0.92)_28%,rgba(248,245,239,0.58)_52%,rgba(248,245,239,0.14)_78%,rgba(248,245,239,0.04)_100%)] lg:bg-[linear-gradient(108deg,#F8F5EF_0%,#F8F5EF_34%,rgba(248,245,239,0.92)_46%,rgba(248,245,239,0.62)_60%,rgba(248,245,239,0.18)_78%,rgba(248,245,239,0.06)_100%)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(248,245,239,0.48)_0%,transparent_24%,transparent_76%,rgba(248,245,239,0.92)_100%)]" />
         <div
           className="absolute inset-0 opacity-45 bg-[radial-gradient(circle_at_80%_28%,rgba(194,163,107,0.12),transparent_48%)]"
           aria-hidden
@@ -71,7 +70,7 @@ export function HeroSection({ section }: { section: SectionWithItems }) {
       </div>
 
       {/* Editorial Copy Layer gently scrolling above the still background image */}
-      <div className="container-luxury relative z-[2] flex min-h-[calc(100dvh-70px)] flex-col justify-center py-10 sm:min-h-[calc(100dvh-84px)] sm:py-14 lg:py-16">
+      <div className="container-luxury relative z-[2] flex min-h-0 flex-col justify-center py-7 sm:min-h-[calc(92dvh-78px)] sm:py-14 lg:min-h-[calc(100dvh-78px)] lg:py-16">
         <motion.div
           style={{ y: textY, opacity: textOpacity }}
           initial={reduceMotion ? false : { opacity: 0, y: 18 }}
@@ -81,15 +80,15 @@ export function HeroSection({ section }: { section: SectionWithItems }) {
         >
           <SectionEyebrow tone="default">{section.eyebrow}</SectionEyebrow>
 
-          <h1 className="mt-5 font-heading text-[clamp(2.15rem,5.2vw+0.55rem,4.55rem)] font-semibold leading-[1.04] tracking-[-0.025em] text-[#262724] sm:mt-6">
+          <h1 className="mt-3 font-heading text-[clamp(1.62rem,4.9vw+0.3rem,4.5rem)] font-semibold leading-[1.06] tracking-[-0.025em] text-[#262724] sm:mt-6 sm:leading-[1.04]">
             {section.title}
           </h1>
 
-          <div className="mt-5 max-w-[630px] space-y-3 sm:mt-6 sm:space-y-4">
+          <div className="mt-3 max-w-[630px] space-y-2 sm:mt-6 sm:space-y-4">
             {paragraphs.map((paragraph, idx) => (
               <p
                 key={idx}
-                className="font-body text-[14.5px] leading-[1.78] text-[#262724]/86 sm:text-[16.5px] sm:leading-[1.88]"
+                className="font-body text-[12.5px] leading-[1.62] text-[#262724]/86 sm:text-[15.5px] sm:leading-[1.82] lg:text-[16.5px] lg:leading-[1.88]"
               >
                 {paragraph}
               </p>
@@ -97,7 +96,7 @@ export function HeroSection({ section }: { section: SectionWithItems }) {
           </div>
 
           {badges.length > 0 ? (
-            <div className="mt-6 flex flex-wrap gap-2.5 sm:mt-7">
+            <div className="mt-4 flex flex-wrap gap-1.5 sm:mt-7 sm:gap-2.5">
               {badges.map((badge, i) => (
                 <ClinicBadge
                   key={badge}
@@ -110,16 +109,16 @@ export function HeroSection({ section }: { section: SectionWithItems }) {
             </div>
           ) : null}
 
-          <div className="mt-7 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5">
+          <div className="mt-5 flex flex-wrap items-center gap-2 sm:mt-9 sm:gap-3.5">
             {section.primary_cta_label ? (
               <a
                 href={section.primary_cta_href || "#booking"}
-                className="btn-luxury btn-luxury-primary focus-luxury group px-7 sm:px-8"
+                className="btn-luxury btn-luxury-primary focus-luxury group px-4 whitespace-nowrap sm:px-8"
               >
                 <span>{section.primary_cta_label}</span>
                 <AppIcon
                   name="ArrowRight"
-                  className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5"
+                  className="h-3.5 w-3.5 shrink-0 transition-transform duration-300 group-hover:translate-x-0.5 sm:h-4 sm:w-4"
                 />
               </a>
             ) : null}
@@ -127,7 +126,7 @@ export function HeroSection({ section }: { section: SectionWithItems }) {
             {section.secondary_cta_label ? (
               <a
                 href={section.secondary_cta_href || "#treatments"}
-                className="btn-luxury btn-luxury-outline focus-luxury bg-white/60 px-7 backdrop-blur-[2px] sm:px-8"
+                className="btn-luxury btn-luxury-outline focus-luxury bg-white/75 px-4 whitespace-nowrap backdrop-blur-[2px] sm:px-8"
               >
                 <span>{section.secondary_cta_label}</span>
               </a>
@@ -135,19 +134,19 @@ export function HeroSection({ section }: { section: SectionWithItems }) {
           </div>
 
           {stats.length > 0 ? (
-            <div className="mt-9 grid max-w-[580px] grid-cols-3 gap-2.5 border-t border-[#262724]/12 pt-6 sm:mt-11 sm:gap-4 sm:pt-7">
+            <div className="mt-6 grid max-w-[580px] grid-cols-3 gap-2 border-t border-[#262724]/12 pt-4 sm:mt-11 sm:gap-4 sm:pt-7">
               {stats.map((stat) => (
                 <div
                   key={stat.id}
-                  className="glass-luxury flex h-full flex-col items-center justify-center px-2.5 py-3.5 text-center sm:px-5 sm:py-5"
+                  className="glass-luxury flex h-full flex-col items-center justify-center px-2 py-2.5 text-center sm:px-5 sm:py-5"
                 >
-                  <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#E1E8DF] text-[#234638] sm:h-9 sm:w-9">
-                    <AppIcon name={stat.icon_name || "Sparkles"} className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+                  <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#E1E8DF] text-[#234638] sm:h-9 sm:w-9">
+                    <AppIcon name={stat.icon_name || "Sparkles"} className="h-3 w-3 sm:h-4 sm:w-4" />
                   </div>
-                  <p className="mt-2 font-heading text-[18px] font-bold leading-none text-[#234638] sm:text-[28px]">
+                  <p className="mt-1.5 font-heading text-[15px] font-bold leading-none text-[#234638] sm:mt-2 sm:text-[28px]">
                     <AnimatedCounter value={stat.title} />
                   </p>
-                  <p className="mt-1.5 font-body text-[9px] font-semibold uppercase leading-tight tracking-[0.08em] text-[#5B6059] sm:text-[10.5px] sm:tracking-[0.14em]">
+                  <p className="mt-1 font-body text-[8px] font-semibold uppercase leading-tight tracking-[0.06em] text-[#5B6059] sm:mt-1.5 sm:text-[10.5px] sm:tracking-[0.14em]">
                     {stat.subtitle}
                   </p>
                 </div>

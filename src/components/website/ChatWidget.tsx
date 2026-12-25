@@ -970,19 +970,19 @@ function BrandChatWidgetInstance({
         whileHover={reduceMotion ? undefined : { scale: 1.05 }}
         whileTap={reduceMotion ? undefined : { scale: 0.96 }}
         className={cn(
-          "focus-luxury fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 z-[55] inline-flex h-14 w-14 items-center justify-center rounded-full border text-white sm:bottom-5 sm:right-5",
+          "focus-luxury fixed bottom-[max(0.85rem,env(safe-area-inset-bottom))] right-3.5 z-[55] inline-flex h-12 w-12 items-center justify-center rounded-full border text-white sm:bottom-5 sm:right-5 sm:h-14 sm:w-14",
           theme.launcherBg,
           theme.launcherRing
         )}
       >
         {open ? (
-          <AppIcon name="X" className="h-6 w-6" />
+          <AppIcon name="X" className="h-5 w-5 sm:h-6 sm:w-6" />
         ) : (
           <div className="relative flex items-center justify-center">
-            <SiWhatsapp className="h-6 w-6 text-white" aria-hidden />
+            <SiWhatsapp className="h-5 w-5 text-white sm:h-6 sm:w-6" aria-hidden />
             <span
               className={cn(
-                "absolute -right-2.5 -top-2.5 h-3 w-3 rounded-full border-2 bg-[#25D366]",
+                "absolute -right-2 -top-2 h-2.5 w-2.5 rounded-full border-2 bg-[#25D366] sm:-right-2.5 sm:-top-2.5 sm:h-3 sm:w-3",
                 theme.statusDotRing
               )}
               aria-hidden

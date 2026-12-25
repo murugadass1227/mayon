@@ -10,16 +10,16 @@ export function MarqueeSection({ section }: { section: SectionWithItems }) {
   return (
     <section
       aria-label="Clinic highlights"
-      className="group relative overflow-hidden border-y border-[#18382D] bg-[#234638] py-4 text-[#F8F5EF] sm:py-5"
+      className="group relative overflow-hidden border-y border-[#18382D] bg-[#234638] py-2.5 text-[#F8F5EF] sm:py-5"
     >
       <div className="flex overflow-hidden select-none">
         <div className="animate-marquee-track flex shrink-0 whitespace-nowrap will-change-transform">
-          <p className="pr-8 font-heading text-[18px] font-medium tracking-[0.02em] text-[#F8F5EF]/95 sm:text-[24px]">
+          <p className="pr-6 font-heading text-[13.5px] font-medium tracking-[0.02em] text-[#F8F5EF]/95 sm:pr-8 sm:text-[22px]">
             {repeated}
           </p>
           <p
             aria-hidden
-            className="pr-8 font-heading text-[18px] font-medium tracking-[0.02em] text-[#F8F5EF]/95 sm:text-[24px]"
+            className="pr-6 font-heading text-[13.5px] font-medium tracking-[0.02em] text-[#F8F5EF]/95 sm:pr-8 sm:text-[22px]"
           >
             {repeated}
           </p>
