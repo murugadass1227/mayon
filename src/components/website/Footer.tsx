@@ -114,8 +114,8 @@ export function Footer({
                 tone="ivory"
                 className={
                   activeBrand === "mayon"
-                    ? "w-[235px] translate-y-[3px] sm:w-[270px]"
-                    : "w-[228px] sm:w-[272px]"
+                    ? "w-[256px] translate-y-[3px] sm:w-[286px]"
+                    : "w-[248px] sm:w-[286px]"
                 }
               />
             </Link>

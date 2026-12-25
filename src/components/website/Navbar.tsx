@@ -195,7 +195,7 @@ export function Navbar({
       >
         <nav
           aria-label="Primary navigation"
-          className="relative mx-auto flex h-[60px] w-full max-w-[1440px] items-center justify-between gap-2 px-3 sm:h-[78px] sm:gap-3 sm:px-5 xl:px-7"
+          className="relative mx-auto flex h-[60px] w-full max-w-[1440px] items-center justify-between gap-2 px-2.5 sm:h-[78px] sm:gap-3 sm:px-5 xl:px-7"
         >
           {/* Left cluster: Hamburger (mobile/tablet) + Brand Logo (dead-center on mobile/tablet, left-aligned on lg+) */}
           <div className="flex min-w-0 shrink-0 items-center gap-2 sm:gap-3">
@@ -221,7 +221,7 @@ export function Navbar({
               href={logoDestination}
               className={cn(
                 "focus-luxury absolute left-1/2 top-1/2 flex shrink-0 -translate-x-1/2 -translate-y-1/2 items-center rounded-lg lg:static lg:translate-x-0 lg:translate-y-0",
-                activeBrand === "mayon" ? "h-[54px] overflow-hidden sm:h-[70px]" : "py-0.5 sm:py-1"
+                activeBrand === "mayon" ? "h-[58px] overflow-hidden sm:h-[74px]" : "py-0.5 sm:py-1"
               )}
               aria-label={`${activeSettings.clinic_name} — Home`}
             >
@@ -231,8 +231,8 @@ export function Navbar({
                 tone="forest"
                 className={
                   activeBrand === "mayon"
-                    ? "w-[180px] translate-y-[2px] sm:w-[210px] xl:w-[228px]"
-                    : "w-[184px] sm:w-[224px] xl:w-[244px]"
+                    ? "w-[min(246px,calc(100vw-108px))] translate-y-[2px] sm:w-[248px] xl:w-[236px] 2xl:w-[268px]"
+                    : "w-[min(234px,calc(100vw-108px))] sm:w-[248px] xl:w-[232px] 2xl:w-[264px]"
                 }
               />
             </Link>
