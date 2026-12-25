@@ -19,7 +19,10 @@ export function BrandSquareCrest({
   className?: string;
 }) {
   const ws = BRAND_WORKSPACES[brandKey];
-  const resolvedUrl = logoUrl || ws.logoUrl;
+  const resolvedUrl =
+    brandKey === "academy" && (!logoUrl || logoUrl.endsWith("map-academy-logo.jpg"))
+      ? "/images/branding/map-academy-crest-4k.png"
+      : logoUrl || ws.logoUrl;
   const label = alt || ws.label;
   const isDefaultMayon =
     brandKey === "mayon" &&
@@ -57,7 +60,7 @@ export function BrandSquareCrest({
           alt={label}
           fill
           sizes="64px"
-          className={brandKey === "academy" ? "scale-[1.55] object-cover" : "object-contain p-0.5"}
+          className="object-contain p-0.5"
         />
       )}
     </span>
@@ -96,51 +99,24 @@ export function MayonLogo({
   const isAcademy = logoUrl.includes("map-academy");
 
   if (isElara || isAcademy) {
+    const horizontalSrc = isElara
+      ? tone === "ivory"
+        ? "/images/branding/mayonelara-logo-horizontal-ivory.png"
+        : "/images/branding/mayonelara-logo-horizontal.png"
+      : tone === "ivory"
+        ? "/images/branding/map-academy-logo-horizontal-ivory.png"
+        : "/images/branding/map-academy-logo-horizontal.png";
+
     return (
-      <div className={cn("flex shrink-0 items-center gap-2 sm:gap-3", className)}>
-        <div
-          className={cn(
-            "relative h-9 w-9 shrink-0 overflow-hidden bg-white shadow-xs sm:h-[50px] sm:w-[50px]",
-            isAcademy
-              ? "rounded-full ring-2 ring-[#0B3C7A]/25"
-              : "rounded-lg ring-2 ring-[#C59B38]/45 sm:rounded-xl"
-          )}
-        >
-          <Image
-            src={logoUrl}
-            alt={alt}
-            fill
-            sizes="56px"
-            className={cn("object-cover", isAcademy ? "scale-[1.62]" : "object-contain p-0.5")}
-            priority
-          />
-        </div>
-        <div className="shrink-0 leading-tight">
-          <p
-            className={cn(
-              "whitespace-nowrap font-logo text-[13.5px] font-bold tracking-[0.04em] sm:text-[18.5px] sm:tracking-[0.05em]",
-              tone === "ivory"
-                ? "text-white"
-                : isAcademy
-                  ? "text-[#0B3C7A]"
-                  : "text-[#3A0642]"
-            )}
-          >
-            {isElara ? "MAYON ELARA" : "MAP ACADEMY"}
-          </p>
-          <p
-            className={cn(
-              "whitespace-nowrap font-body text-[8px] font-semibold uppercase tracking-[0.12em] sm:text-[10px] sm:tracking-[0.16em]",
-              tone === "ivory"
-                ? "text-white/80"
-                : isAcademy
-                  ? "text-[#2563A8]"
-                  : "text-[#9A7422]"
-            )}
-          >
-            {isElara ? "Nails · Brows · Lashes" : "MasterStroke PMU"}
-          </p>
-        </div>
+      <div className={cn("relative aspect-[9/2] shrink-0", className)}>
+        <Image
+          src={horizontalSrc}
+          alt={alt}
+          fill
+          sizes="(max-width: 640px) 190px, (max-width: 1280px) 225px, 260px"
+          className="object-contain object-center"
+          priority
+        />
       </div>
     );
   }

@@ -228,7 +228,7 @@ export function ElaraExperience({
               hero?.image_url ||
               "https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/hero-images/elara/elara-hero-modern.jpg"
             }
-            alt={hero?.image_alt || "Modern luxury Mayon Elara editorial studio portrait"}
+            alt={hero?.image_alt || "Modern luxury MayonElara editorial studio portrait"}
             fill
             priority
             sizes="100vw"
@@ -308,7 +308,7 @@ export function ElaraExperience({
       {/* STICKY SECTION SUB-NAV                                                */}
       {/* ===================================================================== */}
       <nav
-        aria-label="Mayon Elara sections"
+        aria-label="MayonElara sections"
         className="sticky top-[60px] z-30 border-b border-[#E6DCE8] bg-[#FCFBF8]/95 backdrop-blur-md sm:top-[78px]"
       >
         <div className="container-luxury no-scrollbar flex touch-pan-x items-center gap-1.5 overflow-x-auto overscroll-x-contain py-2 sm:gap-2 sm:py-3">
@@ -816,7 +816,7 @@ export function ElaraExperience({
                   {handFootCat.title}
                 </h2>
                 <p className="mt-2 font-body text-[12px] leading-[1.6] text-[#453949] sm:mt-3 sm:text-[15px] sm:leading-[1.8]">
-                  At Mayon Elara, we go beyond conventional manicure and pedicure services with specialised hand and foot-care protocols focused on nail bed health, cuticle care, heel restoration and overall maintenance.
+                  At MayonElara, we go beyond conventional manicure and pedicure services with specialised hand and foot-care protocols focused on nail bed health, cuticle care, heel restoration and overall maintenance.
                 </p>
               </div>
               <div className="lg:col-span-5">
@@ -938,7 +938,7 @@ export function ElaraExperience({
       ) : null}
 
       {/* ===================================================================== */}
-      {/* 9. WHY CHOOSE MAYON ELARA                                             */}
+      {/* 9. WHY CHOOSE MAYONELARA                                             */}
       {/* ===================================================================== */}
       {whyChoose ? (
         <section className="py-8 sm:py-16 lg:py-20">
@@ -972,7 +972,7 @@ export function ElaraExperience({
         </section>
       ) : null}
 
-      {/* Optional CMS Testimonials & FAQs scoped to Mayon Elara */}
+      {/* Optional CMS Testimonials & FAQs scoped to MayonElara */}
       {testimonials.length > 0 ? (
         <section className="border-t border-[#E6DCE8] bg-[#F4EDF6]/40 py-14">
           <div className="container-luxury">
@@ -1048,9 +1048,9 @@ export function ElaraExperience({
             {/* Contact Card */}
             <div className="rounded-xl border border-[#3A0642]/20 bg-[#240329] p-4 text-[#FCFBF8] sm:rounded-2xl sm:p-6">
               <p className="font-body text-[9.5px] font-semibold uppercase tracking-[0.16em] text-[#D6B463] sm:text-[11px] sm:tracking-[0.2em]">
-                Mayon Elara Studio Contact
+                MayonElara Studio Contact
               </p>
-              <p className="mt-1 font-heading text-[18px] font-bold sm:text-[22px]">MAYON ELARA</p>
+              <p className="mt-1 font-heading text-[18px] font-bold sm:text-[22px]">MAYONELARA</p>
               <p className="font-body text-[10.5px] uppercase tracking-[0.14em] text-[#D6B463] sm:text-[12px] sm:tracking-[0.16em]">
                 Nails. Brows. Lashes.
               </p>
@@ -1116,9 +1116,9 @@ export function ElaraExperience({
               brandKey="elara"
               defaultEnquiryType="appointment"
               accentVariant="elara"
-              formTitle="Book Your Mayon Elara Appointment Today"
+              formTitle="Book Your MayonElara Appointment Today"
               submitLabel="Book Appointment via WhatsApp"
-              consentLabel="I consent to Mayon Elara / Mayon Aesthetic Centre storing my contact and enquiry details solely to schedule my beauty consultation."
+              consentLabel="I consent to MayonElara / Mayon Aesthetic Centre storing my contact and enquiry details solely to schedule my beauty consultation."
             />
           </div>
         </div>
@@ -1127,7 +1127,7 @@ export function ElaraExperience({
         <div className="container-luxury mt-8 sm:mt-14">
           <div className="rounded-2xl border border-[#C59B38]/40 bg-[#3A0642] px-5 py-7 text-center text-[#FCFBF8] shadow-[0_16px_40px_rgba(58,6,66,0.2)] sm:rounded-3xl sm:px-6 sm:py-10">
             <p className="font-logo text-[18px] font-bold tracking-[0.1em] sm:text-[28px]">
-              MAYON ELARA
+              MAYONELARA
             </p>
             <p className="mt-1.5 font-heading text-[15px] italic text-[#F9E3A1] sm:mt-2 sm:text-[24px]">
               You are beauty, beautifully detailed.

@@ -37,7 +37,7 @@ function formatWhatsAppReplyHref(enquiry: AppointmentEnquiryRow) {
     enquiry.brand_key === "academy"
       ? "MAP Academy Admissions"
       : enquiry.brand_key === "elara"
-        ? "Mayon Elara"
+        ? "MayonElara"
         : "Mayon Aesthetic Centre";
   const text = encodeURIComponent(
     `Hello ${enquiry.full_name}, thank you for contacting ${senderLabel} regarding ${enquiry.treatment_category} (Ref: ${enquiry.reference_code}). We are happy to assist you further.`

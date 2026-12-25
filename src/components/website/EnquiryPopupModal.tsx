@@ -65,7 +65,7 @@ export function EnquiryPopupModal({
           border: "border-[#C59B38]/40",
           surface: "bg-[#FCFBF8]",
           heading: "text-[#3A0642]",
-          subtitle: "Mayon Elara · Nails, Brows, Lashes & PMU Studio",
+          subtitle: "MayonElara · Nails, Brows, Lashes & PMU Studio",
         }
       : activeBrand === "academy"
         ? {

@@ -287,13 +287,13 @@ export function AcademyExperience({
               </div>
               <div className="mt-2.5 flex items-center justify-between gap-2 px-1.5 pb-0.5 sm:mt-3 sm:gap-3 sm:px-2 sm:pb-1">
                 <div className="flex items-center gap-2.5 sm:gap-3">
-                  <div className="relative h-9 w-9 shrink-0 overflow-hidden rounded-full border border-[#C5A45E]/60 bg-[#0B3C7A] ring-2 ring-[#EEF4FB] sm:h-11 sm:w-11">
+                  <div className="relative h-9 w-9 shrink-0 overflow-hidden rounded-full ring-2 ring-[#EEF4FB] sm:h-11 sm:w-11">
                     <Image
-                      src="/images/branding/map-academy-logo.jpg"
+                      src="/images/branding/map-academy-crest-4k.png"
                       alt="MAP Academy logo"
                       fill
                       sizes="44px"
-                      className="scale-[1.6] object-cover"
+                      className="object-contain"
                     />
                   </div>
                   <div>

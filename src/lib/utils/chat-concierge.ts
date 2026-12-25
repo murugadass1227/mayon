@@ -77,9 +77,9 @@ export const CHAT_BRAND_THEMES: Record<BrandKey, ConciergeTheme> = {
     statusDotRing: "border-[#18382D]",
   },
   elara: {
-    headerTitle: "Mayon Elara Studio",
+    headerTitle: "MayonElara Studio",
     onlineSubtitle: "Online • Nails, Brows, Lashes & PMU",
-    welcomeLine1: "Welcome to **Mayon Elara Studio.**",
+    welcomeLine1: "Welcome to **MayonElara Studio.**",
     welcomeLine2: "You are beauty, beautifully detailed. Select a treatment topic or ask us directly.",
     headerGradient: "from-[#240329] via-[#3A0642] to-[#4C0B57]",
     headerBorder: "border-[#C59B38]/40",
@@ -159,7 +159,7 @@ export function getBrandConciergeTopics(
         mode: "reply",
         category: "Eyebrow Enhancement (PMU)",
         replyText:
-          "**Signature PMU at Mayon Elara:** We specialise in flagship **Feather Brows**, **Ombré Shading**, **Combination Brows**, and **Microblading**, customised to your facial proportions and natural hair pattern.",
+          "**Signature PMU at MayonElara:** We specialise in flagship **Feather Brows**, **Ombré Shading**, **Combination Brows**, and **Microblading**, customised to your facial proportions and natural hair pattern.",
         whatsappText: buildWhatsAppConciergeMessage({
           clinicName: clinic,
           topic: "Feather Brows & Eyebrow PMU",
@@ -233,7 +233,7 @@ export function getBrandConciergeTopics(
         iconName: "MapPin",
         mode: "reply",
         category: "General Studio Consultation",
-        replyText: `**Mayon Elara** is located at **${address}**. Working hours: **${hours}**. Phone/WhatsApp: **${settings.phone_display}**.`,
+        replyText: `**MayonElara** is located at **${address}**. Working hours: **${hours}**. Phone/WhatsApp: **${settings.phone_display}**.`,
         whatsappText: buildWhatsAppConciergeMessage({
           clinicName: clinic,
           topic: "Studio Location & Availability",
@@ -248,7 +248,7 @@ export function getBrandConciergeTopics(
         mode: "start_booking",
         category: settings.booking_categories[0] ?? "Eyebrow Enhancement (PMU)",
         replyText:
-          "I would be glad to help schedule your Mayon Elara appointment. Please enter your **10-digit mobile number** below.",
+          "I would be glad to help schedule your MayonElara appointment. Please enter your **10-digit mobile number** below.",
         whatsappText: buildWhatsAppConciergeMessage({
           clinicName: clinic,
           topic: "Studio Appointment Booking",

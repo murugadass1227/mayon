@@ -57,7 +57,7 @@ export default async function AdminDashboardPage() {
   const quickActions =
     activeBrand === "elara"
       ? [
-          { label: "Manage Mayon Elara Page", href: "/admin/content/mayon-elara", icon: "Globe" },
+          { label: "Manage MayonElara Page", href: "/admin/content/mayon-elara", icon: "Globe" },
           { label: "Update Elara Procedures", href: "/admin/services", icon: "Gem" },
           { label: "Studio Booking Enquiries", href: "/admin/appointments", icon: "CalendarDays" },
           { label: "Studio Testimonials", href: "/admin/testimonials", icon: "HeartPulse" },

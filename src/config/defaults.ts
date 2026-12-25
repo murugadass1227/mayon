@@ -89,7 +89,7 @@ export const DEFAULT_NAVIGATION_ITEMS: NavigationItemRow[] = [
   { id: "nav-h-4", brand_key: "mayon", placement: "header", label: "Blog", href: "/#blog", open_in_new_tab: false, display_order: 4, is_published: true, created_at: NOW, updated_at: NOW },
   { id: "nav-h-5", brand_key: "mayon", placement: "header", label: "Contact", href: "/contact", open_in_new_tab: false, display_order: 5, is_published: true, created_at: NOW, updated_at: NOW },
 
-  { id: "nav-hb-1", brand_key: "elara", placement: "header_brand", label: "MAYON ELARA", href: "/mayon-elara", open_in_new_tab: false, display_order: 1, is_published: true, created_at: NOW, updated_at: NOW },
+  { id: "nav-hb-1", brand_key: "elara", placement: "header_brand", label: "MAYONELARA", href: "/mayon-elara", open_in_new_tab: false, display_order: 1, is_published: true, created_at: NOW, updated_at: NOW },
   { id: "nav-hb-2", brand_key: "academy", placement: "header_brand", label: "MAP ACADEMY", href: "/map-academy", open_in_new_tab: false, display_order: 2, is_published: true, created_at: NOW, updated_at: NOW },
 
   { id: "nav-ft-1", brand_key: "mayon", placement: "footer_treatment", label: "All Services", href: "/services", open_in_new_tab: false, display_order: 1, is_published: true, created_at: NOW, updated_at: NOW },
@@ -100,7 +100,7 @@ export const DEFAULT_NAVIGATION_ITEMS: NavigationItemRow[] = [
   { id: "nav-ft-6", brand_key: "mayon", placement: "footer_treatment", label: "Permanent Makeup", href: "/pmu", open_in_new_tab: false, display_order: 6, is_published: true, created_at: NOW, updated_at: NOW },
 
   { id: "nav-fc-1", brand_key: "mayon", placement: "footer_clinic", label: "About Us", href: "/about", open_in_new_tab: false, display_order: 1, is_published: true, created_at: NOW, updated_at: NOW },
-  { id: "nav-fc-2", brand_key: "mayon", placement: "footer_clinic", label: "Mayon Elara", href: "/mayon-elara", open_in_new_tab: false, display_order: 2, is_published: true, created_at: NOW, updated_at: NOW },
+  { id: "nav-fc-2", brand_key: "mayon", placement: "footer_clinic", label: "MayonElara", href: "/mayon-elara", open_in_new_tab: false, display_order: 2, is_published: true, created_at: NOW, updated_at: NOW },
   { id: "nav-fc-3", brand_key: "mayon", placement: "footer_clinic", label: "MAP Academy", href: "/map-academy", open_in_new_tab: false, display_order: 3, is_published: true, created_at: NOW, updated_at: NOW },
   { id: "nav-fc-4", brand_key: "mayon", placement: "footer_clinic", label: "Contact Us", href: "/contact", open_in_new_tab: false, display_order: 4, is_published: true, created_at: NOW, updated_at: NOW },
   { id: "nav-fc-5", brand_key: "mayon", placement: "footer_clinic", label: "Privacy Policy", href: "/privacy-policy", open_in_new_tab: false, display_order: 5, is_published: true, created_at: NOW, updated_at: NOW },
@@ -1175,7 +1175,7 @@ export const DEFAULT_FAQS: FaqRow[] = [
     brand_key: "mayon",
     question: "Are PMU procedures dermatologist-led and safe?",
     answer:
-      "Yes. All cosmetic and paramedical PMU procedures at Mayon Aesthetic Centre and Mayon Elara follow dermatologist-guided assessment, medical-grade sterilisation, single-use cartridges, and high-grade pigments.",
+      "Yes. All cosmetic and paramedical PMU procedures at Mayon Aesthetic Centre and MayonElara follow dermatologist-guided assessment, medical-grade sterilisation, single-use cartridges, and high-grade pigments.",
     category: "PMU",
     display_order: 4,
     is_published: true,
@@ -1408,7 +1408,7 @@ export const DEFAULT_FAQS: FaqRow[] = [
     brand_key: "mayon",
     question: "Where is Mayon Aesthetic Centre located and what are the clinic hours?",
     answer:
-      "We are located at 1st Floor, Lingavel Towers, Velachery Bypass Rd, Velachery, Chennai 600042 (Mayon Elara Studio at 100 Feet Road, Velachery). Open 10:30 AM to 7:30 PM, Mondays off. Prior appointment is mandatory.",
+      "We are located at 1st Floor, Lingavel Towers, Velachery Bypass Rd, Velachery, Chennai 600042 (MayonElara Studio at 100 Feet Road, Velachery). Open 10:30 AM to 7:30 PM, Mondays off. Prior appointment is mandatory.",
     category: "Booking & Clinic",
     display_order: 23,
     is_published: true,
@@ -1420,7 +1420,7 @@ export const DEFAULT_FAQS: FaqRow[] = [
     brand_key: "mayon",
     question: "How do I book an appointment or explore MAP Academy courses?",
     answer:
-      "Use the WhatsApp booking form on any page, call us directly, or explore Mayon Elara (Nails, Brows, Lashes & PMU Studio) and MAP Academy (Fellowships, Masterclasses & Workshops) from the top brand switcher.",
+      "Use the WhatsApp booking form on any page, call us directly, or explore MayonElara (Nails, Brows, Lashes & PMU Studio) and MAP Academy (Fellowships, Masterclasses & Workshops) from the top brand switcher.",
     category: "Booking & Clinic",
     display_order: 24,
     is_published: true,

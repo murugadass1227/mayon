@@ -266,7 +266,7 @@ export function NavigationEditorClient({
           placement === "header"
             ? "Header Navigation Links"
             : placement === "header_brand"
-              ? "Header Brand Switcher Buttons (MAYON ELARA / MAP ACADEMY)"
+              ? "Header Brand Switcher Buttons (MAYONELARA / MAP ACADEMY)"
               : placement === "footer_treatment"
                 ? "Footer Treatments / Programmes Links"
                 : "Footer Quick Links";

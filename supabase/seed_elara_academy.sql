@@ -1,4 +1,4 @@
--- Mayon Elara & MAP Academy Idempotent Seed Data
+-- MayonElara & MAP Academy Idempotent Seed Data
 -- Safe to re-run repeatedly; preserves all existing Mayon Clinic rows ('mayon').
 
 -- ---------------------------------------------------------------------------
@@ -13,15 +13,15 @@ INSERT INTO public.site_settings (
 )
 VALUES
 (
-  'elara', 'elara', 'Mayon Elara', 'NAILS. BROWS. LASHES.',
+  'elara', 'elara', 'MayonElara', 'NAILS. BROWS. LASHES.',
   'Nails. Brows. Lashes. You are beauty, beautifully detailed — enhancing natural beauty through precision, artistry and personalised care.',
-  'Your beauty, beautifully detailed.', '© {YEAR} MAYON ELARA',
+  'Your beauty, beautifully detailed.', '© {YEAR} MAYONELARA',
   '+917200605707', '+91-7200605707', '+917200605707', '+91-7200605707', '917200605707', 'https://wa.me/917200605707',
   'mayonaestheticcentre@gmail.com', '100 feet road, Velachery, Chennai, Tamil Nadu', '100 Feet Road, Velachery, Chennai',
   '10.30am to 7.30pm (Mondays off)',
   'https://maps.google.com/?q=100+Feet+Road+Velachery+Chennai',
   'https://www.google.com/maps?q=100+Feet+Road+Velachery+Chennai&output=embed',
-  '/images/branding/mayon-elara-logo.jpg', 'Mayon Elara — Nails, Brows, Lashes',
+  '/images/branding/mayon-elara-logo.jpg', 'MayonElara — Nails, Brows, Lashes',
   '/images/branding/mayon-elara-logo.jpg', '/images/branding/mayon-elara-logo.jpg',
   'Book Appointment', '+917200605707',
   '[
@@ -43,7 +43,7 @@ VALUES
   ]'::jsonb,
   true,
   '[
-    "Welcome to **Mayon Elara** — Nails. Brows. Lashes.",
+    "Welcome to **MayonElara** — Nails. Brows. Lashes.",
     "Discover flagship Feather Brows, Dark Lip Neutralisation, Waterline Eyeliner, Nail Studio, and specialised Hand & Foot Care rituals.",
     "Please type your **Phone Number***"
   ]'::jsonb,
@@ -121,7 +121,7 @@ ON CONFLICT (setting_key) DO UPDATE SET
 DELETE FROM public.navigation_items WHERE placement = 'header_brand';
 INSERT INTO public.navigation_items (brand_key, placement, label, href, open_in_new_tab, display_order, is_published)
 VALUES
-  ('elara', 'header_brand', 'MAYON ELARA', '/mayon-elara', false, 1, true),
+  ('elara', 'header_brand', 'MAYONELARA', '/mayon-elara', false, 1, true),
   ('academy', 'header_brand', 'MAP ACADEMY', '/map-academy', false, 2, true);
 
 DELETE FROM public.navigation_items WHERE brand_key IN ('elara', 'academy') AND placement <> 'header_brand';
@@ -133,7 +133,7 @@ VALUES
   ('elara', 'footer_treatment', 'Brow & Lash Studio', '/mayon-elara#elara-brow-beauty', false, 4, true),
   ('elara', 'footer_treatment', 'Nail Studio', '/mayon-elara#elara-nails', false, 5, true),
   ('elara', 'footer_treatment', 'Hand & Foot Protocols', '/mayon-elara#elara-hand-foot', false, 6, true),
-  ('elara', 'footer_clinic', 'About Mayon Elara', '/mayon-elara#elara-about', false, 1, true),
+  ('elara', 'footer_clinic', 'About MayonElara', '/mayon-elara#elara-about', false, 1, true),
   ('elara', 'footer_clinic', 'Book Appointment', '/mayon-elara#elara-booking', false, 2, true),
   ('elara', 'footer_clinic', 'Mayon Aesthetic Centre', '/', false, 3, true),
   ('elara', 'footer_clinic', 'MAP Academy', '/map-academy', false, 4, true),
@@ -145,14 +145,14 @@ VALUES
   ('academy', 'footer_clinic', 'About MAP Academy', '/map-academy#academy-about', false, 1, true),
   ('academy', 'footer_clinic', 'Admissions & Enquiries', '/map-academy#academy-admissions', false, 2, true),
   ('academy', 'footer_clinic', 'Mayon Aesthetic Centre', '/', false, 3, true),
-  ('academy', 'footer_clinic', 'Mayon Elara', '/mayon-elara', false, 4, true);
+  ('academy', 'footer_clinic', 'MayonElara', '/mayon-elara', false, 4, true);
 
 -- ---------------------------------------------------------------------------
 -- 3. Pages & SEO Settings
 -- ---------------------------------------------------------------------------
 INSERT INTO public.pages (brand_key, slug, route_path, title, is_published)
 VALUES
-  ('elara', 'mayon-elara', '/mayon-elara', 'Mayon Elara', true),
+  ('elara', 'mayon-elara', '/mayon-elara', 'MayonElara', true),
   ('academy', 'map-academy', '/map-academy', 'MAP Academy', true)
 ON CONFLICT (slug) DO UPDATE SET
   brand_key = EXCLUDED.brand_key,
@@ -165,11 +165,11 @@ INSERT INTO public.seo_settings (
 )
 SELECT
   'elara', p.id, '/mayon-elara',
-  'Mayon Elara | Nails. Brows. Lashes. & Signature PMU Studio Chennai',
-  'Mayon Elara — You are beauty, beautifully detailed. Feather Brows, Dark Lip Neutralisation, Waterline Eyeliner, Nail Studio, Lash Services & Specialised Hand & Foot Care at 100 Feet Road, Velachery, Chennai.',
-  'Mayon Elara, Nails Brows Lashes Chennai, Feather Brows Velachery, Dark Lip Neutralisation, Nail Studio Velachery',
+  'MayonElara | Nails. Brows. Lashes. & Signature PMU Studio Chennai',
+  'MayonElara — You are beauty, beautifully detailed. Feather Brows, Dark Lip Neutralisation, Waterline Eyeliner, Nail Studio, Lash Services & Specialised Hand & Foot Care at 100 Feet Road, Velachery, Chennai.',
+  'MayonElara, Nails Brows Lashes Chennai, Feather Brows Velachery, Dark Lip Neutralisation, Nail Studio Velachery',
   '/mayon-elara',
-  'Mayon Elara | Nails. Brows. Lashes.',
+  'MayonElara | Nails. Brows. Lashes.',
   'You are beauty, beautifully detailed. Permanent Makeup, Nails, Brows, Lashes & Restorative Care in Velachery, Chennai.',
   '/images/branding/mayon-elara-logo.jpg',
   true, true
@@ -209,28 +209,28 @@ ON CONFLICT (route_path) DO UPDATE SET
   og_image_url = EXCLUDED.og_image_url;
 
 -- ---------------------------------------------------------------------------
--- 4. Mayon Elara Sections & Items
+-- 4. MayonElara Sections & Items
 -- ---------------------------------------------------------------------------
 INSERT INTO public.page_sections (
   page_id, section_key, eyebrow, title, subtitle, description, body_paragraphs, primary_cta_label, primary_cta_href, secondary_cta_label, secondary_cta_href, image_url, image_alt, badges, display_order, is_published, is_enabled
 )
 SELECT
-  p.id, v.section_key, v.eyebrow, v.title, v.subtitle, v.description, v.body_paragraphs, v.primary_cta_label, v.primary_cta_href, v.secondary_cta_label, v.secondary_cta_href, v.image_url, v.image_alt, v.badges, v.display_order, true, true
+  p.id, v.section_key, v.eyebrow, v.title, v.subtitle, v.description, v.body_paragraphs, v.primary_cta_label, v.primary_cta_href, v.secondary_cta_label, v.secondary_cta_href, v.image_url, v.image_alt, v.badges, v.display_order, true, (v.section_key <> 'elara_about')
 FROM public.pages p
 CROSS JOIN (
   VALUES
   ('elara_hero', 'NAILS. BROWS. LASHES.', 'You are beauty, beautifully detailed.', 'Beauty Is in the Details. We Perfect Them.',
-   'Mayon Elara is a premium beauty and aesthetic destination dedicated to enhancing natural beauty through precision, artistry and personalised care.',
-   '["Combining advanced Permanent Makeup expertise with specialised nail, brow, lash and restorative hand and foot-care treatments, we offer a comprehensive range of beauty services designed around individual needs.","Our approach brings together professional expertise, advanced techniques, quality products and meticulous attention to detail — from perfectly defined brows and beautifully enhanced lips to refined nail artistry and intensive heel restoration.","At Mayon Elara, we believe beauty is not about changing who you are. It is about enhancing what makes you uniquely beautiful."]'::jsonb, 'Book Your Appointment', '#elara-booking', 'Explore Our Services', '#elara-services',
-   'https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/hero-images/elara/elara-hero-modern.jpg', 'Modern luxury Mayon Elara studio editorial portrait featuring sculpted brows, lip blush, and manicured nails',
-   '["MAYON ELARA","Flagship PMU & Beauty Studio","100 Feet Road, Velachery"]'::jsonb, 1),
+   'MayonElara is a premium beauty and aesthetic destination dedicated to enhancing natural beauty through precision, artistry and personalised care.',
+   '["Combining advanced Permanent Makeup expertise with specialised nail, brow, lash and restorative hand and foot-care treatments, we offer a comprehensive range of beauty services designed around individual needs.","Our approach brings together professional expertise, advanced techniques, quality products and meticulous attention to detail — from perfectly defined brows and beautifully enhanced lips to refined nail artistry and intensive heel restoration.","At MayonElara, we believe beauty is not about changing who you are. It is about enhancing what makes you uniquely beautiful."]'::jsonb, 'Book Your Appointment', '#elara-booking', 'Explore Our Services', '#elara-services',
+   'https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/hero-images/elara/elara-hero-modern.jpg', 'Modern luxury MayonElara studio editorial portrait featuring sculpted brows, lip blush, and manicured nails',
+   '["MAYONELARA","Flagship PMU & Beauty Studio","100 Feet Road, Velachery"]'::jsonb, 1),
   ('elara_about', 'About The Brand', 'Beauty Is in the Details. We Perfect Them.', '', '',
-   '["Mayon Elara is a premium beauty and aesthetic destination dedicated to enhancing natural beauty through precision, artistry and personalised care.","Combining advanced Permanent Makeup expertise with specialised nail, brow, lash and restorative hand and foot-care treatments, we offer a comprehensive range of beauty services designed around individual needs.","Our approach brings together professional expertise, advanced techniques, quality products and meticulous attention to detail.","From perfectly defined brows and beautifully enhanced lips to refined nail artistry and intensive heel restoration, every treatment is thoughtfully designed to deliver results that complement your individuality.","At Mayon Elara, we believe beauty is not about changing who you are. It is about enhancing what makes you uniquely beautiful."]'::jsonb,
-   '', '', '', '', 'https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/hero-images/elara/elara-hero-modern.jpg', 'Natural brow artistry and luminous Indian skin finishing at Mayon Elara', '[]'::jsonb, 2),
+   '["MayonElara is a premium beauty and aesthetic destination dedicated to enhancing natural beauty through precision, artistry and personalised care.","Combining advanced Permanent Makeup expertise with specialised nail, brow, lash and restorative hand and foot-care treatments, we offer a comprehensive range of beauty services designed around individual needs.","Our approach brings together professional expertise, advanced techniques, quality products and meticulous attention to detail.","From perfectly defined brows and beautifully enhanced lips to refined nail artistry and intensive heel restoration, every treatment is thoughtfully designed to deliver results that complement your individuality.","At MayonElara, we believe beauty is not about changing who you are. It is about enhancing what makes you uniquely beautiful."]'::jsonb,
+   '', '', '', '', 'https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/hero-images/elara/elara-hero-modern.jpg', 'Natural brow artistry and luminous Indian skin finishing at MayonElara', '[]'::jsonb, 2),
   ('elara_signature_pmu', 'Our Signature Services', 'Permanent Makeup and Paramedical Micro Pigmentation', 'Advanced Artistry. Beautifully Defined. Lasting Confidence.',
    'Discover advanced Permanent Makeup and paramedical micropigmentation procedures designed to enhance facial features, restore definition and create beautifully balanced results. Our services combine artistic precision, pigment expertise and personalised treatment planning.',
    '[]'::jsonb, '', '', '', '', '', '', '[]'::jsonb, 3),
-  ('elara_why_choose', 'Why Choose Mayon Elara?', 'Expertise That Goes Beyond Beauty.', '',
+  ('elara_why_choose', 'Why Choose MayonElara?', 'Expertise That Goes Beyond Beauty.', '',
    'We believe every individual deserves a treatment experience that is professional, personalised and thoughtfully delivered.',
    '[]'::jsonb, '', '', '', '', '', '', '[]'::jsonb, 4),
   ('elara_booking', 'How To Book', 'Your Beauty Appointment Starts Here',
@@ -252,6 +252,7 @@ ON CONFLICT (page_id, section_key) DO UPDATE SET
   image_url = EXCLUDED.image_url,
   image_alt = EXCLUDED.image_alt,
   badges = EXCLUDED.badges,
+  is_enabled = EXCLUDED.is_enabled,
   display_order = EXCLUDED.display_order;
 
 DELETE FROM public.page_section_items WHERE section_id IN (
@@ -288,7 +289,7 @@ INSERT INTO public.page_sections (
   page_id, section_key, eyebrow, title, subtitle, description, body_paragraphs, primary_cta_label, primary_cta_href, secondary_cta_label, secondary_cta_href, image_url, image_alt, badges, display_order, is_published, is_enabled
 )
 SELECT
-  p.id, v.section_key, v.eyebrow, v.title, v.subtitle, v.description, v.body_paragraphs, v.primary_cta_label, v.primary_cta_href, v.secondary_cta_label, v.secondary_cta_href, v.image_url, v.image_alt, v.badges, v.display_order, true, true
+  p.id, v.section_key, v.eyebrow, v.title, v.subtitle, v.description, v.body_paragraphs, v.primary_cta_label, v.primary_cta_href, v.secondary_cta_label, v.secondary_cta_href, v.image_url, v.image_alt, v.badges, v.display_order, true, (v.section_key <> 'elara_about')
 FROM public.pages p
 CROSS JOIN (
   VALUES
@@ -327,6 +328,7 @@ ON CONFLICT (page_id, section_key) DO UPDATE SET
   image_url = EXCLUDED.image_url,
   image_alt = EXCLUDED.image_alt,
   badges = EXCLUDED.badges,
+  is_enabled = EXCLUDED.is_enabled,
   display_order = EXCLUDED.display_order;
 
 DELETE FROM public.page_section_items WHERE section_id IN (
@@ -433,6 +435,7 @@ FROM (
   ('elara-pmu', 'elara-eyebrow-enhancement', 'elara-ombre-shading', 'Ombré Shading', '', false, 'A soft, gradient brow enhancement technique that creates a beautifully shaded and defined eyebrow appearance.', '', 'https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/elara/services/elara-ombre-brows-v2.jpg', '[]'::jsonb, 2),
   ('elara-pmu', 'elara-eyebrow-enhancement', 'elara-combination-brows', 'Combination Brows', '', false, 'A combination of delicate hair strokes and soft shading to achieve dimension, definition and a naturally enhanced finish.', '', 'https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/services/combination-brows.jpg', '[]'::jsonb, 3),
   ('elara-pmu', 'elara-eyebrow-enhancement', 'elara-microblading', 'Microblading', '', false, 'A precision-based manual hair-stroke technique designed to enhance sparse eyebrows and create the appearance of fuller brows.', '', 'https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/elara/services/elara-microblading-v2.jpg', '[]'::jsonb, 4),
+  ('elara-pmu', 'elara-eyebrow-enhancement', 'elara-nanoblading', 'Nanoblading', '', false, 'Ultra-fine digital machine hair-stroke artistry delivering crisp, feathery brow realism with gentle skin trauma and soft healed retention.', '', 'https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/services/feather-brows.jpg', '[]'::jsonb, 5),
   ('elara-pmu', 'elara-lip-enhancement', 'elara-dark-lip-neutralisation', 'Dark Lip Neutralisation', 'Our Flagship Lip Procedure', true, 'A specialised pigmentation correction approach designed to address darker and uneven lip tones through carefully selected neutralisation techniques.', '', 'https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/elara/services/elara-dark-lip.jpg', '[]'::jsonb, 5),
   ('elara-pmu', 'elara-lip-enhancement', 'elara-smokers-lips-correction', 'Smokers Lips Correction', '', false, 'Targeted corrective neutralisation designed to lighten dark borders and uneven lip discolouration for a naturally even, healthy-looking lip tone.', '', 'https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/pmu-lips-indian.jpg', '[]'::jsonb, 6),
   ('elara-pmu', 'elara-lip-enhancement', 'elara-lip-blush', 'Lip Blush', '', false, 'A semi-permanent lip enhancement procedure designed to add soft colour, improve definition and create a naturally refreshed lip appearance.', '', 'https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/elara/services/elara-lip-blush.jpg', '[]'::jsonb, 7),

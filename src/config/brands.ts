@@ -40,8 +40,8 @@ export const BRAND_WORKSPACES: Record<BrandKey, BrandThemeMeta> = {
   },
   elara: {
     key: "elara",
-    label: "Mayon Elara",
-    shortLabel: "MAYON ELARA",
+    label: "MayonElara",
+    shortLabel: "MAYONELARA",
     subtitle: "Nails · Brows · Lashes · PMU Studio",
     routePath: "/mayon-elara",
     logoUrl: "/images/branding/mayon-elara-logo.jpg",
@@ -211,19 +211,19 @@ function makeItemTreatment(
 }
 
 // ===========================================================================
-// MAYON ELARA DEFAULTS
+// MAYONELARA DEFAULTS
 // ===========================================================================
 
 export const DEFAULT_ELARA_SITE_SETTINGS: SiteSettingsRow = {
   id: "default-elara-site-settings",
   brand_key: "elara",
   setting_key: "elara",
-  clinic_name: "Mayon Elara",
+  clinic_name: "MayonElara",
   brand_tagline: "NAILS. BROWS. LASHES.",
   footer_tagline:
     "Nails. Brows. Lashes. You are beauty, beautifully detailed — enhancing natural beauty through precision, artistry and personalised care.",
   footer_note: "Your beauty, beautifully detailed.",
-  copyright_text: "© {YEAR} MAYON ELARA",
+  copyright_text: "© {YEAR} MAYONELARA",
   phone: "+917200605707",
   phone_display: "+91-7200605707",
   ivr_phone: "+917200605707",
@@ -238,7 +238,7 @@ export const DEFAULT_ELARA_SITE_SETTINGS: SiteSettingsRow = {
   maps_embed_url:
     "https://www.google.com/maps?q=100+Feet+Road+Velachery+Chennai&output=embed",
   logo_url: "/images/branding/mayon-elara-logo.jpg",
-  logo_alt: "Mayon Elara — Nails, Brows, Lashes",
+  logo_alt: "MayonElara — Nails, Brows, Lashes",
   about_logo_url: "/images/branding/mayon-elara-logo.jpg",
   chat_avatar_url: "/images/branding/mayon-elara-logo.jpg",
   header_cta_label: "Book Appointment",
@@ -274,7 +274,7 @@ export const DEFAULT_ELARA_SITE_SETTINGS: SiteSettingsRow = {
   ],
   chat_widget_enabled: true,
   chat_intro_messages: [
-    "Welcome to **Mayon Elara** — Nails. Brows. Lashes.",
+    "Welcome to **MayonElara** — Nails. Brows. Lashes.",
     "Discover flagship Feather Brows, Dark Lip Neutralisation, Waterline Eyeliner, Nail Studio, and specialised Hand & Foot Care rituals.",
     "Please type your **Phone Number***",
   ],
@@ -296,19 +296,19 @@ export const DEFAULT_ELARA_SECTIONS: Record<string, SectionWithItems> = {
     title: "You are beauty, beautifully detailed.",
     subtitle: "Beauty Is in the Details. We Perfect Them.",
     description:
-      "Mayon Elara is a premium beauty and aesthetic destination dedicated to enhancing natural beauty through precision, artistry and personalised care.",
+      "MayonElara is a premium beauty and aesthetic destination dedicated to enhancing natural beauty through precision, artistry and personalised care.",
     body_paragraphs: [
       "Combining advanced Permanent Makeup expertise with specialised nail, brow, lash and restorative hand and foot-care treatments, we offer a comprehensive range of beauty services designed around individual needs.",
       "Our approach brings together professional expertise, advanced techniques, quality products and meticulous attention to detail — from perfectly defined brows and beautifully enhanced lips to refined nail artistry and intensive heel restoration.",
-      "At Mayon Elara, we believe beauty is not about changing who you are. It is about enhancing what makes you uniquely beautiful.",
+      "At MayonElara, we believe beauty is not about changing who you are. It is about enhancing what makes you uniquely beautiful.",
     ],
     primary_cta_label: "Book Your Appointment",
     primary_cta_href: "#elara-booking",
     secondary_cta_label: "Explore Our Services",
     secondary_cta_href: "#elara-services",
     image_url: "https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/hero-images/elara/elara-hero-modern.jpg",
-    image_alt: "Modern luxury Mayon Elara studio editorial portrait featuring sculpted brows, lip blush, and manicured nails",
-    badges: ["MAYON ELARA", "Flagship PMU & Beauty Studio", "100 Feet Road, Velachery"],
+    image_alt: "Modern luxury MayonElara studio editorial portrait featuring sculpted brows, lip blush, and manicured nails",
+    badges: ["MAYONELARA", "Flagship PMU & Beauty Studio", "100 Feet Road, Velachery"],
     display_order: 1,
   }),
   elara_about: makeBrandSection({
@@ -318,14 +318,14 @@ export const DEFAULT_ELARA_SECTIONS: Record<string, SectionWithItems> = {
     eyebrow: "About The Brand",
     title: "Beauty Is in the Details. We Perfect Them.",
     body_paragraphs: [
-      "Mayon Elara is a premium beauty and aesthetic destination dedicated to enhancing natural beauty through precision, artistry and personalised care.",
+      "MayonElara is a premium beauty and aesthetic destination dedicated to enhancing natural beauty through precision, artistry and personalised care.",
       "Combining advanced Permanent Makeup expertise with specialised nail, brow, lash and restorative hand and foot-care treatments, we offer a comprehensive range of beauty services designed around individual needs.",
       "Our approach brings together professional expertise, advanced techniques, quality products and meticulous attention to detail.",
       "From perfectly defined brows and beautifully enhanced lips to refined nail artistry and intensive heel restoration, every treatment is thoughtfully designed to deliver results that complement your individuality.",
-      "At Mayon Elara, we believe beauty is not about changing who you are. It is about enhancing what makes you uniquely beautiful.",
+      "At MayonElara, we believe beauty is not about changing who you are. It is about enhancing what makes you uniquely beautiful.",
     ],
     image_url: "https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/hero-images/elara/elara-hero-modern.jpg",
-    image_alt: "Natural brow artistry and luminous Indian skin finishing at Mayon Elara",
+    image_alt: "Natural brow artistry and luminous Indian skin finishing at MayonElara",
     display_order: 2,
     is_enabled: false,
   }),
@@ -345,7 +345,7 @@ export const DEFAULT_ELARA_SECTIONS: Record<string, SectionWithItems> = {
       id: "sec-elara-why",
       page_id: "mayon-elara",
       section_key: "elara_why_choose",
-      eyebrow: "Why Choose Mayon Elara?",
+      eyebrow: "Why Choose MayonElara?",
       title: "Expertise That Goes Beyond Beauty.",
       description:
         "We believe every individual deserves a treatment experience that is professional, personalised and thoughtfully delivered.",
@@ -418,6 +418,7 @@ export const DEFAULT_ELARA_TREATMENTS: TreatmentRow[] = [
   makeItemTreatment({ id: "tr-elara-ombre-shading", brand_key: "elara", slug: "elara-ombre-shading", name: "Ombré Shading", category_id: "cat-elara-pmu", subcategory_id: "sub-elara-brows", full_description: "A soft, gradient brow enhancement technique that creates a beautifully shaded and defined eyebrow appearance.", image_url: "https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/elara/services/elara-ombre-brows-v2.jpg", display_order: 2 }),
   makeItemTreatment({ id: "tr-elara-combo-brows", brand_key: "elara", slug: "elara-combination-brows", name: "Combination Brows", category_id: "cat-elara-pmu", subcategory_id: "sub-elara-brows", full_description: "A combination of delicate hair strokes and soft shading to achieve dimension, definition and a naturally enhanced finish.", image_url: "https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/services/combination-brows.jpg", display_order: 3 }),
   makeItemTreatment({ id: "tr-elara-microblading", brand_key: "elara", slug: "elara-microblading", name: "Microblading", category_id: "cat-elara-pmu", subcategory_id: "sub-elara-brows", full_description: "A precision-based manual hair-stroke technique designed to enhance sparse eyebrows and create the appearance of fuller brows.", image_url: "https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/elara/services/elara-microblading-v2.jpg", display_order: 4 }),
+  makeItemTreatment({ id: "tr-elara-nanoblading", brand_key: "elara", slug: "elara-nanoblading", name: "Nanoblading", category_id: "cat-elara-pmu", subcategory_id: "sub-elara-brows", full_description: "Ultra-fine digital machine hair-stroke artistry delivering crisp, feathery brow realism with gentle skin trauma and soft healed retention.", image_url: "https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/services/feather-brows.jpg", display_order: 5 }),
 
   // Lip Enhancement & Neutralisation
   makeItemTreatment({ id: "tr-elara-lip-neutralisation", brand_key: "elara", slug: "elara-dark-lip-neutralisation", name: "Dark Lip Neutralisation", category_id: "cat-elara-pmu", subcategory_id: "sub-elara-lips", badge: "Our Flagship Lip Procedure", full_description: "A specialised pigmentation correction approach designed to address darker and uneven lip tones through carefully selected neutralisation techniques.", image_url: "https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/elara/services/elara-dark-lip.jpg", is_featured: true, display_order: 5 }),
@@ -891,12 +892,12 @@ export const DEFAULT_ELARA_SEO: SeoSettingsRow = {
   brand_key: "elara",
   page_id: "mayon-elara",
   route_path: "/mayon-elara",
-  meta_title: "Mayon Elara | Nails. Brows. Lashes. & Signature PMU Studio Chennai",
+  meta_title: "MayonElara | Nails. Brows. Lashes. & Signature PMU Studio Chennai",
   meta_description:
-    "Mayon Elara — You are beauty, beautifully detailed. Feather Brows, Dark Lip Neutralisation, Waterline Eyeliner, Nail Studio, Lash Services & Specialised Hand & Foot Care at 100 Feet Road, Velachery, Chennai.",
-  keywords: "Mayon Elara, Nails Brows Lashes Chennai, Feather Brows Velachery, Dark Lip Neutralisation, Nail Studio Velachery",
+    "MayonElara — You are beauty, beautifully detailed. Feather Brows, Dark Lip Neutralisation, Waterline Eyeliner, Nail Studio, Lash Services & Specialised Hand & Foot Care at 100 Feet Road, Velachery, Chennai.",
+  keywords: "MayonElara, Nails Brows Lashes Chennai, Feather Brows Velachery, Dark Lip Neutralisation, Nail Studio Velachery",
   canonical_url: "/mayon-elara",
-  og_title: "Mayon Elara | Nails. Brows. Lashes.",
+  og_title: "MayonElara | Nails. Brows. Lashes.",
   og_description: "You are beauty, beautifully detailed. Permanent Makeup, Nails, Brows, Lashes & Restorative Care in Velachery, Chennai.",
   og_image_url: "/images/branding/mayon-elara-logo.jpg",
   allow_indexing: true,

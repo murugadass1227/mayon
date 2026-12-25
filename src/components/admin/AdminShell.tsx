@@ -29,7 +29,7 @@ function buildSidebarNav(brand: BrandKey): NavEntry[] {
         icon: "Globe",
         children: [
           { label: "Header & Branding", href: "/admin/content/header" },
-          { label: "Mayon Elara Page", href: "/admin/content/mayon-elara" },
+          { label: "MayonElara Page", href: "/admin/content/mayon-elara" },
           { label: "Footer & Socials", href: "/admin/content/footer" },
         ],
       },
@@ -144,7 +144,7 @@ function getBreadcrumbs(pathname: string): { label: string; href?: string }[] {
     contact: "Contact Page",
     footer: "Footer",
     "privacy-policy": "Privacy Policy",
-    "mayon-elara": "Mayon Elara Page",
+    "mayon-elara": "MayonElara Page",
     "map-academy": "MAP Academy Page",
     story: "Student Journey",
     services: "Services & Programmes",

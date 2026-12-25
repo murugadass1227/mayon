@@ -89,7 +89,7 @@ test.describe("Interactive Navigation, Accordions & Anchor Scrolling", () => {
       .click();
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/", { waitUntil: "domcontentloaded" });
-    await page.locator("header").getByRole("link", { name: /MAYON ELARA/i }).click();
+    await page.locator("header").getByRole("link", { name: /MAYONELARA/i }).click();
     await expect(page).toHaveURL(/\/mayon-elara/);
     await expect(page.getByRole("heading", { name: /You are beauty, beautifully detailed/i })).toBeVisible();
 
@@ -124,10 +124,10 @@ test.describe("Interactive Navigation, Accordions & Anchor Scrolling", () => {
       },
       {
         path: "/mayon-elara",
-        title: "Mayon Elara Studio",
+        title: "MayonElara Studio",
         topic: "Feather Brows & PMU",
         waNumber: "917200605707",
-        crestSelector: 'img[alt*="Mayon Elara"]',
+        crestSelector: 'img[alt*="MayonElara"]',
       },
       {
         path: "/map-academy",
@@ -278,7 +278,7 @@ test.describe("Reduced Motion & Admin Security Boundaries", () => {
       const aside = page.locator("aside");
       await expect(aside).toBeVisible();
       await expect(aside.getByText("Mayon Aesthetic Centre", { exact: true })).toBeVisible();
-      await expect(aside.getByText("Mayon Elara", { exact: true })).toBeVisible();
+      await expect(aside.getByText("MayonElara", { exact: true })).toBeVisible();
       await expect(aside.getByText("MAP Academy", { exact: true })).toBeVisible();
 
       const mayonCrest = aside.locator(".logo-mask-forest").first();

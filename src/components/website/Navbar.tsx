@@ -32,7 +32,7 @@ const BRAND_SWITCH_BOXES: BrandBox[] = [
   },
   {
     brandKey: "elara",
-    label: "Mayon Elara",
+    label: "MayonElara",
     href: "/mayon-elara",
     baseClass:
       "border-[#3A0642] bg-[#3A0642] text-[#FCFBF8] hover:bg-[#240329] shadow-[0_6px_16px_rgba(58,6,66,0.24)]",
@@ -219,7 +219,10 @@ export function Navbar({
 
             <Link
               href={logoDestination}
-              className="focus-luxury absolute left-1/2 top-1/2 flex shrink-0 -translate-x-1/2 -translate-y-1/2 items-center rounded-lg py-0.5 sm:py-1 lg:static lg:translate-x-0 lg:translate-y-0"
+              className={cn(
+                "focus-luxury absolute left-1/2 top-1/2 flex shrink-0 -translate-x-1/2 -translate-y-1/2 items-center rounded-lg lg:static lg:translate-x-0 lg:translate-y-0",
+                activeBrand === "mayon" ? "h-[54px] overflow-hidden sm:h-[70px]" : "py-0.5 sm:py-1"
+              )}
               aria-label={`${activeSettings.clinic_name} — Home`}
             >
               <MayonLogo
@@ -228,8 +231,8 @@ export function Navbar({
                 tone="forest"
                 className={
                   activeBrand === "mayon"
-                    ? "w-[122px] sm:w-[162px] xl:w-[190px]"
-                    : "w-auto"
+                    ? "w-[180px] translate-y-[2px] sm:w-[210px] xl:w-[228px]"
+                    : "w-[184px] sm:w-[224px] xl:w-[244px]"
                 }
               />
             </Link>

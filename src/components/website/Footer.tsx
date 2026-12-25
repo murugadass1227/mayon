@@ -63,7 +63,7 @@ export function Footer({
           iconColor: "text-[#D6B463]",
           divider: "border-[#FCFBF8]/15",
           col1Label: "Studio Services",
-          col2Label: "Mayon Elara",
+          col2Label: "MayonElara",
           logoHref: "/mayon-elara",
         }
       : activeBrand === "academy"
@@ -102,14 +102,21 @@ export function Footer({
           <div className="lg:col-span-4">
             <Link
               href={footerTheme.logoHref}
-              className="focus-luxury inline-block rounded-lg"
+              className={cn(
+                "focus-luxury inline-flex items-center rounded-lg",
+                activeBrand === "mayon" ? "h-[66px] overflow-hidden sm:h-[78px]" : ""
+              )}
               aria-label={activeSettings.clinic_name}
             >
               <MayonLogo
                 logoUrl={activeSettings.logo_url}
                 alt={activeSettings.logo_alt || activeSettings.clinic_name}
                 tone="ivory"
-                className={activeBrand === "mayon" ? "w-[172px] sm:w-[252px]" : ""}
+                className={
+                  activeBrand === "mayon"
+                    ? "w-[235px] translate-y-[3px] sm:w-[270px]"
+                    : "w-[228px] sm:w-[272px]"
+                }
               />
             </Link>
             <p className="mt-3 max-w-sm font-body text-[12px] leading-[1.65] text-white/85 sm:mt-4 sm:text-[13.5px] sm:leading-[1.75]">
