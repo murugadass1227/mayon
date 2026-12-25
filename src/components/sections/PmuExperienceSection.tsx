@@ -48,17 +48,13 @@ function RotatingGalleryMedia({
   if (!currentSrc) return null;
 
   return (
-    <div className={cn("relative overflow-hidden bg-[#E1E8DF]", className)}>
+    <div className={cn("relative overflow-hidden bg-[#EEF1EC]", className)}>
       <Image
         src={currentSrc}
         alt={alt}
         fill
         sizes="(max-width: 1024px) 100vw, 480px"
-        className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
-      />
-      <div
-        className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgba(24,56,45,0.24),transparent_55%)]"
-        aria-hidden
+        className="object-contain object-center transition-transform duration-700 group-hover:scale-[1.03]"
       />
     </div>
   );
@@ -167,14 +163,14 @@ export function PmuExperienceSection({
               </FadeIn>
 
               <RevealImage immediate className="lg:col-span-6">
-                <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-[#DDDCD5] bg-[#E1E8DF] shadow-[0_14px_34px_rgba(24,56,45,0.12)] sm:aspect-[4/3] sm:rounded-2xl sm:shadow-[0_18px_45px_rgba(24,56,45,0.12)]">
+                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-[#DDDCD5] bg-[#EEF1EC] shadow-[0_14px_34px_rgba(24,56,45,0.12)] sm:rounded-2xl sm:shadow-[0_18px_45px_rgba(24,56,45,0.12)]">
                   <Image
                     src={hero.image_url || "https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/pmu-paramedical-modern.jpg"}
                     alt={hero.image_alt || "Permanent makeup artistry at Mayon Aesthetic Centre"}
                     fill
                     priority
                     sizes="(max-width: 1024px) 100vw, 560px"
-                    className="object-cover"
+                    className="object-contain object-center"
                   />
                 </div>
               </RevealImage>
@@ -238,14 +234,14 @@ export function PmuExperienceSection({
                 className="card-luxury card-luxury-hover focus-luxury group mt-4 cursor-pointer overflow-hidden border-[#C2A36B]/45 text-left sm:mt-8"
               >
                 <div className="grid grid-cols-1 lg:grid-cols-12">
-                  <div className="relative min-h-[170px] overflow-hidden bg-[#E1E8DF] sm:min-h-[280px] lg:col-span-5 lg:min-h-[400px]">
+                  <div className="relative min-h-[220px] overflow-hidden bg-[#EEF1EC] sm:min-h-[300px] lg:col-span-5 lg:min-h-[400px]">
                     <Image
                       src={featuredCosmetic.image_url || "https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/pmu-brows-indian.jpg"}
                       alt={featuredCosmetic.image_alt || featuredCosmetic.name}
                       fill
                       priority
                       sizes="(max-width: 1024px) 100vw, 480px"
-                      className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+                      className="object-contain object-center transition-transform duration-700 group-hover:scale-[1.03]"
                     />
                     <div className="absolute left-2.5 top-2.5 z-[1] flex flex-wrap gap-1.5 sm:left-4 sm:top-4 sm:gap-2">
                       {featuredCosmetic.badge ? (
@@ -297,13 +293,13 @@ export function PmuExperienceSection({
                     className="card-luxury card-luxury-hover focus-luxury group flex h-full cursor-pointer flex-row overflow-hidden text-left"
                   >
                     {t.image_url ? (
-                      <div className="relative min-h-[108px] w-[98px] shrink-0 overflow-hidden bg-[#E1E8DF] sm:w-[40%] sm:min-h-[220px]">
+                      <div className="relative min-h-[120px] w-[112px] shrink-0 overflow-hidden bg-[#EEF1EC] sm:min-h-[220px] sm:w-[40%]">
                         <Image
                           src={t.image_url}
                           alt={t.image_alt || t.name}
                           fill
-                          sizes="(max-width: 640px) 104px, 320px"
-                          className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+                          sizes="(max-width: 640px) 120px, 320px"
+                          className="object-contain object-center transition-transform duration-700 group-hover:scale-[1.03]"
                         />
                       </div>
                     ) : null}

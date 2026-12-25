@@ -108,17 +108,13 @@ export function TreatmentsOverviewSection({
                   className="focus-luxury min-w-0 shrink-0 grow-0 cursor-pointer snap-start basis-[78%] text-left sm:basis-[72%] lg:basis-[54%] xl:basis-[48%]"
                 >
                   <div className="card-luxury card-luxury-hover group flex h-full flex-col overflow-hidden lg:grid lg:grid-cols-12">
-                    <div className="relative aspect-[16/9] max-h-[145px] w-full overflow-hidden sm:aspect-[16/10] sm:max-h-none lg:col-span-5 lg:aspect-auto lg:min-h-[300px]">
+                    <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#EEF1EC] lg:col-span-5 lg:aspect-auto lg:min-h-[300px]">
                       <Image
                         src={item.image_url || "https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/treatments-skin-modern.jpg"}
                         alt={item.image_alt || item.title}
                         fill
                         sizes="(max-width: 1024px) 90vw, 320px"
-                        className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
-                      />
-                      <div
-                        className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgba(24,56,45,0.28),transparent_55%)]"
-                        aria-hidden
+                        className="object-contain object-center transition-transform duration-700 group-hover:scale-[1.03]"
                       />
                       {item.badge_text ? (
                         <div className="absolute left-2.5 top-2.5 z-[1] sm:left-3.5 sm:top-3.5">

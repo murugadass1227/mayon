@@ -57,11 +57,11 @@ function TreatmentCard({
       className="card-luxury card-luxury-hover focus-luxury group flex h-full cursor-pointer flex-row overflow-hidden text-left"
     >
       {mediaSrc ? (
-        <div className="relative min-h-[112px] w-[98px] shrink-0 overflow-hidden bg-[#E1E8DF] sm:w-[40%] sm:min-h-[230px]">
+        <div className="relative min-h-[120px] w-[112px] shrink-0 overflow-hidden bg-[#EEF1EC] sm:min-h-[230px] sm:w-[40%]">
           {isVideoAsset(mediaSrc) ? (
             <video
               src={mediaSrc}
-              className="h-full w-full object-cover"
+              className="h-full w-full object-contain object-center"
               autoPlay
               muted
               loop
@@ -73,14 +73,10 @@ function TreatmentCard({
               src={mediaSrc}
               alt={mediaAlt}
               fill
-              sizes="(max-width: 640px) 104px, (max-width: 1024px) 40vw, 320px"
-              className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+              sizes="(max-width: 640px) 120px, (max-width: 1024px) 40vw, 320px"
+              className="object-contain object-center transition-transform duration-700 group-hover:scale-[1.03]"
             />
           )}
-          <div
-            className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgba(24,56,45,0.2),transparent_55%)]"
-            aria-hidden
-          />
           {treatment.badge ? (
             <div className="absolute left-1.5 top-1.5 z-[1] hidden sm:left-3 sm:top-3 sm:block">
               <ClinicBadge variant="ivory">{treatment.badge}</ClinicBadge>

@@ -460,13 +460,13 @@ export function AcademyExperience({
                     className="focus-luxury group flex min-w-0 shrink-0 grow-0 cursor-pointer snap-start basis-[80%] flex-col overflow-hidden rounded-2xl border border-[#D2DFEE] bg-white text-left shadow-xs transition-all hover:border-[#0B3C7A] hover:shadow-[0_14px_32px_rgba(6,38,82,0.1)] sm:basis-[48%] sm:rounded-3xl lg:shrink lg:grow lg:basis-0"
                   >
                     {prog.image_url ? (
-                      <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#EEF4FB] sm:aspect-[16/9.5]">
+                      <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#EEF4FB]">
                         <Image
                           src={prog.image_url}
                           alt={prog.image_alt || prog.name}
                           fill
                           sizes="(max-width: 640px) 80vw, (max-width: 1024px) 48vw, 33vw"
-                          className="object-cover transition-transform duration-500 group-hover:scale-105"
+                          className="object-contain object-center transition-transform duration-500 group-hover:scale-[1.03]"
                         />
                         {prog.badge ? (
                           <span className="absolute left-2.5 top-2.5 rounded-full bg-[#0B3C7A] px-2.5 py-0.5 font-body text-[8.5px] font-semibold uppercase tracking-[0.1em] text-[#F1CF8D] sm:left-3.5 sm:top-3.5 sm:px-3 sm:py-1 sm:text-[10px] sm:tracking-[0.12em]">
@@ -542,13 +542,13 @@ export function AcademyExperience({
           {masterclassCat ? (
             <div className="flex flex-col overflow-hidden rounded-2xl border border-[#D2DFEE] bg-[#F7FAFD] shadow-xs sm:rounded-3xl lg:col-span-7">
               {masterclasses[0]?.image_url ? (
-                <div className="relative aspect-[16/8] w-full overflow-hidden bg-[#EEF4FB]">
+                <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#EEF4FB] sm:aspect-[16/10]">
                   <Image
                     src={masterclasses[0].image_url}
                     alt={masterclasses[0].image_alt || masterclassCat.name}
                     fill
                     sizes="(max-width: 1024px) 100vw, 58vw"
-                    className="object-cover"
+                    className="object-contain object-center"
                   />
                   <div
                     className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgba(6,38,82,0.38),transparent_55%)]"
@@ -599,13 +599,13 @@ export function AcademyExperience({
             >
               <div>
                 {workshops[0]?.image_url ? (
-                  <div className="relative aspect-[16/8.5] w-full overflow-hidden bg-[#0B3C7A]">
+                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#082F63] sm:aspect-[16/10]">
                     <Image
                       src={workshops[0].image_url}
                       alt={workshops[0].image_alt || workshopCat.name}
                       fill
                       sizes="(max-width: 1024px) 100vw, 42vw"
-                      className="object-cover"
+                      className="object-contain object-center"
                     />
                     <div
                       className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgba(6,38,82,0.75),transparent_60%)]"

@@ -58,7 +58,9 @@ function SlotThumbnail({ slot }: { slot: ImageSlotItem }) {
       onError={() => setFailed(true)}
       className={cn(
         "transition-transform duration-300 group-hover:scale-[1.03]",
-        slot.group === "branding" ? "object-contain bg-[#FAF9F6] p-3" : "object-cover"
+        slot.group === "branding"
+          ? "bg-[#FAF9F6] object-contain p-3"
+          : "bg-[#F4F2EC] object-contain object-center"
       )}
     />
   );

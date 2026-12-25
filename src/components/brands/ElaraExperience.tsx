@@ -449,7 +449,7 @@ export function ElaraExperience({
                                 alt={item.image_alt || item.name}
                                 fill
                                 sizes="(max-width: 640px) 74vw, (max-width: 1024px) 46vw, 31vw"
-                                className="object-cover transition-transform duration-500 group-hover:scale-105"
+                                className="object-contain object-center transition-transform duration-500 group-hover:scale-[1.03]"
                               />
                               {item.badge ? (
                                 <span className="absolute left-2 top-2 rounded-full bg-[#3A0642] px-2 py-0.5 font-body text-[8px] font-semibold uppercase tracking-[0.09em] text-[#F9E3A1] sm:left-3 sm:top-3 sm:px-3 sm:py-1 sm:text-[10px] sm:tracking-[0.12em]">
@@ -538,13 +538,13 @@ export function ElaraExperience({
                     className="focus-luxury flex min-w-0 shrink-0 grow-0 cursor-pointer snap-start basis-[84%] flex-col overflow-hidden rounded-2xl border border-[#C59B38]/30 bg-[#3A0642]/65 text-left transition-all hover:border-[#C59B38] sm:basis-[48%] sm:rounded-3xl lg:basis-[48.5%]"
                   >
                     {smpItem.image_url ? (
-                      <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#18021C] sm:aspect-[16/10]">
+                      <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#18021C]">
                         <Image
                           src={smpItem.image_url}
                           alt={smpItem.image_alt || smpItem.name}
                           fill
                           sizes="(max-width: 640px) 84vw, 48vw"
-                          className="object-cover"
+                          className="object-contain object-center"
                         />
                       </div>
                     ) : null}
@@ -619,13 +619,13 @@ export function ElaraExperience({
                     className="focus-luxury group flex min-w-0 shrink-0 grow-0 cursor-pointer snap-start basis-[74%] flex-col overflow-hidden rounded-xl border border-[#E6DCE8] bg-white text-left shadow-xs transition-all hover:border-[#C59B38] sm:basis-[46%] sm:rounded-2xl lg:basis-[31.8%]"
                   >
                     {cam.image_url ? (
-                      <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#F4EDF6]">
+                      <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#F4EDF6]">
                         <Image
                           src={cam.image_url}
                           alt={cam.image_alt || cam.name}
                           fill
                           sizes="(max-width: 640px) 74vw, (max-width: 1024px) 46vw, 31vw"
-                          className="object-cover transition-transform duration-500 group-hover:scale-105"
+                          className="object-contain object-center transition-transform duration-500 group-hover:scale-[1.03]"
                         />
                       </div>
                     ) : null}
@@ -713,13 +713,13 @@ export function ElaraExperience({
                     className="focus-luxury group flex min-w-0 shrink-0 grow-0 cursor-pointer snap-start basis-[78%] flex-col overflow-hidden rounded-xl border border-[#E6DCE8] bg-white text-left shadow-xs transition-all hover:border-[#C59B38] sm:basis-[48.5%] sm:flex-row sm:rounded-2xl"
                   >
                     {item.image_url ? (
-                      <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden bg-[#F4EDF6] sm:aspect-auto sm:w-44 md:w-48">
+                      <div className="relative aspect-[4/3] w-full shrink-0 overflow-hidden bg-[#F4EDF6] sm:aspect-auto sm:w-44 md:w-48">
                         <Image
                           src={item.image_url}
                           alt={item.image_alt || item.name}
                           fill
                           sizes="(max-width: 640px) 78vw, 192px"
-                          className="object-cover transition-transform duration-500 group-hover:scale-105"
+                          className="object-contain object-center transition-transform duration-500 group-hover:scale-[1.03]"
                         />
                       </div>
                     ) : null}
@@ -778,13 +778,13 @@ export function ElaraExperience({
                     className="focus-luxury group flex min-w-0 shrink-0 grow-0 cursor-pointer snap-start basis-[72%] flex-col overflow-hidden rounded-xl border border-[#E6DCE8] bg-white text-left shadow-xs transition-all hover:border-[#C59B38] sm:basis-[45%] sm:rounded-2xl lg:basis-[31.5%]"
                   >
                     {lash.image_url ? (
-                      <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#F4EDF6]">
+                      <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#F4EDF6]">
                         <Image
                           src={lash.image_url}
                           alt={lash.image_alt || lash.name}
                           fill
                           sizes="(max-width: 640px) 72vw, (max-width: 1024px) 45vw, 31vw"
-                          className="object-cover transition-transform duration-500 group-hover:scale-105"
+                          className="object-contain object-center transition-transform duration-500 group-hover:scale-[1.03]"
                         />
                       </div>
                     ) : null}
@@ -905,7 +905,7 @@ export function ElaraExperience({
                 </p>
               </div>
               <div className="lg:col-span-5">
-                <div className="relative aspect-[16/9] overflow-hidden rounded-2xl border border-[#C59B38]/35 shadow-md sm:aspect-[4/3] sm:rounded-3xl">
+                <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-[#C59B38]/35 bg-[#F4EDF6] shadow-md sm:rounded-3xl">
                   <Image
                     src={
                       (typeof settings.metadata?.hand_foot_banner_url === "string" &&
@@ -915,7 +915,7 @@ export function ElaraExperience({
                     alt="Heel Regeneresis Protocol and specialised hand & foot restoration ritual suite"
                     fill
                     sizes="(max-width: 1024px) 100vw, 40vw"
-                    className="object-cover"
+                    className="object-contain object-center"
                   />
                 </div>
               </div>
@@ -954,7 +954,7 @@ export function ElaraExperience({
                                   alt={item.image_alt || item.name}
                                   fill
                                   sizes="(max-width: 640px) 74vw, (max-width: 1024px) 46vw, 31vw"
-                                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                                  className="object-contain object-center transition-transform duration-500 group-hover:scale-[1.03]"
                                 />
                               </div>
                             ) : null}

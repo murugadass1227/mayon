@@ -228,7 +228,7 @@ export function MediaLibraryClient({
                     controls
                     muted
                     preload="metadata"
-                    className="h-full w-full object-cover"
+                    className="h-full w-full object-contain object-center"
                   />
                 ) : asset.media_type === "document" ? (
                   <div className="flex h-full flex-col items-center justify-center gap-2 bg-[#EEF4FB] text-[#0B3C7A]">
@@ -244,7 +244,7 @@ export function MediaLibraryClient({
                     fill
                     unoptimized
                     sizes="(max-width: 640px) 92vw, 280px"
-                    className="object-cover"
+                    className="object-contain object-center"
                   />
                 ) : (
                   <div className="flex h-full items-center justify-center text-[12px] text-[#6B7069]">

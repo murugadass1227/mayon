@@ -47,7 +47,7 @@ export function AdminRowThumb({
           src={url}
           muted
           preload="metadata"
-          className="h-full w-full object-cover"
+          className="h-full w-full object-contain object-center"
           aria-label={alt}
         />
       ) : (
@@ -58,7 +58,7 @@ export function AdminRowThumb({
           unoptimized
           sizes="80px"
           onError={() => setFailedSrc(url)}
-          className="object-cover"
+          className="object-contain object-center"
         />
       )}
     </div>

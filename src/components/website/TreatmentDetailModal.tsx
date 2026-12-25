@@ -13,6 +13,7 @@ const THEME_MAP: Record<
   BrandKey,
   {
     surface: string;
+    mediaBg: string;
     border: string;
     eyebrow: string;
     heading: string;
@@ -31,6 +32,7 @@ const THEME_MAP: Record<
 > = {
   mayon: {
     surface: "bg-[#F8F5EF]",
+    mediaBg: "bg-[#EEF1EC]",
     border: "border-[#DDDCD5]",
     eyebrow: "text-[#967843]",
     heading: "text-[#262724]",
@@ -48,6 +50,7 @@ const THEME_MAP: Record<
   },
   elara: {
     surface: "bg-[#FCFBF8]",
+    mediaBg: "bg-[#F4EDF6]",
     border: "border-[#E6DCE8]",
     eyebrow: "text-[#9A7422]",
     heading: "text-[#3A0642]",
@@ -65,6 +68,7 @@ const THEME_MAP: Record<
   },
   academy: {
     surface: "bg-[#F7FAFD]",
+    mediaBg: "bg-[#EEF4FB]",
     border: "border-[#D2DFEE]",
     eyebrow: "text-[#2563A8]",
     heading: "text-[#062652]",
@@ -154,16 +158,21 @@ export function TreatmentDetailModal({
           </Dialog.Close>
 
           <div className="overflow-y-auto overscroll-contain">
-            {/* Hero Media */}
+            {/* Hero Media — full uncropped view for portrait, square, and landscape uploads */}
             {activeMedia ? (
-              <div className="relative aspect-[16/10] w-full overflow-hidden bg-black/5 sm:aspect-[16/9]">
+              <div
+                className={cn(
+                  "relative h-[min(54dvh,420px)] min-h-[220px] w-full overflow-hidden",
+                  theme.mediaBg
+                )}
+              >
                 {isVideoAsset(activeMedia) ? (
                   <video
                     src={activeMedia}
                     controls
                     muted
                     playsInline
-                    className="h-full w-full object-cover"
+                    className="h-full w-full object-contain object-center"
                     aria-label={treatment.image_alt || treatment.name}
                   />
                 ) : (
@@ -172,13 +181,9 @@ export function TreatmentDetailModal({
                     alt={treatment.image_alt || treatment.name}
                     fill
                     sizes="(max-width: 640px) 94vw, 660px"
-                    className="object-cover"
+                    className="object-contain object-center"
                   />
                 )}
-                <div
-                  className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgba(0,0,0,0.34),transparent_52%)]"
-                  aria-hidden
-                />
                 {treatment.badge ? (
                   <span
                     className={cn(
