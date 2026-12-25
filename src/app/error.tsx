@@ -12,7 +12,11 @@ export default function GlobalError({
   reset: () => void;
 }) {
   useEffect(() => {
-    console.error("Application boundary error:", error.digest ?? "unknown");
+    if (process.env.NODE_ENV !== "production") {
+      console.error("Application boundary error:", error.message, error.digest ?? "no-digest");
+    } else {
+      console.error("Application boundary error:", error.digest ?? "unknown");
+    }
   }, [error]);
 
   return (
