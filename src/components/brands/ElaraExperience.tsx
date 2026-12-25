@@ -855,7 +855,7 @@ export function ElaraExperience({
                           alt={nail.image_alt || nail.name}
                           fill
                           sizes="(max-width: 640px) 70vw, (max-width: 1024px) 44vw, 24vw"
-                          className="object-cover transition-transform duration-500 group-hover:scale-105"
+                          className="object-contain object-center transition-transform duration-500 group-hover:scale-[1.03]"
                         />
                       </div>
                     ) : null}
