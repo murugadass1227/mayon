@@ -278,8 +278,8 @@ BEGIN
     '#booking',
     'Explore Treatments',
     '#treatments',
-    'https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/hero-images/mayon/hero-indian-clinic.jpg',
-    'Luxury aesthetic portrait at Mayon Aesthetic Centre',
+    'https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/hero-images/mayon/hero-indian-luxury-modern.jpg',
+    'Radiant modern Indian woman in minimalist ivory attire at Mayon Aesthetic Centre',
     '["Dermatologist-Led Aesthetic Procedures", "India''s 1st Hyper Realistic PMU"]'::jsonb,
     1, true, true
   ) RETURNING id INTO v_sec_id;

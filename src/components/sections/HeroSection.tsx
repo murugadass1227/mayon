@@ -24,8 +24,10 @@ export function HeroSection({ section }: { section: SectionWithItems }) {
 
   const heroImage =
     section.image_url ||
-    "https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/hero-images/mayon/hero-indian-clinic.jpg";
-  const heroAlt = section.image_alt || "Luxury aesthetic portrait at Mayon Aesthetic Centre";
+    "https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/hero-images/mayon/hero-indian-luxury-modern.jpg";
+  const heroAlt =
+    section.image_alt ||
+    "Radiant modern Indian woman in minimalist ivory attire at Mayon Aesthetic Centre";
   const paragraphs = Array.isArray(section.body_paragraphs) ? section.body_paragraphs : [];
   const badges = Array.isArray(section.badges) ? section.badges : [];
   const stats = section.items ?? [];
@@ -49,14 +51,14 @@ export function HeroSection({ section }: { section: SectionWithItems }) {
 
       {/* Still Full-Bleed Background Portrait shifted cleanly right on mobile so subject stays visible */}
       <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
-        <div className="absolute inset-y-0 left-[22%] right-[-14%] sm:left-[26%] sm:right-0 lg:left-[28%]">
+        <div className="absolute inset-y-0 left-[14%] right-0 sm:left-[22%] lg:left-[24%]">
           <Image
             src={heroImage}
             alt={heroAlt}
             fill
             priority
             sizes="(max-width: 640px) 92vw, 100vw"
-            className="object-cover object-[56%_14%] opacity-[0.68] sm:object-[64%_16%] sm:opacity-[0.66] lg:object-[75%_18%] lg:opacity-[0.74]"
+            className="object-cover object-[72%_14%] opacity-[0.72] sm:object-[68%_14%] sm:opacity-[0.74] lg:object-[70%_14%] lg:opacity-[0.84]"
           />
         </div>
 
