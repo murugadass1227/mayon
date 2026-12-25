@@ -378,7 +378,7 @@ BEGIN
     (
       v_sec_id, 'skin', 'Skin Rejuvenation', 'Dermatologist-led facials & advanced skin correction.',
       'Hydrafacials, medi-facials, pigmentation correction and youth-restoring programs designed for clarity, hydration and refined radiance.',
-      'Face', 'https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/treatments-skin-indian.jpg', 'Skin rejuvenation at Mayon Aesthetic Centre',
+      'Face', 'https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/treatments-skin-modern.jpg', 'Skin rejuvenation at Mayon Aesthetic Centre',
       'Explore Face Treatments', '/services#skin',
       '["Hydrafacial & medi-facials", "Pigmentation correction", "Anti-ageing programs"]'::jsonb,
       '{"category": "Skin Rejuvenation"}'::jsonb,
@@ -396,7 +396,7 @@ BEGIN
     (
       v_sec_id, 'foot', 'Heel & Foot Care', 'Restorative care for cracked heels & tired feet.',
       'Medical foot therapies and luxury heel restoration designed to soften, smooth and renew — clinic-grade comfort.',
-      'Heel', 'https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/treatments-foot-indian.jpg', 'Heel and foot care at Mayon Aesthetic Centre',
+      'Heel', 'https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/treatments-foot-modern.jpg', 'Heel and foot care at Mayon Aesthetic Centre',
       'Explore Heel Treatments', '/services#foot',
       '["Heel crack restoration", "Foot rejuvenation", "Medical pedicure"]'::jsonb,
       '{"category": "Heel & Foot Care"}'::jsonb,
@@ -506,7 +506,7 @@ BEGIN
     '#booking',
     'Explore All Treatments',
     '#all-treatments',
-    'https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/treatments-skin-indian.jpg',
+    'https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/treatments-skin-modern.jpg',
     'Mayon Aesthetic Centre refined treatment ambience',
     12, true, true
   );
@@ -554,7 +554,7 @@ BEGIN
     '#booking',
     'All Services',
     '/services',
-    'https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/pmu-paramedical-indian.jpg',
+    'https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/pmu-paramedical-modern.jpg',
     'Permanent makeup artistry at Mayon Aesthetic Centre',
     '["India''s 1st Hyper Realistic PMU"]'::jsonb,
     1, true, true
@@ -818,7 +818,7 @@ BEGIN
       'bridal-skin-prep-program', 'Bridal Skin Prep Program™', c_skin, s_adv_skin,
       'A structured skin-conditioning program created to enhance glow, refine texture, and prepare the skin for important occasions.',
       'A structured skin-conditioning program created to enhance glow, refine texture, and prepare the skin for important occasions.',
-      'https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/skin-bridal-indian.jpg', 'Bridal skin preparation program at Mayon Aesthetic Centre', '', true, 4, true
+      'https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/skin-bridal-modern.jpg', 'Bridal skin preparation program at Mayon Aesthetic Centre', '', true, 4, true
     ),
     (
       'groom-skin-reset', 'Groom Skin Reset™', c_skin, s_adv_skin,
@@ -850,7 +850,7 @@ BEGIN
       'trico-detox', 'Trico Detox™', c_hair, s_scalp,
       'Advanced scalp purification therapy designed to deeply cleanse follicles, regulate excess oil, remove buildup, and create a healthier scalp environment.',
       'Advanced scalp purification therapy designed to deeply cleanse follicles, regulate excess oil, remove buildup, and create a healthier scalp environment.',
-      'https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/services/trico-detox.jpg', 'Trico detox scalp purification at Mayon Aesthetic Centre', '', true, 1, true
+      'https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/services/trico-detox-modern.jpg', 'Trico detox scalp purification at Mayon Aesthetic Centre', '', true, 1, true
     ),
     (
       'folly-revive', 'Folly Revive™', c_hair, s_scalp,
@@ -881,7 +881,7 @@ BEGIN
       'heel-regenesis-protocol', 'Heel Regenesis Protocol™', c_foot, s_foot,
       'An intensive heel restoration treatment designed to soften thickened skin, repair cracks, and improve overall heel health.',
       'An intensive heel restoration treatment designed to soften thickened skin, repair cracks, and improve overall heel health.',
-      'https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/services/heel-regenesis.jpg', 'Heel regenesis foot restoration at Mayon Aesthetic Centre', '', true, 1, true
+      'https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/services/heel-regenesis-modern.jpg', 'Heel regenesis foot restoration at Mayon Aesthetic Centre', '', true, 1, true
     ),
     (
       'nail-matrix-restore-therapy', 'Nail Matrix Restore Therapy™', c_foot, s_foot,
@@ -958,21 +958,21 @@ BEGIN
       'mayon-feather-brows', 'Mayon Feather Brows™', c_pmu_cos, s_cos_pmu,
       'Our signature trademarked technique, Mayon Feather Brows™, redefines natural brow artistry with hand-crafted hair strokes.',
       'Our signature trademarked technique, Mayon Feather Brows™, redefines natural brow artistry. Each hair stroke is hand-crafted to mimic the exact texture and direction of your real brows. Designed for those who want effortlessly flawless brows that look undetectably real. Trust the specialists — this is our most refined and exclusive offering.',
-      'https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/services/feather-brows.jpg', 'Mayon Feather Brows permanent makeup at Mayon Aesthetic Centre',
+      'https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/services/feather-brows-modern.jpg', 'Mayon Feather Brows permanent makeup at Mayon Aesthetic Centre',
       'Signature', true, true, 1, true
     ),
     (
       'ombre-brows', 'Ombré Brows', c_pmu_cos, s_cos_pmu,
       'Soft, powdered brow finish transitioning from light to deep for a perfectly dimensional, low-maintenance look.',
       'Ombré brows deliver a soft, powdered finish that transitions from light to deep for a perfectly dimensional look. Ideal for oily or combination skin types where hair strokes may not hold as well. Wake up every morning with brows that look freshly filled in — no pencil needed. A long-lasting, low-maintenance solution for bold yet beautiful brows.',
-      'https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/services/ombre-brows.jpg', 'Ombré brow permanent makeup at Mayon Aesthetic Centre',
+      'https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/services/ombre-brows-modern.jpg', 'Ombré brow permanent makeup at Mayon Aesthetic Centre',
       'Brows', false, false, 2, true
     ),
     (
       'combination-brows', 'Combination Brows', c_pmu_cos, s_cos_pmu,
       'Delicate hair strokes at the front blended with a soft powder finish throughout for structured, realistic brows.',
       'Combination brows blend the best of both worlds — delicate hair strokes at the front with a soft powder finish throughout. This technique creates incredible depth, definition, and a naturally full appearance. Perfect for anyone wanting structured yet realistic-looking brows that suit every occasion. The ultimate brow style for those who can''t choose between natural and glamorous.',
-      'https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/services/combination-brows.jpg', 'Combination brow permanent makeup at Mayon Aesthetic Centre',
+      'https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/services/combination-brows-modern.jpg', 'Combination brow permanent makeup at Mayon Aesthetic Centre',
       'Brows', false, false, 3, true
     ),
     (
@@ -993,7 +993,7 @@ BEGIN
       'eyeliner-pmu', 'Eyeliner', c_pmu_cos, s_cos_pmu,
       'Defines your eyes with precision and long-lasting colour tailored from subtle lash enhancement to classic liner.',
       'Our PMU eyeliner treatment defines your eyes with precision and long-lasting colour that never smudges or fades. Choose from a subtle lash enhancement to a more defined liner look — completely tailored to your eye shape. Wake up looking polished and put-together without reaching for a single makeup brush. A game-changing treatment for anyone who loves defined eyes every single day.',
-      'https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/pmu-eyeliner-indian.jpg', 'Permanent eyeliner PMU at Mayon Aesthetic Centre',
+      'https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/pmu-eyeliner-modern.jpg', 'Permanent eyeliner PMU at Mayon Aesthetic Centre',
       'Eyes', false, false, 6, true
     ),
     (
@@ -1181,7 +1181,7 @@ VALUES
     'Skin',
     'How to pace medi-facials, barrier repair, and radiance sessions before your wedding without last-minute irritation.',
     '<p>Lasting bridal luminosity comes from steady skin conditioning rather than aggressive peels the week of the wedding. Starting 8–12 weeks ahead allows gentle pigment balancing, hydration layering, and predictable recovery before makeup trials.</p>',
-    'https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/clinic/Bridal-Skin-Prep-Program.jpg',
+    'https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/clinic/bridal-skin-prep-modern.jpg',
     'Bridal skin preparation program in Chennai',
     2, true
   ),
@@ -1291,7 +1291,7 @@ VALUES
     'Permanent Makeup',
     'Microblading vs Feather Brows vs Ombré vs Combination — find what suits your face, skin type, and lifestyle.',
     '<p>Choosing between Feather Brows, Microblading, Ombré Shading, and Combination Brows depends on oiliness, natural brow density, and desired softness. Detailed facial mapping and custom undertone matching ensure naturally healed results that age gracefully.</p>',
-    'https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/services/combination-brows.jpg',
+    'https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/services/combination-brows-modern.jpg',
     'Close-up of natural combination PMU brows',
     13, true
   ),
@@ -1311,7 +1311,7 @@ VALUES
     'Permanent Makeup',
     'From subtle waterline lash enhancement to classic wing styles — what healing looks like week by week.',
     '<p>Permanent eyeliner enhances lash density effortlessly every morning. Keeping the eye area dry and oil-free for 7–10 days, avoiding mascara during initial flaking, and scheduling your 6-week perfecting touch-up lock in refined definition.</p>',
-    'https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/pmu-eyeliner-indian.jpg',
+    'https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/pmu-eyeliner-modern.jpg',
     'Subtle permanent waterline eyeliner enhancement',
     15, true
   ),
@@ -1321,7 +1321,7 @@ VALUES
     'Heel & Foot Care',
     'Why filing alone makes fissures worse — and how clinical softening, gentle exfoliation, and lipid sealing rebuild smooth heels.',
     '<p>Deep heel cracks form when thickened, dry skin splits under daily pressure. Heel Regenesis Protocol™ softens hyperkeratotic buildup safely before sealing moisture into renewed skin layers for lasting walking comfort.</p>',
-    'https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/services/heel-regenesis.jpg',
+    'https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/services/heel-regenesis-modern.jpg',
     'Clinical heel restoration session',
     16, true
   ),

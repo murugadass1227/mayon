@@ -125,7 +125,7 @@ export function BlogPreviewSection({
                     <Image
                       src={
                         post.image_url ||
-                        "https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/treatments-skin-indian.jpg"
+                        "https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/treatments-skin-modern.jpg"
                       }
                       alt={post.image_alt || post.title}
                       fill

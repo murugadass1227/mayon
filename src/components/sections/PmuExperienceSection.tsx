@@ -167,7 +167,7 @@ export function PmuExperienceSection({
               <RevealImage immediate className="lg:col-span-6">
                 <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-[#DDDCD5] bg-[#E1E8DF] shadow-[0_14px_34px_rgba(24,56,45,0.12)] sm:aspect-[4/3] sm:rounded-2xl sm:shadow-[0_18px_45px_rgba(24,56,45,0.12)]">
                   <Image
-                    src={hero.image_url || "https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/pmu-paramedical-indian.jpg"}
+                    src={hero.image_url || "https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/pmu-paramedical-modern.jpg"}
                     alt={hero.image_alt || "Permanent makeup artistry at Mayon Aesthetic Centre"}
                     fill
                     priority
