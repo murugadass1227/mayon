@@ -10,6 +10,7 @@ import {
   StaggerItem,
 } from "@/components/animations";
 import { AppointmentForm } from "@/components/forms/AppointmentForm";
+import { CardMedia } from "@/components/website/CardMedia";
 import { TreatmentDetailModal } from "@/components/website/TreatmentDetailModal";
 import { AppIcon, SiInstagram, SiWhatsapp } from "@/components/icons/IconRegistry";
 import { useCarouselRail } from "@/hooks/useCarouselRail";
@@ -444,12 +445,11 @@ export function ElaraExperience({
                         >
                           {item.image_url ? (
                             <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#F4EDF6]">
-                              <Image
+                              <CardMedia
                                 src={item.image_url}
                                 alt={item.image_alt || item.name}
-                                fill
                                 sizes="(max-width: 640px) 74vw, (max-width: 1024px) 46vw, 31vw"
-                                className="object-contain object-center transition-transform duration-500 group-hover:scale-[1.03]"
+                                className="transition-transform duration-500 group-hover:scale-[1.03]"
                               />
                               {item.badge ? (
                                 <span className="absolute left-2 top-2 rounded-full bg-[#3A0642] px-2 py-0.5 font-body text-[8px] font-semibold uppercase tracking-[0.09em] text-[#F9E3A1] sm:left-3 sm:top-3 sm:px-3 sm:py-1 sm:text-[10px] sm:tracking-[0.12em]">
@@ -539,12 +539,10 @@ export function ElaraExperience({
                   >
                     {smpItem.image_url ? (
                       <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#18021C]">
-                        <Image
+                        <CardMedia
                           src={smpItem.image_url}
                           alt={smpItem.image_alt || smpItem.name}
-                          fill
                           sizes="(max-width: 640px) 84vw, 48vw"
-                          className="object-contain object-center"
                         />
                       </div>
                     ) : null}
@@ -620,12 +618,11 @@ export function ElaraExperience({
                   >
                     {cam.image_url ? (
                       <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#F4EDF6]">
-                        <Image
+                        <CardMedia
                           src={cam.image_url}
                           alt={cam.image_alt || cam.name}
-                          fill
                           sizes="(max-width: 640px) 74vw, (max-width: 1024px) 46vw, 31vw"
-                          className="object-contain object-center transition-transform duration-500 group-hover:scale-[1.03]"
+                          className="transition-transform duration-500 group-hover:scale-[1.03]"
                         />
                       </div>
                     ) : null}
@@ -714,12 +711,11 @@ export function ElaraExperience({
                   >
                     {item.image_url ? (
                       <div className="relative aspect-[4/3] w-full shrink-0 overflow-hidden bg-[#F4EDF6] sm:aspect-auto sm:w-44 md:w-48">
-                        <Image
+                        <CardMedia
                           src={item.image_url}
                           alt={item.image_alt || item.name}
-                          fill
                           sizes="(max-width: 640px) 78vw, 192px"
-                          className="object-contain object-center transition-transform duration-500 group-hover:scale-[1.03]"
+                          className="transition-transform duration-500 group-hover:scale-[1.03]"
                         />
                       </div>
                     ) : null}
@@ -779,12 +775,11 @@ export function ElaraExperience({
                   >
                     {lash.image_url ? (
                       <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#F4EDF6]">
-                        <Image
+                        <CardMedia
                           src={lash.image_url}
                           alt={lash.image_alt || lash.name}
-                          fill
                           sizes="(max-width: 640px) 72vw, (max-width: 1024px) 45vw, 31vw"
-                          className="object-contain object-center transition-transform duration-500 group-hover:scale-[1.03]"
+                          className="transition-transform duration-500 group-hover:scale-[1.03]"
                         />
                       </div>
                     ) : null}
@@ -850,12 +845,11 @@ export function ElaraExperience({
                   >
                     {nail.image_url ? (
                       <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#F4EDF6]">
-                        <Image
+                        <CardMedia
                           src={nail.image_url}
                           alt={nail.image_alt || nail.name}
-                          fill
                           sizes="(max-width: 640px) 70vw, (max-width: 1024px) 44vw, 24vw"
-                          className="object-contain object-center transition-transform duration-500 group-hover:scale-[1.03]"
+                          className="transition-transform duration-500 group-hover:scale-[1.03]"
                         />
                       </div>
                     ) : null}
@@ -906,16 +900,14 @@ export function ElaraExperience({
               </div>
               <div className="lg:col-span-5">
                 <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-[#C59B38]/35 bg-[#F4EDF6] shadow-md sm:rounded-3xl">
-                  <Image
+                  <CardMedia
                     src={
                       (typeof settings.metadata?.hand_foot_banner_url === "string" &&
                         settings.metadata.hand_foot_banner_url.trim()) ||
                       "https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/elara/elara-hand-foot.jpg"
                     }
                     alt="Heel Regeneresis Protocol and specialised hand & foot restoration ritual suite"
-                    fill
                     sizes="(max-width: 1024px) 100vw, 40vw"
-                    className="object-contain object-center"
                   />
                 </div>
               </div>
@@ -949,12 +941,11 @@ export function ElaraExperience({
                           >
                             {item.image_url ? (
                               <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#F4EDF6]">
-                                <Image
+                                <CardMedia
                                   src={item.image_url}
                                   alt={item.image_alt || item.name}
-                                  fill
                                   sizes="(max-width: 640px) 74vw, (max-width: 1024px) 46vw, 31vw"
-                                  className="object-contain object-center transition-transform duration-500 group-hover:scale-[1.03]"
+                                  className="transition-transform duration-500 group-hover:scale-[1.03]"
                                 />
                               </div>
                             ) : null}

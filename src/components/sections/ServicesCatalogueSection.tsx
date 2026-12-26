@@ -1,11 +1,11 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { FadeIn, StaggerContainer, StaggerItem } from "@/components/animations";
 import { ClinicBadge } from "@/components/badges/ClinicBadge";
 import { AppIcon } from "@/components/icons/IconRegistry";
+import { CardMedia } from "@/components/website/CardMedia";
 import {
   BookTreatmentButton,
   SectionEyebrow,
@@ -20,10 +20,6 @@ import type {
   TreatmentSubcategoryRow,
 } from "@/types/database";
 import { cn } from "@/lib/utils/cn";
-
-function isVideoAsset(src: string) {
-  return /\.(mp4|webm|mov)(\?.*)?$/i.test(src);
-}
 
 const SAFE_IMAGE_ALIASES: Record<string, string> = {
   "/images/GFC + Derma Root Protocol.jpg": "https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/services/gfc-derma-root.jpg",
@@ -58,25 +54,12 @@ function TreatmentCard({
     >
       {mediaSrc ? (
         <div className="relative min-h-[120px] w-[112px] shrink-0 overflow-hidden bg-[#EEF1EC] sm:min-h-[230px] sm:w-[40%]">
-          {isVideoAsset(mediaSrc) ? (
-            <video
-              src={mediaSrc}
-              className="h-full w-full object-contain object-center"
-              autoPlay
-              muted
-              loop
-              playsInline
-              aria-label={mediaAlt}
-            />
-          ) : (
-            <Image
-              src={mediaSrc}
-              alt={mediaAlt}
-              fill
-              sizes="(max-width: 640px) 120px, (max-width: 1024px) 40vw, 320px"
-              className="object-contain object-center transition-transform duration-700 group-hover:scale-[1.03]"
-            />
-          )}
+          <CardMedia
+            src={mediaSrc}
+            alt={mediaAlt}
+            sizes="(max-width: 640px) 120px, (max-width: 1024px) 40vw, 320px"
+            className="transition-transform duration-700 group-hover:scale-[1.03]"
+          />
           {treatment.badge ? (
             <div className="absolute left-1.5 top-1.5 z-[1] hidden sm:left-3 sm:top-3 sm:block">
               <ClinicBadge variant="ivory">{treatment.badge}</ClinicBadge>

@@ -11,6 +11,7 @@ import {
   SectionDivider,
   SectionHeader,
 } from "@/components/website/SectionPrimitives";
+import { CardMedia } from "@/components/website/CardMedia";
 import { TreatmentDetailModal } from "@/components/website/TreatmentDetailModal";
 import type { SectionWithItems } from "@/config/defaults";
 import type { SiteSettingsRow, TreatmentRow } from "@/types/database";
@@ -49,12 +50,11 @@ function RotatingGalleryMedia({
 
   return (
     <div className={cn("relative overflow-hidden bg-[#EEF1EC]", className)}>
-      <Image
+      <CardMedia
         src={currentSrc}
         alt={alt}
-        fill
         sizes="(max-width: 1024px) 100vw, 480px"
-        className="object-contain object-center transition-transform duration-700 group-hover:scale-[1.03]"
+        className="transition-transform duration-700 group-hover:scale-[1.03]"
       />
     </div>
   );
@@ -235,13 +235,12 @@ export function PmuExperienceSection({
               >
                 <div className="grid grid-cols-1 lg:grid-cols-12">
                   <div className="relative min-h-[220px] overflow-hidden bg-[#EEF1EC] sm:min-h-[300px] lg:col-span-5 lg:min-h-[400px]">
-                    <Image
+                    <CardMedia
                       src={featuredCosmetic.image_url || "https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/mayon/pmu-brows-indian.jpg"}
                       alt={featuredCosmetic.image_alt || featuredCosmetic.name}
-                      fill
                       priority
                       sizes="(max-width: 1024px) 100vw, 480px"
-                      className="object-contain object-center transition-transform duration-700 group-hover:scale-[1.03]"
+                      className="transition-transform duration-700 group-hover:scale-[1.03]"
                     />
                     <div className="absolute left-2.5 top-2.5 z-[1] flex flex-wrap gap-1.5 sm:left-4 sm:top-4 sm:gap-2">
                       {featuredCosmetic.badge ? (
@@ -294,12 +293,11 @@ export function PmuExperienceSection({
                   >
                     {t.image_url ? (
                       <div className="relative min-h-[120px] w-[112px] shrink-0 overflow-hidden bg-[#EEF1EC] sm:min-h-[220px] sm:w-[40%]">
-                        <Image
+                        <CardMedia
                           src={t.image_url}
                           alt={t.image_alt || t.name}
-                          fill
                           sizes="(max-width: 640px) 120px, 320px"
-                          className="object-contain object-center transition-transform duration-700 group-hover:scale-[1.03]"
+                          className="transition-transform duration-700 group-hover:scale-[1.03]"
                         />
                       </div>
                     ) : null}

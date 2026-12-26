@@ -11,6 +11,7 @@ import { AppIcon } from "@/components/icons/IconRegistry";
 import { MediaPickerField } from "@/components/admin/MediaPickerField";
 import { ConfirmDialog } from "@/components/admin/ConfirmDialog";
 import { BRAND_WORKSPACES } from "@/config/brands";
+import { isVideoAssetUrl } from "@/lib/media/media-url";
 import type { ImageSlotGroup, ImageSlotItem } from "@/lib/queries/admin";
 import type { BrandKey } from "@/types/database";
 import { cn } from "@/lib/utils/cn";
@@ -45,6 +46,19 @@ function SlotThumbnail({ slot }: { slot: ImageSlotItem }) {
         <AppIcon name="AlertCircle" className="h-5 w-5" />
         <span className="font-body text-[10px]">Broken preview — replace</span>
       </div>
+    );
+  }
+
+  if (isVideoAssetUrl(slot.imageUrl)) {
+    return (
+      <video
+        src={slot.imageUrl}
+        muted
+        playsInline
+        preload="metadata"
+        aria-label={slot.altText || slot.label}
+        className="h-full w-full bg-[#F4F2EC] object-contain object-center"
+      />
     );
   }
 
@@ -397,11 +411,16 @@ export function ImageManagerClient({
                 </div>
 
                 <MediaPickerField
-                  label="Live Image Asset"
+                  label={editing.group === "treatments" ? "Live Image or Video Asset" : "Live Image Asset"}
                   value={draftUrl}
                   onChange={setDraftUrl}
                   brandKey={editing.brandKey}
                   bucket={editing.bucket}
+                  accept={
+                    editing.group === "treatments"
+                      ? "image/png,image/jpeg,image/webp,image/avif,video/mp4,video/webm"
+                      : undefined
+                  }
                   altValue={editing.supportsAlt ? draftAlt : undefined}
                   onAltChange={editing.supportsAlt ? setDraftAlt : undefined}
                   allowClear={editing.allowClear}

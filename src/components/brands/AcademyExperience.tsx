@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { AcademyCinematicExperience } from "@/components/academy/cinematic/AcademyCinematicExperience";
 import { BrochureRequestModal } from "@/components/brands/BrochureRequestModal";
+import { CardMedia } from "@/components/website/CardMedia";
 import { TreatmentDetailModal } from "@/components/website/TreatmentDetailModal";
 import { defaults, type Story } from "@/lib/academy/story";
 import {
@@ -362,7 +363,7 @@ export function AcademyExperience({
           <div className="lg:col-span-5">
             <RevealImage className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-[#D2DFEE] shadow-[0_14px_36px_rgba(6,38,82,0.12)] sm:aspect-[4/4.1] sm:rounded-3xl">
               <Image
-                src={about?.image_url || "https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/academy/academy-fellowship.jpg"}
+                src={about?.image_url || "https://eimujilvzwwimicrfmuv.supabase.co/storage/v1/object/public/treatment-images/academy/academy-about-modern.webp"}
                 alt={about?.image_alt || "PMU hands-on clinical workstation lab at MAP Academy"}
                 fill
                 sizes="(max-width: 1024px) 100vw, 42vw"
@@ -461,12 +462,11 @@ export function AcademyExperience({
                   >
                     {prog.image_url ? (
                       <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#EEF4FB]">
-                        <Image
+                        <CardMedia
                           src={prog.image_url}
                           alt={prog.image_alt || prog.name}
-                          fill
                           sizes="(max-width: 640px) 80vw, (max-width: 1024px) 48vw, 33vw"
-                          className="object-contain object-center transition-transform duration-500 group-hover:scale-[1.03]"
+                          className="transition-transform duration-500 group-hover:scale-[1.03]"
                         />
                         {prog.badge ? (
                           <span className="absolute left-2.5 top-2.5 rounded-full bg-[#0B3C7A] px-2.5 py-0.5 font-body text-[8.5px] font-semibold uppercase tracking-[0.1em] text-[#F1CF8D] sm:left-3.5 sm:top-3.5 sm:px-3 sm:py-1 sm:text-[10px] sm:tracking-[0.12em]">
@@ -543,12 +543,10 @@ export function AcademyExperience({
             <div className="flex flex-col overflow-hidden rounded-2xl border border-[#D2DFEE] bg-[#F7FAFD] shadow-xs sm:rounded-3xl lg:col-span-7">
               {masterclasses[0]?.image_url ? (
                 <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#EEF4FB] sm:aspect-[16/10]">
-                  <Image
+                  <CardMedia
                     src={masterclasses[0].image_url}
                     alt={masterclasses[0].image_alt || masterclassCat.name}
-                    fill
                     sizes="(max-width: 1024px) 100vw, 58vw"
-                    className="object-contain object-center"
                   />
                   <div
                     className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgba(6,38,82,0.38),transparent_55%)]"
@@ -600,12 +598,10 @@ export function AcademyExperience({
               <div>
                 {workshops[0]?.image_url ? (
                   <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#082F63] sm:aspect-[16/10]">
-                    <Image
+                    <CardMedia
                       src={workshops[0].image_url}
                       alt={workshops[0].image_alt || workshopCat.name}
-                      fill
                       sizes="(max-width: 1024px) 100vw, 42vw"
-                      className="object-contain object-center"
                     />
                     <div
                       className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgba(6,38,82,0.75),transparent_60%)]"

@@ -5,6 +5,7 @@ import { useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { AppIcon, SiWhatsapp } from "@/components/icons/IconRegistry";
 import { MayonLogo } from "@/components/website/MayonLogo";
+import { isVideoAssetUrl } from "@/lib/media/media-url";
 import { buildWhatsAppQuickBookMessage } from "@/lib/utils/whatsapp";
 import type { BrandKey, SiteSettingsRow, TreatmentRow } from "@/types/database";
 import { cn } from "@/lib/utils/cn";
@@ -86,10 +87,6 @@ const THEME_MAP: Record<
   },
 };
 
-function isVideoAsset(src: string) {
-  return /\.(mp4|webm|mov)(\?.*)?$/i.test(src);
-}
-
 export function TreatmentDetailModal({
   treatment,
   open,
@@ -166,12 +163,15 @@ export function TreatmentDetailModal({
                   theme.mediaBg
                 )}
               >
-                {isVideoAsset(activeMedia) ? (
+                {isVideoAssetUrl(activeMedia) ? (
                   <video
                     src={activeMedia}
                     controls
+                    autoPlay
+                    loop
                     muted
                     playsInline
+                    preload="metadata"
                     className="h-full w-full object-contain object-center"
                     aria-label={treatment.image_alt || treatment.name}
                   />
@@ -214,7 +214,18 @@ export function TreatmentDetailModal({
                         : "border-transparent opacity-65 hover:opacity-95"
                     )}
                   >
-                    <Image src={url} alt="" fill sizes="64px" className="object-cover" />
+                    {isVideoAssetUrl(url) ? (
+                      <video
+                        src={url}
+                        muted
+                        playsInline
+                        preload="metadata"
+                        className="h-full w-full object-cover"
+                        aria-hidden
+                      />
+                    ) : (
+                      <Image src={url} alt="" fill sizes="64px" className="object-cover" />
+                    )}
                   </button>
                 ))}
               </div>
